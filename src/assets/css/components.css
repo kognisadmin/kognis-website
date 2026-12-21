@@ -1,0 +1,1209 @@
+/* ==========================================================================
+   Kognis — Components
+   Reusable, token-driven UI primitives. Every class here is a contract:
+   the markup in src/*.html depends on these names.
+   Depends on tokens.css + base.css + layout.css. Load last.
+   ========================================================================== */
+
+/* ==========================================================================
+   Button
+   Variants: --primary, --secondary, --ghost.  Sizes: --lg.
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-3) var(--space-5);
+
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-snug);
+  line-height: 1;
+  white-space: nowrap;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+
+  transition: background-color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out),
+              transform var(--dur-instant) var(--ease-out);
+}
+.btn:active { transform: scale(0.985); }
+.btn:disabled,
+.btn[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }
+
+.btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+
+/* Trailing arrow nudges on hover — motion that signals direction. */
+.btn__arrow { transition: transform var(--dur-base) var(--ease-out); }
+.btn:hover .btn__arrow { transform: translateX(3px); }
+
+.btn--lg {
+  min-height: 50px;
+  padding: var(--space-4) var(--space-6);
+  font-size: var(--text-base);
+  border-radius: var(--radius);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-xs),
+              inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.btn--primary:hover {
+  background: var(--color-primary-hover);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-md), 0 0 0 6px var(--color-primary-glow);
+}
+
+.btn--secondary {
+  background: var(--color-surface);
+  color: var(--color-text-strong);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-xs);
+}
+.btn--secondary:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-hover);
+  color: var(--color-text-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+.btn--ghost:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text-strong);
+}
+
+/* ==========================================================================
+   Card
+   The base surface. Cards separate from the page by border + one surface
+   step, not by heavy shadow.
+   ========================================================================== */
+.card {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  transition: border-color var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out);
+}
+.card--interactive:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.card--sunken { background: var(--color-surface-sunken); }
+
+/* Legacy alias — kept so get-started.html keeps working unchanged. */
+.flow-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+/* ==========================================================================
+   Icon tile
+   Small square that holds a 20-24px stroke icon. Tinted, not filled.
+   ========================================================================== */
+.icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 16%, transparent);
+}
+.icon-tile svg { width: 20px; height: 20px; }
+
+.icon-tile--neutral {
+  background: var(--color-surface-hover);
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  position: relative;
+  padding-block: var(--section-y) var(--section-y);
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+/* A faint grid behind the hero. Reads as "engineered" without adding noise;
+   masked so it fades out rather than ending on a hard edge.
+
+   Confined to the hero box (inset 0 horizontally) rather than bled past it.
+   A negative inline inset — or the usual 100vw trick — overflows the
+   viewport and produces horizontal scroll, and 100vw additionally counts
+   the scrollbar. The radial mask has already faded the grid to transparent
+   well before the container edge, so nothing is lost visually. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -20% 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 0%, transparent 75%);
+}
+
+.hero__content { max-width: 40rem; }
+
+.hero__title {
+  max-width: 15ch;
+  margin-bottom: var(--space-5);
+  text-wrap: balance;
+}
+
+.hero__lede {
+  max-width: 48ch;
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-7);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.hero__visual { position: relative; }
+.hero__visual svg { width: 100%; height: auto; display: block; }
+
+/* ==========================================================================
+   Hero diagram animation
+   Pure CSS on the inline SVG — no library, no sprite, no extra request, so
+   it cannot affect load time. Only `opacity`, `transform` and
+   `stroke-dashoffset` are animated: all three are cheap and stay off the
+   layout path, which is what keeps it smooth on low-end mobile.
+
+   Everything is scoped to `.is-playing`, which ui.js adds only when the
+   diagram scrolls into view AND motion is allowed. The resting styles below
+   are the final visible state, so no-JS, old-browser and reduced-motion
+   visitors all get the finished diagram with no animation at all.
+   ========================================================================== */
+
+/* SVG children need fill-box or transform-origin resolves against the
+   viewport rather than the shape. */
+.hero-diagram .hd-alert,
+.hero-diagram .hd-ring,
+.hero-diagram .hd-core,
+.hero-diagram .hd-out,
+.hero-diagram .hd-threat-box {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* The marching-dash overlay is invisible until the animation runs, so it
+   never shows as a stray line on a static render. */
+.hero-diagram .hd-flow { opacity: 0; }
+
+/* --- Entrance: runs once ------------------------------------------------
+   `backwards` fill applies the from-state during the delay, which is what
+   lets the resting style stay "visible" while still animating in. */
+.hero-diagram.is-playing .hd-label,
+.hero-diagram.is-playing .hd-alert,
+.hero-diagram.is-playing .hd-core-label,
+.hero-diagram.is-playing .hd-out {
+  animation: hd-enter var(--dur-slow) var(--ease-out) backwards;
+}
+.hero-diagram.is-playing .hd-label            { animation-delay: 0ms; }
+.hero-diagram.is-playing .hd-alert:nth-of-type(1) { animation-delay: 60ms; }
+.hero-diagram.is-playing .hd-alert:nth-of-type(2) { animation-delay: 130ms; }
+.hero-diagram.is-playing .hd-alert:nth-of-type(3) { animation-delay: 200ms; }
+.hero-diagram.is-playing .hd-alert:nth-of-type(4) { animation-delay: 270ms; }
+.hero-diagram.is-playing .hd-alert:nth-of-type(5) { animation-delay: 340ms; }
+.hero-diagram.is-playing .hd-core-label       { animation-delay: 760ms; }
+.hero-diagram.is-playing .hd-out--ok          { animation-delay: 1040ms; }
+.hero-diagram.is-playing .hd-out--threat      { animation-delay: 1160ms; }
+
+@keyframes hd-enter {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Core scales up behind the alerts. */
+.hero-diagram.is-playing .hd-ring,
+.hero-diagram.is-playing .hd-core {
+  animation: hd-pop var(--dur-slow) var(--ease-spring) backwards;
+}
+.hero-diagram.is-playing .hd-ring--outer { animation-delay: 420ms; }
+.hero-diagram.is-playing .hd-ring--inner { animation-delay: 500ms; }
+.hero-diagram.is-playing .hd-core        { animation-delay: 580ms; }
+
+@keyframes hd-pop {
+  from { opacity: 0; transform: scale(0.86); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Connector lines draw themselves. 120 comfortably exceeds each path's
+   length, so the line is fully hidden at the start of the sweep. */
+.hero-diagram.is-playing .hd-feed,
+.hero-diagram.is-playing .hd-branch {
+  stroke-dasharray: 120;
+  animation: hd-draw var(--dur-slower) var(--ease-out) backwards;
+}
+.hero-diagram.is-playing .hd-feed            { animation-delay: 380ms; }
+.hero-diagram.is-playing .hd-branch--ok      { animation-delay: 820ms; }
+.hero-diagram.is-playing .hd-branch--threat  { animation-delay: 900ms; }
+
+/* Opacity must start at 0, not a low value: `marker-end` arrowheads are
+   painted even while the path itself is dashed out of sight, so a partly
+   opaque path leaves arrowheads floating in empty space during the delay.
+   It reaches full opacity early so the line still reads as solid as it draws. */
+@keyframes hd-draw {
+  0%   { stroke-dashoffset: 120; opacity: 0; }
+  15%  { opacity: 1; }
+  100% { stroke-dashoffset: 0;   opacity: 1; }
+}
+
+/* --- Ambient loop: only while the diagram is actually on screen ---------
+   Paused rather than removed, so scrolling back does not restart it and an
+   off-screen hero costs nothing on battery. */
+.hero-diagram.is-playing .hd-flow {
+  opacity: 1;
+  stroke-dasharray: 3 7;
+  animation: hd-flow 1.1s linear 1400ms infinite;
+}
+@keyframes hd-flow {
+  from { stroke-dashoffset: 20; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* The one alert that turns out to matter keeps drawing the eye.
+   Doubled class so this outranks the `.hd-alert:nth-of-type(3)` delay above,
+   which would otherwise apply 200ms to *both* animations in this shorthand
+   and start the pulse immediately instead of after the entrance. */
+.hero-diagram.is-playing .hd-alert.hd-alert--hot {
+  animation: hd-enter var(--dur-slow) var(--ease-out) 200ms backwards,
+             hd-hot 3.2s var(--ease-in-out) 1600ms infinite;
+}
+@keyframes hd-hot {
+  0%, 70%, 100% { opacity: 1; }
+  85%           { opacity: 0.55; }
+}
+
+/* Slow breathe on the core halo — 3% scale, barely perceptible, which is
+   the point: it signals "running" without becoming decoration. */
+.hero-diagram.is-playing .hd-ring--outer {
+  animation: hd-pop var(--dur-slow) var(--ease-spring) 420ms backwards,
+             hd-breathe 4s var(--ease-in-out) 1400ms infinite;
+}
+@keyframes hd-breathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.035); }
+}
+
+/* Escalation pulse, timed to land after the flow reaches the core. */
+.hero-diagram.is-playing .hd-threat-box {
+  animation: hd-threat 3.2s var(--ease-in-out) 1800ms infinite;
+}
+@keyframes hd-threat {
+  0%, 60%, 100% { opacity: 1; transform: scale(1); }
+  72%           { opacity: 1; transform: scale(1.035); }
+}
+
+/* Global pause switch for the ambient loops. `!important` is deliberate:
+   every rule above sets the `animation` shorthand, which resets
+   animation-play-state to `running`, and several of them outrank this
+   selector. This is the one place a hard override is the simple answer. */
+.hero-diagram:not(.is-onscreen) * { animation-play-state: paused !important; }
+
+/* Belt and braces: the JS already refuses to start, and this guarantees a
+   static diagram even if .is-playing were somehow present. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-diagram.is-playing *,
+  .hero-diagram * { animation: none !important; }
+  .hero-diagram .hd-flow { opacity: 0; }
+}
+
+/* --- Announcement pill ----------------------------------------------------
+   Small, bordered, low-contrast. Signals "there is news" without shouting. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-1);
+  margin-bottom: var(--space-5);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+}
+.pill:hover { border-color: var(--color-border-hover); color: var(--color-text-strong); }
+.pill__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+}
+
+/* Live status dot — the one place a pulse is meaningful (24/7 coverage). */
+.pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-success);
+  flex: 0 0 auto;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-success) 55%, transparent);
+  animation: pulse-dot 2.4s var(--ease-out) infinite;
+}
+@keyframes pulse-dot {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-success) 55%, transparent); }
+  70%  { box-shadow: 0 0 0 6px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* ==========================================================================
+   Trust strip
+   ========================================================================== */
+.trust { padding-block: 0 var(--section-y); }
+.trust__label {
+  display: block;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-subtle);
+  margin-bottom: var(--space-4);
+}
+.trust__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.trust__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  transition: border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+}
+.trust__chip:hover { border-color: var(--color-border-hover); color: var(--color-text-strong); }
+.trust__chip svg {
+  width: 15px;
+  height: 15px;
+  color: var(--color-text-subtle);
+  flex: 0 0 auto;
+}
+
+/* ==========================================================================
+   Value grid (Home — "Why it matters")
+   ========================================================================== */
+.value__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.value__item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  transition: border-color var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out);
+}
+.value__item:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.value__icon {
+  box-sizing: content-box;
+  width: 20px;
+  height: 20px;
+  padding: 9px;
+  color: var(--color-primary);
+  background: var(--color-primary-tint);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 16%, transparent);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-5);
+}
+.value__label {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-snug);
+  margin: 0 0 var(--space-2);
+}
+.value__text {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+
+/* ==========================================================================
+   Investigation pipeline (Home — proof)
+   ========================================================================== */
+.pipeline {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  counter-reset: pstep;
+}
+.pipeline__step {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  transition: border-color var(--dur-base) var(--ease-out),
+              background-color var(--dur-base) var(--ease-out);
+}
+.pipeline__step:hover {
+  border-color: var(--color-border-hover);
+  background: var(--color-surface-hover);
+}
+
+/* Step number as a monospace ordinal rather than a filled red disc.
+   Six red discs in a row was the single noisiest element on the page. */
+.pipeline__step::before {
+  counter-increment: pstep;
+  content: counter(pstep, decimal-leading-zero);
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-subtle);
+  margin-bottom: var(--space-4);
+}
+.pipeline__icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  color: var(--color-primary);
+  margin-bottom: var(--space-3);
+}
+.pipeline__label {
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-snug);
+  color: var(--color-text-strong);
+  margin: 0 0 var(--space-1);
+}
+.pipeline__sub {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+/* ==========================================================================
+   Media embed
+   ========================================================================== */
+.video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: var(--space-6) 0 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  background: var(--color-surface-sunken);
+}
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.proof__caption {
+  margin-top: var(--space-4);
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+}
+
+.flow-figure { margin: 0; }
+.flow-figure svg { width: 100%; height: auto; display: block; }
+.flow-figure figcaption {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* ==========================================================================
+   Steps timeline (How It Works)
+   ========================================================================== */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+.steps__item {
+  position: relative;
+  padding-left: calc(40px + var(--space-5));
+  padding-bottom: var(--space-8);
+}
+.steps__item:last-child { padding-bottom: 0; }
+
+.steps__item::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.steps__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 48px;
+  bottom: var(--space-3);
+  width: 1px;
+  background: linear-gradient(to bottom,
+              var(--color-border) 0%,
+              var(--color-border) 70%,
+              transparent 100%);
+}
+
+.steps__visual {
+  width: 22px;
+  height: 22px;
+  color: var(--color-primary);
+  margin-bottom: var(--space-3);
+}
+.steps__title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  margin: 0 0 var(--space-3);
+}
+.steps__text {
+  margin: 0;
+  color: var(--color-text-muted);
+  max-width: 58ch;
+  line-height: var(--leading-relaxed);
+}
+
+.steps__cta { margin-top: var(--space-8); }
+.steps__cta-note {
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+  margin: var(--space-3) 0 0;
+}
+
+/* ==========================================================================
+   Maturity stages (Get Started)
+   ========================================================================== */
+.maturity {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  list-style: none;
+  margin: 0 0 var(--space-8);
+  padding: 0;
+  counter-reset: stage;
+}
+.maturity__stage {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-5);
+  align-items: start;
+  /* Cards are stretched to equal height by the parent grid. Without this,
+     `align-content` defaults to stretch and spreads each card's leftover
+     space across its own auto rows — so a card with shorter copy grows its
+     badge row and its heading drifts below the others. */
+  align-content: start;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  transition: border-color var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out);
+}
+.maturity__stage:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-sm);
+}
+.maturity__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 16%, transparent);
+}
+.maturity__badge svg { width: 20px; height: 20px; }
+
+.maturity__step {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-subtle);
+  margin-bottom: var(--space-2);
+}
+.maturity__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-snug);
+  margin: 0 0 var(--space-2);
+}
+.maturity__text {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+}
+
+/* ==========================================================================
+   CTA panel
+   ========================================================================== */
+.cta-panel {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface-sunken);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+}
+.cta-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 100% at 50% 0%,
+              var(--color-primary-glow) 0%, transparent 70%);
+}
+.cta-panel > * { position: relative; }
+.cta-panel__title { margin-bottom: var(--space-3); }
+.cta-panel__text {
+  color: var(--color-text-muted);
+  max-width: 48ch;
+  margin: 0 auto var(--space-6);
+}
+.cta-panel__note {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-subtle);
+}
+
+@media (min-width: 768px) {
+  .cta-panel { padding: var(--space-9) var(--space-8); }
+}
+
+/* ==========================================================================
+   Forms
+   ========================================================================== */
+.form {
+  max-width: 34rem;
+  margin-top: var(--space-2);
+}
+.field { margin-bottom: var(--space-5); }
+
+.field label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-snug);
+  color: var(--color-text-strong);
+  margin-bottom: var(--space-2);
+}
+
+.field__hint {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-normal);
+  color: var(--color-text-subtle);
+  margin-top: calc(var(--space-1) * -1);
+  margin-bottom: var(--space-2);
+}
+
+.field input, .field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-4);
+
+  font-size: var(--text-base);   /* 16px — prevents iOS zoom-on-focus */
+  color: var(--color-text-strong);
+  background: var(--color-surface);
+  /* The border is the only thing identifying the field, so it is held at
+     3:1 (WCAG 1.4.11) rather than the decorative hairline weight. */
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-xs);
+
+  transition: border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out);
+}
+.field input::placeholder,
+.field textarea::placeholder { color: var(--color-text-subtle); }
+
+.field input:hover, .field select:hover,
+.field textarea:hover { border-color: var(--color-border-hover); }
+
+.field textarea {
+  min-height: 9rem;
+  resize: vertical;
+  line-height: var(--leading-normal);
+}
+
+.field input:focus-visible, .field select:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--color-danger);
+  background: color-mix(in srgb, var(--color-danger-surface) 45%, var(--color-surface));
+}
+
+/* Error sits directly beneath its own field, never batched at the top.
+   Never `display: none` when empty — that drops the live region out of the
+   accessibility tree, and screen readers then miss the first error. It
+   collapses to zero height instead, which is visually identical. */
+.field__error {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+}
+.field__error:empty { margin-top: 0; }
+
+/* Honeypot — off-screen for people and AT, still submitted by bots. */
+.hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Same rule as .field__error: the status region stays in the accessibility
+   tree at all times so `role="status"` actually announces the result. */
+.form__status {
+  display: block;
+  margin: 0 0 var(--space-6);
+  padding: var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+}
+.form__status:empty {
+  margin: 0;
+  padding: 0;
+  border-width: 0;
+}
+.form__status--ok {
+  background: var(--color-success-surface);
+  border-color: var(--color-success-border);
+  color: var(--color-success);
+}
+.form__status--error {
+  background: var(--color-danger-surface);
+  border-color: var(--color-danger-border);
+  color: var(--color-danger);
+}
+
+.form__footnote {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text-subtle);
+}
+
+/* --- Contact side panel ---------------------------------------------------- */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+.contact-aside {
+  display: grid;
+  gap: var(--space-5);
+}
+.contact-aside__item { display: flex; gap: var(--space-4); align-items: flex-start; }
+.contact-aside__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-strong);
+}
+.contact-aside__text {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-snug);
+}
+
+/* ==========================================================================
+   Scroll reveal
+   The hidden start state is gated on [data-reveal-ready], which ui.js sets
+   on <html> only after it has confirmed it can reveal again. Without JS,
+   without IntersectionObserver, or with reduced motion, that attribute is
+   never written and the content simply renders visible.
+   ========================================================================== */
+[data-reveal-ready] [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--dur-slower) var(--ease-out),
+              transform var(--dur-slower) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+[data-reveal-ready] [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal-ready] [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   Responsive
+   Breakpoints: 640 / 768 / 1024 / 1280.
+   ========================================================================== */
+
+/* Below 480px the two CTAs cannot share a row, so they wrap to ragged
+   widths. Stacking them full-width reads as one deliberate control group. */
+@media (max-width: 479px) {
+  .hero__actions { flex-direction: column; align-items: stretch; }
+  .hero__actions .btn { width: 100%; }
+}
+
+@media (min-width: 640px) {
+  .pipeline { grid-template-columns: repeat(2, 1fr); }
+  .value__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 768px) {
+  .hero { padding-block: var(--section-y-lg) var(--section-y); }
+  .pipeline { grid-template-columns: repeat(3, 1fr); }
+  .contact-layout { grid-template-columns: 1fr; }
+  .form { max-width: 36rem; }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: var(--space-9);
+  }
+  .hero__title { max-width: 13ch; }
+
+  .value__grid { grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+  .pipeline { grid-template-columns: repeat(6, 1fr); }
+
+  .contact-layout { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--space-9); }
+
+  /* Steps go horizontal: four columns with a connector rail between them. */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
+  .steps__item {
+    padding-left: 0;
+    padding-bottom: 0;
+    padding-top: calc(40px + var(--space-5));
+  }
+  .steps__item:not(:last-child)::after {
+    left: 48px;
+    right: calc(-1 * var(--space-6));
+    top: 20px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(to right,
+                var(--color-border) 0%,
+                var(--color-border) 70%,
+                transparent 100%);
+  }
+  /* Reserve two lines so a heading that wraps ("Humans stay in command")
+     does not push its own body copy out of line with the other columns. */
+  .steps__title {
+    font-size: var(--text-lg);
+    min-height: calc(2 * var(--leading-snug) * 1em);
+  }
+  .steps__text { font-size: var(--text-sm); }
+
+  .maturity { grid-template-columns: repeat(3, 1fr); }
+  .maturity__stage { grid-template-columns: 1fr; gap: var(--space-4); }
+}
+
+/* ==========================================================================
+   Editions & pricing (pricing.html, home editions teaser)
+   Built only from existing tokens so the brand stays unchanged.
+   ========================================================================== */
+.plans {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 640px)  { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .plans { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .plans--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) and (max-width: 1099px) { .plans--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.plan {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+.plan--featured {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary), var(--shadow-md);
+}
+.plan__tag {
+  align-self: flex-start;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background: var(--color-primary-tint);
+  border-radius: var(--radius-full);
+  padding: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.plan__name {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  margin: 0 0 var(--space-2);
+}
+.plan__price {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  margin: 0;
+  color: var(--color-text-strong);
+}
+.plan__per {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-normal);
+  color: var(--color-text-muted);
+  letter-spacing: 0;
+}
+.plan__sub {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: var(--space-2) 0 var(--space-5);
+  min-height: 2.6em;
+}
+.plan__list {
+  list-style: none;
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  flex: 1 1 auto;
+}
+.plan__list li {
+  position: relative;
+  padding-left: 1.6em;
+  line-height: var(--leading-snug);
+}
+.plan__list li::before {
+  content: "";
+  position: absolute;
+  left: 0.15em;
+  top: 0.32em;
+  width: 0.7em;
+  height: 0.38em;
+  border-left: 2px solid var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  transform: rotate(-45deg);
+}
+.plan .btn { width: 100%; justify-content: center; }
+.plan__note {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+  margin: var(--space-3) 0 0;
+  text-align: center;
+}
+
+.pricing-note {
+  max-width: var(--max-width-prose);
+  margin: var(--space-6) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* Comparison table — scrolls sideways on small screens instead of squashing. */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  -webkit-overflow-scrolling: touch;
+}
+.compare {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.compare caption {
+  text-align: left;
+  padding: var(--space-4) var(--space-5);
+  color: var(--color-text-muted);
+  caption-side: bottom;
+  font-size: var(--text-xs);
+}
+.compare th,
+.compare td {
+  text-align: left;
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+}
+.compare thead th {
+  background: var(--color-bg-subtle);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-strong);
+}
+.compare tbody th { font-weight: var(--weight-medium); color: var(--color-text); }
+.compare td { color: var(--color-text-muted); }
+.compare tbody tr:last-child th,
+.compare tbody tr:last-child td { border-bottom: 0; }
+
+/* FAQ — native <details>, works without JS. */
+.faq { display: grid; gap: var(--space-3); max-width: 820px; }
+.faq details {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+}
+.faq summary {
+  cursor: pointer;
+  font-weight: var(--weight-semibold);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--color-primary); font-weight: var(--weight-bold); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { margin: var(--space-3) 0 0; color: var(--color-text-muted); }
+
+/* Download page */
+.download-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin-top: var(--space-6);
+}
+.download-meta {
+  font-size: var(--text-sm);
+  color: var(--color-text-subtle);
+  margin: var(--space-3) 0 0;
+}
+.os-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 768px) { .os-list { grid-template-columns: repeat(3, 1fr); } }
+.os-list h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.os-list p { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--color-surface-sunken);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 0 0.3em;
+}
+.license-box { margin-top: var(--space-8); }

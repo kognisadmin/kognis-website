@@ -1,0 +1,6 @@
+# Kognis — allow all crawlers full access.
+User-agent: *
+Allow: /
+Disallow: /tokens-preview.html
+
+Sitemap: https://getkognis.com/sitemap.xml

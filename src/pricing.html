@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Kognis Pricing — Free Community, Pro, Enterprise and MSSP editions</title>
+  <meta name="description" content="Kognis pricing: free Community edition, Pro at $750 a month, Enterprise at $1,650 a month, MSSP at $250 per client. No per-seat fees. Bring your own LLM key.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- Theme bootstrap. Must run before first paint, so it is inline and not
+       deferred. No stored preference means "follow the OS", which the
+       prefers-color-scheme block in tokens.css handles. -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("kognis-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) { /* storage disabled — fall through to the OS preference */ }
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+
+  <!-- Canonical & indexing (G1) -->
+  <link rel="canonical" href="https://getkognis.com/pricing.html">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph / Twitter (G2) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kognis">
+  <meta property="og:title" content="Kognis Pricing — Free Community, Pro, Enterprise and MSSP editions">
+  <meta property="og:description" content="Free Community edition. Pro $750/mo, Enterprise $1,650/mo, MSSP $250 per client/mo. No per-seat fees.">
+  <meta property="og:url" content="https://getkognis.com/pricing.html">
+  <meta property="og:image" content="https://getkognis.com/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kognis — your SOC, at machine speed.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kognis Pricing — Free Community, Pro, Enterprise and MSSP editions">
+  <meta name="twitter:description" content="Free Community edition. Pro $750/mo, Enterprise $1,650/mo, MSSP $250 per client/mo. No per-seat fees.">
+  <meta name="twitter:image" content="https://getkognis.com/assets/img/og-cover.png">
+  <!-- Structured data (G3) -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Organization","@id":"https://getkognis.com/#org","name":"Kognis","url":"https://getkognis.com/","logo":"https://getkognis.com/assets/img/logo.svg","email":"admin@getkognis.com","sameAs":["https://github.com/kognisadmin"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"admin@getkognis.com","availableLanguage":"English"}},
+    {"@type":"SoftwareApplication","@id":"https://getkognis.com/#software","name":"Kognis","applicationCategory":"SecurityApplication","applicationSubCategory":"AI SOC analyst","operatingSystem":"Windows 10/11, macOS (Docker Desktop), Linux (Docker)","url":"https://getkognis.com/","softwareRequirements":"Docker Desktop, 8 GB RAM, 10 GB disk","publisher":{"@id":"https://getkognis.com/#org"},"description":"An AI SOC analyst that triages, investigates and resolves security alerts 24/7 inside your existing SIEM and EDR, with humans in command. Free Community edition; paid Pro, Enterprise and MSSP editions.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"0","highPrice":"1650","offerCount":"4","offers":[{"@type":"Offer","name":"Kognis Community","price":"0","priceCurrency":"USD","description":"Free self-hosted edition: AI triage, 2 connectors, 3 users, bring your own LLM key.","url":"https://getkognis.com/pricing.html","availability":"https://schema.org/PreOrder"},{"@type":"Offer","name":"Kognis Pro","price":"750","priceCurrency":"USD","description":"Self-serve plan: investigation, approve-to-act response, 5 connectors, 15 users, monthly reports.","url":"https://getkognis.com/pricing.html","availability":"https://schema.org/InStock","priceSpecification":{"@type":"UnitPriceSpecification","price":"750","priceCurrency":"USD","unitText":"month","billingDuration":"P1M"}},{"@type":"Offer","name":"Kognis Enterprise","price":"1650","priceCurrency":"USD","description":"Auto-act with guardrails, unlimited connectors and users, SSO/SCIM, VPC or air-gapped deployment.","url":"https://getkognis.com/pricing.html","availability":"https://schema.org/InStock","priceSpecification":{"@type":"UnitPriceSpecification","price":"1650","priceCurrency":"USD","unitText":"month","billingDuration":"P1M"}},{"@type":"Offer","name":"Kognis MSSP","price":"250","priceCurrency":"USD","description":"Multi-tenant edition for managed security providers, per client tenant per month, minimum $1,500 a month.","url":"https://getkognis.com/pricing.html","availability":"https://schema.org/InStock","priceSpecification":{"@type":"UnitPriceSpecification","price":"250","priceCurrency":"USD","unitText":"client tenant per month","billingDuration":"P1M"}}]}},
+    {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Kognis Community really free?","acceptedAnswer":{"@type":"Answer","text":"The first public release is coming soon. Yes. Kognis Community is free to download and use for your own security team, with no time limit and no credit card. It runs on your own computer or server with Docker, and you bring your own AI (LLM) API key."}},{"@type":"Question","name":"What do I need to run it?","acceptedAnswer":{"@type":"Answer","text":"A Mac or a Windows 10/11 PC (or a Linux server) with Docker Desktop, 8 GB of memory and 10 GB of free disk space. Download the zip, double-click Start Kognis, and it opens in your browser."}},{"@type":"Question","name":"What does bring your own key (BYOK) mean?","acceptedAnswer":{"@type":"Answer","text":"Kognis uses a large language model to reason about alerts. You connect your own model provider API key, so you pay that provider directly for usage and your data goes only where you choose. Every plan assumes BYOK, which is why prices are low. A Kognis-hosted model is available on paid plans at extra cost."}},{"@type":"Question","name":"How do I buy a Pro, Enterprise or MSSP licence?","acceptedAnswer":{"@type":"Answer","text":"Email admin@getkognis.com with the plan you want and the number of connectors or client tenants. We reply with a licence key and an invoice. The key unlocks the paid features in the same install, so you keep your data and settings."}},{"@type":"Question","name":"Are there per-user fees?","acceptedAnswer":{"@type":"Answer","text":"No. Paid plans are priced per month, not per seat. Pro includes up to 15 users and Enterprise is unlimited. Extra connectors are $100 a month each."}},{"@type":"Question","name":"Is there a discount for paying yearly?","acceptedAnswer":{"@type":"Answer","text":"Yes. Annual prepay saves 10% on Pro, Enterprise and MSSP plans."}},{"@type":"Question","name":"Does my data leave my network?","acceptedAnswer":{"@type":"Answer","text":"Community and self-hosted paid editions run inside your own environment. Alerts go only to the LLM provider you configure. Enterprise can also run fully air-gapped with a self-hosted model."}},{"@type":"Question","name":"What happens if a licence expires?","acceptedAnswer":{"@type":"Answer","text":"Kognis never stops collecting alerts. If a paid licence lapses, it falls back to Community features until you renew, so your SOC is never blinded."}}]},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://getkognis.com/"},{"@type":"ListItem","position":2,"name":"Pricing","item":"https://getkognis.com/pricing.html"}]}
+  ]}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ==== SHARED HEADER (see docs/partials/header.html) ==================== -->
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a class="brand" href="index.html" aria-label="Kognis — home">
+        <svg class="brand__logo" viewBox="0 0 232 64" width="102" height="28" aria-hidden="true" focusable="false">
+          <rect x="8" y="8" width="48" height="48" rx="12" fill="#d7261e"/>
+          <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round">
+            <line x1="26" y1="20" x2="26" y2="44"/>
+            <line x1="26" y1="32" x2="42" y2="20"/>
+            <line x1="26" y1="32" x2="42" y2="44"/>
+          </g>
+          <text x="74" y="43" font-size="38" font-weight="700" letter-spacing="-1" fill="currentColor">Kognis</text>
+        </svg>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="pricing.html" aria-current="page">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="site-nav__cta-item"><a class="site-nav__cta" href="download.html">Free edition</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- ==== /SHARED HEADER =================================================== -->
+
+  <main id="main">
+    <section class="page container" aria-labelledby="pricing-title">
+      <div class="page__head">
+        <span class="eyebrow">Editions &amp; pricing</span>
+        <h1 id="pricing-title">Start free. Pay only when Kognis earns it.</h1>
+        <p class="lede">Kognis Community is free to download and run on your own alerts. Paid editions add investigation, response and team controls, at a price lean SOC teams can afford. No per-seat fees.</p>
+      </div>
+
+      <ul class="plans">
+        <li class="plan plan--featured" data-reveal>
+          <span class="plan__tag">Free forever</span>
+          <h3 class="plan__name">Community</h3>
+          <p class="plan__price">$0<span class="plan__per"></span></p>
+          <p class="plan__sub">For one team trying AI triage on real alerts.</p>
+          <ul class="plan__list">
+            <li>AI triage with confidence score and written rationale</li>
+            <li>Recommend-only mode (Kognis never acts on its own)</li>
+            <li>2 connectors: one SIEM and one EDR</li>
+            <li>Up to 3 users, about 500 alerts a day</li>
+            <li>Bring your own LLM key</li>
+            <li>Runs on your own machine with Docker</li>
+          </ul>
+          <a class="btn btn--primary" href="download.html">Get notified</a>
+          <p class="plan__note">Free download coming soon</p>
+        </li>
+        <li class="plan" data-reveal>
+          <span class="plan__tag">For teams</span>
+          <h3 class="plan__name">Pro</h3>
+          <p class="plan__price">$750<span class="plan__per">/month</span></p>
+          <p class="plan__sub">For SOC teams ready to let Kognis act, with approval.</p>
+          <ul class="plan__list">
+            <li>Everything in Community</li>
+            <li>Full investigation with correlated entities</li>
+            <li>Approve-to-act response and containment</li>
+            <li>5 connectors included</li>
+            <li>Up to 15 users, about 5,000 alerts a day</li>
+            <li>Monthly value reports, SSO, audit export</li>
+            <li>Email support, next business day</li>
+          </ul>
+          <a class="btn btn--secondary" href="mailto:admin@getkognis.com?subject=Kognis%20Pro%20licence">Buy a Pro licence</a>
+          <p class="plan__note">Save 10% with annual prepay</p>
+        </li>
+        <li class="plan" data-reveal>
+          <span class="plan__tag">For larger SOCs</span>
+          <h3 class="plan__name">Enterprise</h3>
+          <p class="plan__price">$1,650<span class="plan__per">/month</span></p>
+          <p class="plan__sub">For larger SOCs that need automation and control.</p>
+          <ul class="plan__list">
+            <li>Everything in Pro</li>
+            <li>Auto-act with guardrails per action class</li>
+            <li>Unlimited connectors and users</li>
+            <li>SSO, SCIM and custom roles</li>
+            <li>Your VPC or air-gapped deployment</li>
+            <li>Branded reports, audit retention controls</li>
+            <li>SLA and a named contact</li>
+          </ul>
+          <a class="btn btn--secondary" href="mailto:admin@getkognis.com?subject=Kognis%20Enterprise%20licence">Buy an Enterprise licence</a>
+          <p class="plan__note">Save 10% with annual prepay</p>
+        </li>
+        <li class="plan" data-reveal>
+          <span class="plan__tag">For providers</span>
+          <h3 class="plan__name">MSSP</h3>
+          <p class="plan__price">$250<span class="plan__per">/client/month</span></p>
+          <p class="plan__sub">For managed security providers. Minimum $1,500 a month.</p>
+          <ul class="plan__list">
+            <li>Everything in Enterprise</li>
+            <li>Multi-tenant parent and child tenants</li>
+            <li>Per-client isolation and reporting</li>
+            <li>Add clients as you grow</li>
+            <li>Invoice billing</li>
+          </ul>
+          <a class="btn btn--secondary" href="mailto:admin@getkognis.com?subject=Kognis%20MSSP%20licence">Talk to us about MSSP</a>
+          <p class="plan__note">Minimum $1,500/month</p>
+        </li>
+      </ul>
+      <p class="pricing-note">Prices assume you bring your own LLM API key (BYOK), so you pay your model provider directly for AI usage. A Kognis-hosted model is available on paid plans at usage cost. Extra connectors on Pro are $100 a month each.</p>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Compare editions</span>
+          <h2 class="section__title" id="compare-title">What each edition includes</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="compare">
+            <caption>All prices in US dollars, billed monthly. Limits are starting points and may change as we learn from real usage.</caption>
+            <thead>
+              <tr><th scope="col">Feature</th><th scope="col">Community</th><th scope="col">Pro</th><th scope="col">Enterprise</th><th scope="col">MSSP</th></tr>
+            </thead>
+            <tbody>
+            <tr><th scope="row">AI triage with confidence and rationale</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Autonomy</th><td>Recommend only</td><td>Approve to act</td><td>Auto-act with guardrails</td><td>Auto-act with guardrails</td></tr>
+            <tr><th scope="row">Investigation (correlated entities)</th><td>&mdash;</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Containment and write-back to SIEM/EDR</th><td>&mdash;</td><td>Approval required</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Connectors</th><td>2</td><td>5 included, then $100/mo each</td><td>Unlimited</td><td>Unlimited</td></tr>
+            <tr><th scope="row">Alert volume</th><td>~500 a day</td><td>~5,000 a day</td><td>By contract</td><td>By contract</td></tr>
+            <tr><th scope="row">Users</th><td>Up to 3</td><td>Up to 15</td><td>Unlimited</td><td>Unlimited</td></tr>
+            <tr><th scope="row">LLM</th><td>Your own key</td><td>Your own key or hosted (extra)</td><td>Own key, hosted or self-hosted</td><td>Own key, hosted or self-hosted</td></tr>
+            <tr><th scope="row">Shadow-mode agreement report</th><td>One-off</td><td>Ongoing</td><td>Ongoing with exports</td><td>Ongoing with exports</td></tr>
+            <tr><th scope="row">Value and ROI reports</th><td>&mdash;</td><td>Monthly</td><td>Monthly, branded</td><td>Per client, branded</td></tr>
+            <tr><th scope="row">Access control</th><td>Basic roles</td><td>SSO</td><td>SSO, SCIM, custom roles</td><td>SSO, SCIM, custom roles</td></tr>
+            <tr><th scope="row">Tamper-evident audit trail</th><td>View</td><td>Export</td><td>Export and retention</td><td>Export and retention</td></tr>
+            <tr><th scope="row">Multi-tenancy</th><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>Yes</td></tr>
+            <tr><th scope="row">Deployment</th><td>Docker on your machine</td><td>Docker or Kognis cloud</td><td>Cloud, your VPC, air-gapped</td><td>Cloud, your VPC, air-gapped</td></tr>
+            <tr><th scope="row">Support</th><td>GitHub community</td><td>Email, next business day</td><td>SLA, named contact</td><td>SLA, named contact</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section__title" id="faq-title">Questions about editions and licences</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Is Kognis Community really free?</summary>
+            <p>The first public release is coming soon. Yes. Kognis Community is free to download and use for your own security team, with no time limit and no credit card. It runs on your own computer or server with Docker, and you bring your own AI (LLM) API key.</p>
+          </details>
+          <details>
+            <summary>What do I need to run it?</summary>
+            <p>A Mac or a Windows 10/11 PC (or a Linux server) with Docker Desktop, 8 GB of memory and 10 GB of free disk space. Download the zip, double-click Start Kognis, and it opens in your browser.</p>
+          </details>
+          <details>
+            <summary>What does bring your own key (BYOK) mean?</summary>
+            <p>Kognis uses a large language model to reason about alerts. You connect your own model provider API key, so you pay that provider directly for usage and your data goes only where you choose. Every plan assumes BYOK, which is why prices are low. A Kognis-hosted model is available on paid plans at extra cost.</p>
+          </details>
+          <details>
+            <summary>How do I buy a Pro, Enterprise or MSSP licence?</summary>
+            <p>Email admin@getkognis.com with the plan you want and the number of connectors or client tenants. We reply with a licence key and an invoice. The key unlocks the paid features in the same install, so you keep your data and settings.</p>
+          </details>
+          <details>
+            <summary>Are there per-user fees?</summary>
+            <p>No. Paid plans are priced per month, not per seat. Pro includes up to 15 users and Enterprise is unlimited. Extra connectors are $100 a month each.</p>
+          </details>
+          <details>
+            <summary>Is there a discount for paying yearly?</summary>
+            <p>Yes. Annual prepay saves 10% on Pro, Enterprise and MSSP plans.</p>
+          </details>
+          <details>
+            <summary>Does my data leave my network?</summary>
+            <p>Community and self-hosted paid editions run inside your own environment. Alerts go only to the LLM provider you configure. Enterprise can also run fully air-gapped with a self-hosted model.</p>
+          </details>
+          <details>
+            <summary>What happens if a licence expires?</summary>
+            <p>Kognis never stops collecting alerts. If a paid licence lapses, it falls back to Community features until you renew, so your SOC is never blinded.</p>
+          </details>
+        </div>
+
+        <div class="cta-panel license-box">
+          <h2 class="cta-panel__title">Buying a licence</h2>
+          <p class="cta-panel__text">Email <a href="mailto:admin@getkognis.com">admin@getkognis.com</a> with the edition you want. You get a licence key that unlocks paid features in the install you already run, so nothing needs reinstalling.</p>
+          <div class="hero__actions" style="justify-content:center">
+            <a class="btn btn--primary btn--lg" href="mailto:admin@getkognis.com?subject=Kognis%20licence">Email for a licence <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--secondary btn--lg" href="mailto:admin@getkognis.com?subject=Notify%20me%20when%20Kognis%20Community%20is%20available">Notify me about Community</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==== SHARED FOOTER (see docs/partials/footer.html) ==================== -->
+  <footer class="site-footer">
+    <div class="site-footer__inner container">
+      <div class="site-footer__brand">
+        <svg class="brand__logo" viewBox="0 0 232 64" width="94" height="26" aria-hidden="true" focusable="false">
+          <rect x="8" y="8" width="48" height="48" rx="12" fill="#d7261e"/>
+          <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round">
+            <line x1="26" y1="20" x2="26" y2="44"/>
+            <line x1="26" y1="32" x2="42" y2="20"/>
+            <line x1="26" y1="32" x2="42" y2="44"/>
+          </g>
+          <text x="74" y="43" font-size="38" font-weight="700" letter-spacing="-1" fill="currentColor">Kognis</text>
+        </svg>
+        <p class="site-footer__tagline">An AI SOC analyst that works inside the stack you already run.</p>
+      </div>
+
+      <nav aria-label="Footer">
+        <ul class="site-footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="get-started.html">Get Started</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__meta">
+        <p>&copy; 2026 Kognis</p>
+        <p>Licensing: <a href="mailto:admin@getkognis.com">admin@getkognis.com</a></p>
+      </div>
+    </div>
+  </footer>
+  <!-- ==== /SHARED FOOTER =================================================== -->
+</body>
+</html>

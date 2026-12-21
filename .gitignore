@@ -1,0 +1,18 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Secrets — never commit real config
+src/config.php
+
+# Local artifacts
+node_modules/
+*.log
+*Zone.Identifier
+
+# Internal working notes (never publish)
+.claude/
+memory/

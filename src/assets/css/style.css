@@ -1,0 +1,22 @@
+/* ==========================================================================
+   Kognis — compatibility entry point.
+
+   The stylesheet is now split into four layers, loaded in this order:
+
+     1. tokens.css      design tokens (primitives → semantics → themes)
+     2. base.css        reset, webfont, typography, focus
+     3. layout.css      page shell: container, header, nav, footer, sections
+     4. components.css  reusable UI: button, card, form, hero, steps, …
+
+   Pages should link all four directly so the browser can fetch them in
+   parallel — see any file in src/*.html for the canonical <head> block.
+
+   This file exists only so that older references to `style.css` keep
+   working. It uses @import, which serialises the requests, so prefer the
+   four <link> tags on anything performance-sensitive.
+   ========================================================================== */
+
+@import "tokens.css";
+@import "base.css";
+@import "layout.css";
+@import "components.css";

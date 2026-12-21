@@ -1,0 +1,511 @@
+"""Regenerate the download-dependent parts of the Kognis static site.
+
+Usage:  python3 tools/build_site.py src            (from the repo root)
+
+To switch the free download ON once Kognis Community is ready, set
+DOWNLOAD_ENABLED = True below, run the script, review, commit and push.
+Every edit here is idempotent: running it twice gives the same result.
+Shared header/footer, pricing.html, download.html, 404.html, sitemap.xml and
+robots.txt are (re)generated; index/get-started/contact are patched in place."""
+import re, sys, pathlib
+
+# ---- The one switch ---------------------------------------------------------
+DOWNLOAD_ENABLED = False
+# -----------------------------------------------------------------------------
+
+SRC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "src")
+ON = DOWNLOAD_ENABLED
+NOTIFY = "mailto:admin@getkognis.com?subject=Notify%20me%20when%20Kognis%20Community%20is%20available"
+NAV_CTA = "Download free" if ON else "Free edition"
+DOMAIN = "https://getkognis.com"
+EMAIL = "admin@getkognis.com"
+RELEASES = "https://github.com/kognisadmin/kognis-community/releases/latest"
+REPO = "https://github.com/kognisadmin/kognis-community"
+ARROW = '<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+DL_ICON = '<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
+
+PAGES = [  # file, nav label (None = not in main nav)
+    ("index.html", "Home"),
+    ("how-it-works.html", "How It Works"),
+    ("pricing.html", "Pricing"),
+    ("contact.html", "Contact"),
+]
+
+
+def nav(active):
+    items = []
+    for f, label in PAGES:
+        cur = ' aria-current="page"' if f == active else ""
+        items.append(f'          <li><a href="{f}"{cur}>{label}</a></li>')
+    cur = ' aria-current="page"' if active == "download.html" else ""
+    items.append(f'          <li class="site-nav__cta-item"><a class="site-nav__cta" href="download.html"{cur}>{NAV_CTA}</a></li>')
+    return ('<nav class="site-nav" id="site-nav" aria-label="Primary">\n        <ul>\n'
+            + "\n".join(items) + "\n        </ul>\n      </nav>")
+
+
+FOOTER_NAV = """<nav aria-label="Footer">
+        <ul class="site-footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="get-started.html">Get Started</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>"""
+
+FOOTER_META = f"""<div class="site-footer__meta">
+        <p>&copy; 2026 Kognis</p>
+        <p>Licensing: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+      </div>"""
+
+
+def fix_shell(html, fname):
+    html = re.sub(r'<nav class="site-nav".*?</nav>', nav(fname), html, flags=re.S)
+    html = re.sub(r'<nav aria-label="Footer">.*?</nav>', FOOTER_NAV, html, flags=re.S)
+    html = re.sub(r'<div class="site-footer__meta">.*?</div>', FOOTER_META, html, flags=re.S)
+    html = html.replace("https://www.kognis.example", DOMAIN)
+    html = re.sub(r'\s*<!-- Canonical & indexing \(G1\)\. Absolute URLs use the placeholder domain;\s*find-replace https://www\.kognis\.example at deploy\. -->',
+                  "\n  <!-- Canonical & indexing (G1) -->", html)
+    html = html.replace("<!-- Canonical & indexing (G1). Absolute URLs use the placeholder domain;\n       find-replace " + DOMAIN + " at deploy. -->", "<!-- Canonical & indexing (G1) -->")
+    return html
+
+
+ORG = (f'{{"@type":"Organization","@id":"{DOMAIN}/#org","name":"Kognis","url":"{DOMAIN}/",'
+       f'"logo":"{DOMAIN}/assets/img/logo.svg","email":"{EMAIL}",'
+       f'"sameAs":["https://github.com/kognisadmin"],'
+       f'"contactPoint":{{"@type":"ContactPoint","contactType":"sales","email":"{EMAIL}","availableLanguage":"English"}}}}')
+
+
+def crumbs(name, f):
+    return (f'{{"@type":"BreadcrumbList","itemListElement":['
+            f'{{"@type":"ListItem","position":1,"name":"Home","item":"{DOMAIN}/"}},'
+            f'{{"@type":"ListItem","position":2,"name":"{name}","item":"{DOMAIN}/{f}"}}]}}')
+
+
+def head_from(template, title, desc, fname, ogdesc, jsonld):
+    """Reuse index.html's <head> (fonts, theme bootstrap, css) with new meta."""
+    h = template
+    url = f"{DOMAIN}/{fname}"
+    h = re.sub(r"<title>.*?</title>", f"<title>{title}</title>", h)
+    h = re.sub(r'<meta name="description" content=".*?">', f'<meta name="description" content="{desc}">', h)
+    h = re.sub(r'<link rel="canonical" href=".*?">', f'<link rel="canonical" href="{url}">', h)
+    h = re.sub(r'<meta property="og:title" content=".*?">', f'<meta property="og:title" content="{title}">', h)
+    h = re.sub(r'<meta property="og:description" content=".*?">', f'<meta property="og:description" content="{ogdesc}">', h)
+    h = re.sub(r'<meta property="og:url" content=".*?">', f'<meta property="og:url" content="{url}">', h)
+    h = re.sub(r'<meta name="twitter:title" content=".*?">', f'<meta name="twitter:title" content="{title}">', h)
+    h = re.sub(r'<meta name="twitter:description" content=".*?">', f'<meta name="twitter:description" content="{ogdesc}">', h)
+    h = re.sub(r'<script type="application/ld\+json">.*?</script>',
+               '<script type="application/ld+json">\n  ' + jsonld + '\n  </script>', h, flags=re.S)
+    return h
+
+
+# ---------------------------------------------------------------- pages ----
+OFFERS = [
+    ("Kognis Community", "0", "Free self-hosted edition: AI triage, 2 connectors, 3 users, bring your own LLM key."),
+    ("Kognis Pro", "750", "Self-serve plan: investigation, approve-to-act response, 5 connectors, 15 users, monthly reports."),
+    ("Kognis Enterprise", "1650", "Auto-act with guardrails, unlimited connectors and users, SSO/SCIM, VPC or air-gapped deployment."),
+    ("Kognis MSSP", "250", "Multi-tenant edition for managed security providers, per client tenant per month, minimum $1,500 a month."),
+]
+
+
+def offer_ld(name, price, desc):
+    avail = "InStock" if (ON or price != "0") else "PreOrder"
+    spec = ""
+    if price != "0":
+        spec = (f',"priceSpecification":{{"@type":"UnitPriceSpecification","price":"{price}",'
+                f'"priceCurrency":"USD","unitText":"{"client tenant per month" if "MSSP" in name else "month"}",'
+                f'"billingDuration":"P1M"}}')
+    return (f'{{"@type":"Offer","name":"{name}","price":"{price}","priceCurrency":"USD",'
+            f'"description":"{desc}","url":"{DOMAIN}/pricing.html","availability":"https://schema.org/{avail}"{spec}}}')
+
+
+SOFTWARE = (f'{{"@type":"SoftwareApplication","@id":"{DOMAIN}/#software","name":"Kognis",'
+            f'"applicationCategory":"SecurityApplication","applicationSubCategory":"AI SOC analyst",'
+            f'"operatingSystem":"Windows 10/11, macOS (Docker Desktop), Linux (Docker)",'
+            f'"url":"{DOMAIN}/",'
+            + (f'"downloadUrl":"{RELEASES}","installUrl":"{DOMAIN}/download.html",' if ON else "")
+            + f''
+            f'"softwareRequirements":"Docker Desktop, 8 GB RAM, 10 GB disk",'
+            f'"publisher":{{"@id":"{DOMAIN}/#org"}},'
+            f'"description":"An AI SOC analyst that triages, investigates and resolves security alerts 24/7 inside your existing SIEM and EDR, with humans in command. Free Community edition; paid Pro, Enterprise and MSSP editions.",'
+            f'"offers":{{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"0","highPrice":"1650","offerCount":"4","offers":['
+            + ",".join(offer_ld(*o) for o in OFFERS) + "]}}")
+
+FAQ = [
+    ("Is Kognis Community really free?",
+     ("" if ON else "The first public release is coming soon. ") + "Yes. Kognis Community is free to download and use for your own security team, with no time limit and no credit card. It runs on your own computer or server with Docker, and you bring your own AI (LLM) API key."),
+    ("What do I need to run it?",
+     "A Mac or a Windows 10/11 PC (or a Linux server) with Docker Desktop, 8 GB of memory and 10 GB of free disk space. Download the zip, double-click Start Kognis, and it opens in your browser."),
+    ("What does bring your own key (BYOK) mean?",
+     "Kognis uses a large language model to reason about alerts. You connect your own model provider API key, so you pay that provider directly for usage and your data goes only where you choose. Every plan assumes BYOK, which is why prices are low. A Kognis-hosted model is available on paid plans at extra cost."),
+    ("How do I buy a Pro, Enterprise or MSSP licence?",
+     f"Email {EMAIL} with the plan you want and the number of connectors or client tenants. We reply with a licence key and an invoice. The key unlocks the paid features in the same install, so you keep your data and settings."),
+    ("Are there per-user fees?",
+     "No. Paid plans are priced per month, not per seat. Pro includes up to 15 users and Enterprise is unlimited. Extra connectors are $100 a month each."),
+    ("Is there a discount for paying yearly?",
+     "Yes. Annual prepay saves 10% on Pro, Enterprise and MSSP plans."),
+    ("Does my data leave my network?",
+     "Community and self-hosted paid editions run inside your own environment. Alerts go only to the LLM provider you configure. Enterprise can also run fully air-gapped with a self-hosted model."),
+    ("What happens if a licence expires?",
+     "Kognis never stops collecting alerts. If a paid licence lapses, it falls back to Community features until you renew, so your SOC is never blinded."),
+]
+
+FAQ_LD = ('{"@type":"FAQPage","mainEntity":['
+          + ",".join(f'{{"@type":"Question","name":"{q}","acceptedAnswer":{{"@type":"Answer","text":"{a}"}}}}' for q, a in FAQ)
+          + "]}")
+
+
+def plan_card(tag, name, price, per, sub, items, btn_label, href, primary, note, featured=False):
+    lis = "\n".join(f"            <li>{i}</li>" for i in items)
+    tag_html = f'\n          <span class="plan__tag">{tag}</span>' if tag else ""
+    cls = "plan plan--featured" if featured else "plan"
+    bcls = "btn btn--primary" if primary else "btn btn--secondary"
+    note_html = f'\n          <p class="plan__note">{note}</p>' if note else ""
+    return f"""        <li class="{cls}" data-reveal>{tag_html}
+          <h3 class="plan__name">{name}</h3>
+          <p class="plan__price">{price}<span class="plan__per">{per}</span></p>
+          <p class="plan__sub">{sub}</p>
+          <ul class="plan__list">
+{lis}
+          </ul>
+          <a class="{bcls}" href="{href}">{btn_label}</a>{note_html}
+        </li>"""
+
+
+def mailto(plan):
+    return f"mailto:{EMAIL}?subject=Kognis%20{plan}%20licence"
+
+
+PLANS = [
+    plan_card("Free forever", "Community", "$0", "", "For one team trying AI triage on real alerts.",
+              ["AI triage with confidence score and written rationale", "Recommend-only mode (Kognis never acts on its own)",
+               "2 connectors: one SIEM and one EDR", "Up to 3 users, about 500 alerts a day",
+               "Bring your own LLM key", "Runs on your own machine with Docker"],
+              *(("Download free", "download.html", True, "No sign-up, no credit card") if ON
+                else ("Get notified", "download.html", True, "Free download coming soon")), featured=True),
+    plan_card("For teams", "Pro", "$750", "/month", "For SOC teams ready to let Kognis act, with approval.",
+              ["Everything in Community", "Full investigation with correlated entities", "Approve-to-act response and containment",
+               "5 connectors included", "Up to 15 users, about 5,000 alerts a day", "Monthly value reports, SSO, audit export",
+               "Email support, next business day"],
+              "Buy a Pro licence", mailto("Pro"), False, "Save 10% with annual prepay"),
+    plan_card("For larger SOCs", "Enterprise", "$1,650", "/month", "For larger SOCs that need automation and control.",
+              ["Everything in Pro", "Auto-act with guardrails per action class", "Unlimited connectors and users",
+               "SSO, SCIM and custom roles", "Your VPC or air-gapped deployment", "Branded reports, audit retention controls",
+               "SLA and a named contact"],
+              "Buy an Enterprise licence", mailto("Enterprise"), False, "Save 10% with annual prepay"),
+    plan_card("For providers", "MSSP", "$250", "/client/month", "For managed security providers. Minimum $1,500 a month.",
+              ["Everything in Enterprise", "Multi-tenant parent and child tenants", "Per-client isolation and reporting",
+               "Add clients as you grow", "Invoice billing"],
+              "Talk to us about MSSP", mailto("MSSP"), False, "Minimum $1,500/month"),
+]
+
+COMPARE_ROWS = [
+    ("AI triage with confidence and rationale", "Yes", "Yes", "Yes", "Yes"),
+    ("Autonomy", "Recommend only", "Approve to act", "Auto-act with guardrails", "Auto-act with guardrails"),
+    ("Investigation (correlated entities)", "&mdash;", "Yes", "Yes", "Yes"),
+    ("Containment and write-back to SIEM/EDR", "&mdash;", "Approval required", "Yes", "Yes"),
+    ("Connectors", "2", "5 included, then $100/mo each", "Unlimited", "Unlimited"),
+    ("Alert volume", "~500 a day", "~5,000 a day", "By contract", "By contract"),
+    ("Users", "Up to 3", "Up to 15", "Unlimited", "Unlimited"),
+    ("LLM", "Your own key", "Your own key or hosted (extra)", "Own key, hosted or self-hosted", "Own key, hosted or self-hosted"),
+    ("Shadow-mode agreement report", "One-off", "Ongoing", "Ongoing with exports", "Ongoing with exports"),
+    ("Value and ROI reports", "&mdash;", "Monthly", "Monthly, branded", "Per client, branded"),
+    ("Access control", "Basic roles", "SSO", "SSO, SCIM, custom roles", "SSO, SCIM, custom roles"),
+    ("Tamper-evident audit trail", "View", "Export", "Export and retention", "Export and retention"),
+    ("Multi-tenancy", "&mdash;", "&mdash;", "&mdash;", "Yes"),
+    ("Deployment", "Docker on your machine", "Docker or Kognis cloud", "Cloud, your VPC, air-gapped", "Cloud, your VPC, air-gapped"),
+    ("Support", "GitHub community", "Email, next business day", "SLA, named contact", "SLA, named contact"),
+]
+
+
+def compare_table():
+    rows = "\n".join(
+        f'            <tr><th scope="row">{r[0]}</th>' + "".join(f"<td>{c}</td>" for c in r[1:]) + "</tr>"
+        for r in COMPARE_ROWS)
+    return f"""        <div class="table-wrap">
+          <table class="compare">
+            <caption>All prices in US dollars, billed monthly. Limits are starting points and may change as we learn from real usage.</caption>
+            <thead>
+              <tr><th scope="col">Feature</th><th scope="col">Community</th><th scope="col">Pro</th><th scope="col">Enterprise</th><th scope="col">MSSP</th></tr>
+            </thead>
+            <tbody>
+{rows}
+            </tbody>
+          </table>
+        </div>"""
+
+
+def faq_html():
+    return "\n".join(f"""          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>""" for q, a in FAQ)
+
+
+PRICING_MAIN = f"""  <main id="main">
+    <section class="page container" aria-labelledby="pricing-title">
+      <div class="page__head">
+        <span class="eyebrow">Editions &amp; pricing</span>
+        <h1 id="pricing-title">Start free. Pay only when Kognis earns it.</h1>
+        <p class="lede">Kognis Community is free to download and run on your own alerts. Paid editions add investigation, response and team controls, at a price lean SOC teams can afford. No per-seat fees.</p>
+      </div>
+
+      <ul class="plans">
+{chr(10).join(PLANS)}
+      </ul>
+      <p class="pricing-note">Prices assume you bring your own LLM API key (BYOK), so you pay your model provider directly for AI usage. A Kognis-hosted model is available on paid plans at usage cost. Extra connectors on Pro are $100 a month each.</p>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Compare editions</span>
+          <h2 class="section__title" id="compare-title">What each edition includes</h2>
+        </div>
+{compare_table()}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section__title" id="faq-title">Questions about editions and licences</h2>
+        </div>
+        <div class="faq">
+{faq_html()}
+        </div>
+
+        <div class="cta-panel license-box">
+          <h2 class="cta-panel__title">Buying a licence</h2>
+          <p class="cta-panel__text">Email <a href="mailto:{EMAIL}">{EMAIL}</a> with the edition you want. You get a licence key that unlocks paid features in the install you already run, so nothing needs reinstalling.</p>
+          <div class="hero__actions" style="justify-content:center">
+            <a class="btn btn--primary btn--lg" href="mailto:{EMAIL}?subject=Kognis%20licence">Email for a licence {ARROW}</a>
+            {'<a class="btn btn--secondary btn--lg" href="download.html">Download Community free</a>' if ON else f'<a class="btn btn--secondary btn--lg" href="{NOTIFY}">Notify me about Community</a>'}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>"""
+
+DL_EYEBROW = "Free download" if ON else "Free edition &middot; coming soon"
+DL_H1 = "Download Kognis Community" if ON else "Kognis Community, free and coming soon"
+DL_STEP2 = (f'Click <a href="{RELEASES}" rel="noopener">Download</a>' if ON else "Download")
+DL_HERO = (f"""        <div class="download-hero">
+          <a class="btn btn--primary btn--lg" href="{RELEASES}" rel="noopener">Download for Mac, Windows or Linux {DL_ICON}</a>
+          <a class="btn btn--secondary btn--lg" href="{REPO}" rel="noopener">View on GitHub</a>
+        </div>
+        <p class="download-meta">Get <strong>Kognis-Community.zip</strong> from the latest release on GitHub. Needs Docker Desktop, 8 GB memory and 10 GB disk.</p>""" if ON else f"""        <p class="download-meta"><strong>The free download is coming soon.</strong> We are finishing the first public release and will open downloads once it is fully ready. Ask to be told the day it goes live.</p>
+        <div class="download-hero">
+          <a class="btn btn--primary btn--lg" href="{NOTIFY}">Notify me when it's ready {ARROW}</a>
+          <a class="btn btn--secondary btn--lg" href="pricing.html">Compare editions</a>
+        </div>
+        <p class="download-meta">Installing will take three steps on Mac, Windows or Linux. Needs Docker Desktop, 8 GB memory and 10 GB disk.</p>""")
+
+DOWNLOAD_MAIN = f"""  <main id="main">
+    <section class="page container" aria-labelledby="download-title">
+      <div class="page__head">
+        <span class="eyebrow">{DL_EYEBROW}</span>
+        <h1 id="download-title">{DL_H1}</h1>
+        <p class="lede">The free AI SOC analyst that runs on your own computer. Your alerts stay with you. No sign-up, no credit card.</p>
+{DL_HERO}
+      </div>
+
+      <ol class="steps">
+        <li class="steps__item" data-reveal>
+          <h2 class="steps__title">Install Docker Desktop (free)</h2>
+          <p class="steps__text">Kognis runs inside Docker Desktop. Download it for <a href="https://docs.docker.com/desktop/setup/install/mac-install/" rel="noopener">Mac</a> or <a href="https://docs.docker.com/desktop/setup/install/windows-install/" rel="noopener">Windows</a>, install it like any other app, and open it once. On Linux, install <a href="https://docs.docker.com/engine/install/" rel="noopener">Docker Engine</a>.</p>
+        </li>
+        <li class="steps__item" data-reveal>
+          <h2 class="steps__title">Download and unzip Kognis</h2>
+          <p class="steps__text">{DL_STEP2}, get <span class="inline-code">Kognis-Community.zip</span> from the latest release, and unzip it anywhere, for example in your Documents folder.</p>
+        </li>
+        <li class="steps__item" data-reveal>
+          <h2 class="steps__title">Double-click Start Kognis</h2>
+          <p class="steps__text">On Mac, open <span class="inline-code">Start Kognis.command</span>. On Windows, open <span class="inline-code">Start Kognis.bat</span>. The first start takes a few minutes, then your browser opens Kognis at <span class="inline-code">http://localhost:8000</span>. Add your LLM key and connect one SIEM and one EDR.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="included-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">What you get free</span>
+          <h2 class="section__title" id="included-title">Real AI triage on your real alerts</h2>
+        </div>
+        <ul class="os-list">
+          <li class="card" data-reveal>
+            <h3>Triage every alert</h3>
+            <p>Each alert gets a verdict, a confidence score and a written rationale, in recommend-only mode.</p>
+          </li>
+          <li class="card" data-reveal>
+            <h3>Two connectors, three users</h3>
+            <p>Connect one SIEM and one EDR, such as Splunk, Microsoft Sentinel, Elastic or CrowdStrike, for up to 3 analysts.</p>
+          </li>
+          <li class="card" data-reveal>
+            <h3>Private by design</h3>
+            <p>Kognis listens only on your own computer and sends alerts only to the LLM provider whose key you add.</p>
+          </li>
+        </ul>
+        <p class="pricing-note">Need Kognis to act, more connectors, more users or support? <a href="pricing.html">Compare paid editions</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a> for a licence key. It unlocks paid features in the same install.</p>
+      </div>
+    </section>
+  </main>"""
+
+NOTFOUND_MAIN = """  <main id="main">
+    <section class="page container">
+      <div class="page__head">
+        <span class="eyebrow">404</span>
+        <h1>This page does not exist</h1>
+        <p class="lede">The link may be old or mistyped. These pages will get you where you are going.</p>
+        <div class="download-hero">
+          <a class="btn btn--primary btn--lg" href="/download.html">Download Kognis free</a>
+          <a class="btn btn--secondary btn--lg" href="/">Go to the home page</a>
+        </div>
+      </div>
+    </section>
+  </main>"""
+
+HOME_EDITIONS = f"""    <!-- ==== Editions teaser =============================================== -->
+    <section class="section section--alt" aria-labelledby="editions-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Editions</span>
+          <h2 class="section__title" id="editions-title">Free to start. Affordable to grow.</h2>
+          <p class="lede">Download Kognis Community free and run it on your own alerts today. Upgrade with a licence key when you want Kognis to investigate and act, with no reinstall.</p>
+        </div>
+        <ul class="plans plans--three">
+{PLANS[0]}
+{PLANS[1]}
+{PLANS[2]}
+        </ul>
+        <p class="pricing-note">Managed security provider? <a href="pricing.html">MSSP pricing</a> is $250 per client a month. See the <a href="pricing.html">full comparison</a>.</p>
+      </div>
+    </section>
+
+"""
+
+
+def build_page(template, fname, title, desc, ogdesc, jsonld, main, robots="index, follow"):
+    head_end = template.index("</head>")
+    head = head_from(template[:head_end], title, desc, fname, ogdesc, jsonld)
+    head = head.replace('<meta name="robots" content="index, follow">', f'<meta name="robots" content="{robots}">')
+    body = template[head_end:]
+    body = re.sub(r"  <main id=\"main\">.*?</main>", lambda m: main, body, flags=re.S)
+    return fix_shell(head + body, fname)
+
+
+HOME_DESC_TAIL = ("Download the free Community edition, or upgrade to Pro from $750 a month." if ON
+                  else "Free Community edition coming soon; Pro from $750 a month.")
+
+GS_CTA = f"""<div class="cta-panel">
+        <h2 class="cta-panel__title">{"Start free in minutes" if ON else "Start free, soon"}</h2>
+        <p class="cta-panel__text">{"Download Kognis Community, double-click Start, and it begins in shadow mode on your own alerts. No sign-up, no credit card, no sales call." if ON else "Kognis Community, the free edition, is almost ready. It will begin in shadow mode on your own alerts. Ask to be notified, or compare the paid editions now."}</p>
+        <div class="hero__actions" style="justify-content:center">
+          {f'<a class="btn btn--primary btn--lg" href="download.html">Download free {DL_ICON}</a>' if ON else f'<a class="btn btn--primary btn--lg" href="{NOTIFY}">Notify me {ARROW}</a>'}
+          <a class="btn btn--secondary btn--lg" href="pricing.html">Compare paid editions</a>
+        </div>
+      </div>
+    </section>"""
+
+CONTACT_TRY = ('If you just want to try it, <a href="download.html">download Kognis Community free</a> and run it on your own alerts today.' if ON
+               else 'The free <a href="download.html">Kognis Community</a> edition is coming soon. Paid editions are listed on the <a href="pricing.html">pricing page</a>.')
+
+
+HOWTO = (''
+    f'{{"@type":"HowTo","name":"Install Kognis Community","totalTime":"PT15M","step":['
+    + '{"@type":"HowToStep","position":1,"name":"Install Docker Desktop","text":"Download and install Docker Desktop for Mac or Windows, then open it once."},'
+    + '{"@type":"HowToStep","position":2,"name":"Download and unzip Kognis","text":"Download Kognis-Community.zip from the latest GitHub release and unzip it."},'
+    + '{"@type":"HowToStep","position":3,"name":"Start Kognis","text":"Double-click Start Kognis. Your browser opens Kognis at http://localhost:8000."}]},\n    '
+)
+
+
+def main():
+    index = (SRC / "index.html").read_text()
+    index = fix_shell(index, "index.html")
+    # --- home page edits (idempotent) ---
+    primary = (f'<a class="btn btn--primary btn--lg" href="download.html">\n            Download free\n            {DL_ICON}\n          </a>' if ON else
+               f'<a class="btn btn--primary btn--lg" href="download.html">\n            Get the free edition\n            {ARROW}\n          </a>')
+    hero_actions = f'<div class="hero__actions">\n          {primary}\n          <a class="btn btn--secondary btn--lg" href="pricing.html">See editions &amp; pricing</a>\n        </div>'
+    close_primary = (f'<a class="btn btn--primary btn--lg" href="download.html">\n              Download Kognis Community\n              {DL_ICON}\n            </a>' if ON else
+                     f'<a class="btn btn--primary btn--lg" href="download.html">\n              Get Kognis Community\n              {ARROW}\n            </a>')
+    close_actions = f'<div class="hero__actions" style="justify-content:center">\n            {close_primary}\n            <a class="btn btn--secondary btn--lg" href="pricing.html">Compare editions</a>\n          </div>'
+    index = re.sub(r'<div class="hero__actions">.*?</div>', lambda m: hero_actions, index, count=1, flags=re.S)
+    index = re.sub(r'<div class="hero__actions" style="justify-content:center">.*?</div>', lambda m: close_actions, index, count=1, flags=re.S)
+    note = ("Free download. No sign-up, no credit card, no sales call." if ON
+            else "Free Community edition coming soon. Paid editions from $750 a month, no sales call needed.")
+    index = re.sub(r'<p class="cta-panel__note">.*?</p>', f'<p class="cta-panel__note">{note}</p>', index, count=1, flags=re.S)
+    if "<!-- ==== Editions teaser" in index:
+        index = re.sub(r"    <!-- ==== Editions teaser.*?(?=    <!-- ==== Closing CTA)", lambda m: HOME_EDITIONS, index, flags=re.S)
+    else:
+        index = index.replace("    <!-- ==== Closing CTA", HOME_EDITIONS + "    <!-- ==== Closing CTA")
+    index = index.replace("<title>Kognis — AI SOC Analyst for 24/7 Alert Triage</title>",
+                          "<title>Kognis — Free AI SOC Analyst for 24/7 Alert Triage</title>")
+    index = re.sub(r'<meta name="description" content=".*?">',
+                   f'<meta name="description" content="Kognis is an AI SOC analyst that triages and investigates security alerts 24/7 inside your SIEM and EDR. {HOME_DESC_TAIL}">',
+                   index, count=1)
+    index = re.sub(r'<script type="application/ld\+json">.*?</script>',
+                   '<script type="application/ld+json">\n  {"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    '
+                   + f'{{"@type":"WebSite","@id":"{DOMAIN}/#website","name":"Kognis","url":"{DOMAIN}/","publisher":{{"@id":"{DOMAIN}/#org"}}}},\n    '
+                   + SOFTWARE + '\n  ]}\n  </script>', index, flags=re.S)
+    assert index.count('href="download.html"') >= 3, "home CTA patch failed"
+    (SRC / "index.html").write_text(index)
+
+    for f in ["how-it-works.html", "get-started.html", "contact.html"]:
+        h = fix_shell((SRC / f).read_text(), f)
+        if f == "get-started.html":
+            h = re.sub(r'<div class="cta-panel">.*?</section>', lambda m: GS_CTA, h, count=1, flags=re.S)
+        if f == "contact.html":
+            h = re.sub(r'(<h2 class="contact-aside__title">Skip the sales call</h2>\s*<p class="contact-aside__text">).*?(</p>)',
+                       lambda m: m.group(1) + CONTACT_TRY + m.group(2), h, count=1, flags=re.S)
+        h = re.sub(r'\{"@type":"Organization","@id":"' + re.escape(DOMAIN) + r'/#org"[^\n]*?\},\n', ORG + ",\n", h)
+        (SRC / f).write_text(h)
+
+    tmpl = (SRC / "index.html").read_text()
+    pages = {
+        "pricing.html": build_page(
+            tmpl, "pricing.html",
+            "Kognis Pricing — Free Community, Pro, Enterprise and MSSP editions",
+            "Kognis pricing: free Community edition, Pro at $750 a month, Enterprise at $1,650 a month, MSSP at $250 per client. No per-seat fees. Bring your own LLM key.",
+            "Free Community edition. Pro $750/mo, Enterprise $1,650/mo, MSSP $250 per client/mo. No per-seat fees.",
+            '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + SOFTWARE + ',\n    ' + FAQ_LD + ',\n    ' + crumbs("Pricing", "pricing.html") + '\n  ]}',
+            PRICING_MAIN),
+        "download.html": build_page(
+            tmpl, "download.html",
+            "Download Kognis Community — Free AI SOC Analyst for Mac, Windows and Linux" if ON else "Kognis Community — Free AI SOC Analyst (download coming soon)",
+            "Download Kognis Community free. Install Docker Desktop, unzip, double-click Start Kognis, and triage your security alerts with AI on your own computer." if ON
+            else "Kognis Community is a free AI SOC analyst for Mac, Windows and Linux. The download is coming soon; ask to be notified when it is ready.",
+            "Free AI SOC analyst. Install in 3 steps on Mac, Windows or Linux. No sign-up, no credit card." if ON else "Free AI SOC analyst for Mac, Windows and Linux. Download coming soon.",
+            '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + SOFTWARE + ',\n    '
+            + (HOWTO if ON else '')
+            + crumbs("Download", "download.html") + '\n  ]}',
+            DOWNLOAD_MAIN),
+        "404.html": build_page(
+            tmpl, "404.html", "Page not found — Kognis", "This page does not exist.", "This page does not exist.",
+            '{"@context":"https://schema.org","@graph":[' + ORG + ']}', NOTFOUND_MAIN, robots="noindex"),
+    }
+    for f, h in pages.items():
+        if f == "404.html":
+            # 404 is served from any path, so asset links must be root-relative.
+            h = re.sub(r'(href|src)="(assets/|index\.html|how-it-works|pricing|download|get-started|contact)',
+                       lambda m: f'{m.group(1)}="/{m.group(2)}', h)
+            h = re.sub(r'\s*<link rel="canonical"[^>]*>', "", h)
+        (SRC / f).write_text(h)
+
+    sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for path, prio, freq in [("", "1.0", "weekly"), ("download.html", "0.9", "weekly"), ("pricing.html", "0.9", "monthly"),
+                             ("how-it-works.html", "0.8", "monthly"), ("get-started.html", "0.6", "monthly"),
+                             ("contact.html", "0.5", "yearly")]:
+        sitemap.append(f"  <url>\n    <loc>{DOMAIN}/{path}</loc>\n    <lastmod>2026-12-21</lastmod>\n"
+                       f"    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>")
+    sitemap.append("</urlset>\n")
+    (SRC / "sitemap.xml").write_text("\n".join(sitemap))
+    (SRC / "robots.txt").write_text(
+        "# Kognis — allow all crawlers full access.\nUser-agent: *\nAllow: /\nDisallow: /tokens-preview.html\n\n"
+        f"Sitemap: {DOMAIN}/sitemap.xml\n")
+    (SRC / "CNAME").write_text("getkognis.com\n")
+
+
+main()

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kognis — Brand Tokens Preview (A2)</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <style>
+    /* Preview-only styles. Real pages use style.css (Story E2). */
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--color-text);
+      background: var(--color-bg);
+      line-height: var(--line-height);
+    }
+    .wrap { max-width: var(--max-width); margin: 0 auto; padding: var(--space-6) var(--space-5); }
+    h1, h2 { font-family: var(--font-heading); line-height: var(--line-height-tight); font-weight: var(--weight-bold); }
+    h1 { font-size: 2.5rem; margin: 0 0 var(--space-2); }
+    h2 { font-size: 1.5rem; margin: var(--space-8) 0 var(--space-4); border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-2); }
+    .lead { color: var(--color-text-muted); font-size: 1.125rem; margin: 0 0 var(--space-4); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-4); }
+
+    .swatch { border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .swatch .chip { height: 88px; display: flex; align-items: flex-end; padding: var(--space-2); font-size: 0.8rem; }
+    .swatch .meta { padding: var(--space-3); background: var(--color-surface); font-size: 0.85rem; }
+    .swatch .meta code { color: var(--color-text); font-weight: var(--weight-bold); }
+    .swatch .meta .val { color: var(--color-text-muted); display: block; }
+
+    table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+    th, td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border); }
+    th { color: var(--color-text-muted); font-weight: var(--weight-bold); }
+    .pass { color: #0a7d33; font-weight: var(--weight-bold); }
+    .sample { padding: 2px 8px; border-radius: var(--radius-sm); }
+
+    .spacing-row { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-2); }
+    .spacing-bar { background: var(--color-primary); height: 16px; border-radius: var(--radius-sm); }
+    .spacing-row code { min-width: 90px; color: var(--color-text-muted); }
+
+    .btn { display: inline-block; font-family: var(--font-body); font-weight: var(--weight-bold);
+           padding: var(--space-3) var(--space-5); border-radius: var(--radius); border: 0; cursor: pointer;
+           background: var(--color-primary); color: #fff; text-decoration: none; }
+    .btn:hover { background: var(--color-primary-dark); }
+    .btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+    .type-sample { margin: var(--space-4) 0; }
+    .muted { color: var(--color-text-muted); }
+    .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius);
+            padding: var(--space-5); box-shadow: var(--shadow-sm); max-width: 480px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Kognis Brand Tokens</h1>
+    <p class="lead">Story A2 — visual review of <code>tokens.css</code>. Approve before any later story consumes these values.</p>
+
+    <h2>Color</h2>
+    <div class="grid">
+      <div class="swatch">
+        <div class="chip" style="background: var(--color-primary); color:#fff;">on primary</div>
+        <div class="meta"><code>--color-primary</code><span class="val">#d7261e</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background: var(--color-primary-dark); color:#fff;">on primary-dark</div>
+        <div class="meta"><code>--color-primary-dark</code><span class="val">#b31e17</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background: var(--color-text); color:#fff;">on text</div>
+        <div class="meta"><code>--color-text</code><span class="val">#17191c</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background: var(--color-text-muted); color:#fff;">on text-muted</div>
+        <div class="meta"><code>--color-text-muted</code><span class="val">#5c626b</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background: var(--color-bg); color: var(--color-text); border-bottom:1px solid var(--color-border);">on bg</div>
+        <div class="meta"><code>--color-bg</code><span class="val">#ffffff</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background: var(--color-surface); color: var(--color-text);">on surface</div>
+        <div class="meta"><code>--color-surface</code><span class="val">#f5f6f7</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background: var(--color-border); color: var(--color-text);">border</div>
+        <div class="meta"><code>--color-border</code><span class="val">#e4e5e8</span></div>
+      </div>
+    </div>
+
+    <h2>Contrast (WCAG AA)</h2>
+    <p class="muted">Ratios computed from the sRGB values above. AA requires 4.5:1 for body text, 3:1 for large text (≥ 24 px / ≥ 19 px bold) and UI components.</p>
+    <table>
+      <thead>
+        <tr><th>Foreground</th><th>Background</th><th>Ratio</th><th>Requirement</th><th>Result</th><th>Preview</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>--color-text</code></td><td><code>--color-bg</code></td><td>17.6:1</td><td>4.5:1 body</td>
+          <td class="pass">PASS</td>
+          <td><span class="sample" style="background:var(--color-bg); color:var(--color-text);">Body text</span></td>
+        </tr>
+        <tr>
+          <td><code>--color-text-muted</code></td><td><code>--color-bg</code></td><td>6.2:1</td><td>4.5:1 body</td>
+          <td class="pass">PASS</td>
+          <td><span class="sample" style="background:var(--color-bg); color:var(--color-text-muted);">Muted text</span></td>
+        </tr>
+        <tr>
+          <td><code>--color-text-muted</code></td><td><code>--color-surface</code></td><td>5.7:1</td><td>4.5:1 body</td>
+          <td class="pass">PASS</td>
+          <td><span class="sample" style="background:var(--color-surface); color:var(--color-text-muted);">Muted on surface</span></td>
+        </tr>
+        <tr>
+          <td>#ffffff</td><td><code>--color-primary</code></td><td>5.0:1</td><td>4.5:1 body</td>
+          <td class="pass">PASS</td>
+          <td><span class="sample" style="background:var(--color-primary); color:#fff;">Button label</span></td>
+        </tr>
+        <tr>
+          <td>#ffffff</td><td><code>--color-primary-dark</code></td><td>6.7:1</td><td>4.5:1 body</td>
+          <td class="pass">PASS</td>
+          <td><span class="sample" style="background:var(--color-primary-dark); color:#fff;">Button hover</span></td>
+        </tr>
+        <tr>
+          <td><code>--color-primary</code></td><td><code>--color-bg</code></td><td>5.0:1</td><td>3:1 large / UI</td>
+          <td class="pass">PASS</td>
+          <td><span class="sample" style="background:var(--color-bg); color:var(--color-primary); font-weight:700;">Link / accent</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Typography</h2>
+    <div class="type-sample">
+      <div style="font-size:2.5rem; font-weight:700; line-height:var(--line-height-tight);">Heading — Your SOC, at machine speed</div>
+      <div style="font-size:1.5rem; font-weight:700; line-height:var(--line-height-tight);">Subheading — clear over clever</div>
+      <p style="max-width:65ch;">Body — The quick brown fox jumps over the lazy dog. Body copy runs at
+        <code>--line-height: 1.6</code> in the system font stack for native rendering and zero network cost.
+        Line length is capped for comfortable reading.</p>
+      <p class="muted" style="max-width:65ch;">Muted body — secondary and supporting text uses <code>--color-text-muted</code>, still AA-compliant.</p>
+    </div>
+
+    <h2>Spacing scale (4px base)</h2>
+    <div class="spacing-row"><code>--space-1</code><div class="spacing-bar" style="width:4px"></div><span class="muted">4px</span></div>
+    <div class="spacing-row"><code>--space-2</code><div class="spacing-bar" style="width:8px"></div><span class="muted">8px</span></div>
+    <div class="spacing-row"><code>--space-3</code><div class="spacing-bar" style="width:12px"></div><span class="muted">12px</span></div>
+    <div class="spacing-row"><code>--space-4</code><div class="spacing-bar" style="width:16px"></div><span class="muted">16px</span></div>
+    <div class="spacing-row"><code>--space-5</code><div class="spacing-bar" style="width:24px"></div><span class="muted">24px</span></div>
+    <div class="spacing-row"><code>--space-6</code><div class="spacing-bar" style="width:32px"></div><span class="muted">32px</span></div>
+    <div class="spacing-row"><code>--space-7</code><div class="spacing-bar" style="width:48px"></div><span class="muted">48px</span></div>
+    <div class="spacing-row"><code>--space-8</code><div class="spacing-bar" style="width:64px"></div><span class="muted">64px</span></div>
+
+    <h2>Radius, elevation &amp; components</h2>
+    <div class="card">
+      <p style="margin-top:0;"><strong>Surface card</strong> — <code>--radius</code>, <code>--shadow-sm</code>, <code>--color-surface</code>.</p>
+      <p class="muted">A raised panel demonstrating border, radius and shadow tokens together.</p>
+      <a href="#" class="btn">Primary button</a>
+    </div>
+  </div>
+</body>
+</html>

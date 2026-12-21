@@ -1,0 +1,9 @@
+Every day, your security tools raise thousands of alerts. SIEM. EDR. A relentless flood — and most of it is noise.
+
+Kognis sits inside that stream. The instant alerts arrive, it takes over — collapsing duplicates into one, and correlating SIEM and EDR into a single incident.
+
+Then it investigates. For every alert, Kognis builds the timeline, enriches the hosts, users, and addresses involved, and weighs the evidence. Routine false positives close automatically — each with a written rationale and a confidence score.
+
+What remains is what truly needs judgment. A handful of real threats, escalated to your analysts — each with a full investigation already attached. Thousands became five.
+
+Kognis. Every alert investigated. Every decision documented. Humans decide only what matters.

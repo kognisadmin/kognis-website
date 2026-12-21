@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Kognis — Layout
+   Page shell: container, skip link, header, primary nav, footer, section
+   rhythm. Depends on tokens.css + base.css. Load third.
+   ========================================================================== */
+
+/* --- Container ------------------------------------------------------------ */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container--narrow { max-width: var(--max-width-narrow); }
+
+/* --- Skip link ------------------------------------------------------------ */
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-skip);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--weight-semibold);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--space-5)));
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+  color: var(--color-on-primary);
+}
+
+/* ==========================================================================
+   Header
+   Sticky, translucent, with a hairline that only appears once scrolled —
+   the header should feel like part of the page until it isn't.
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-base) var(--ease-out),
+              background-color var(--dur-base) var(--ease-out);
+}
+
+/* Blur only where it is cheap and supported; the solid fallback above is
+   already correct, so this is pure enhancement. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .site-header {
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+  }
+}
+
+.site-header.is-stuck {
+  border-bottom-color: var(--color-border);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--header-h);
+}
+
+/* --- Brand ---------------------------------------------------------------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-end: auto;
+  padding: var(--space-1);
+  margin-inline-start: calc(var(--space-1) * -1);
+  color: var(--color-text-strong);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.brand:hover { color: var(--color-text-strong); opacity: 0.72; }
+.brand__logo { height: 26px; width: auto; display: block; }
+.brand__logo text {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-bold);
+}
+
+/* --- Header actions cluster ----------------------------------------------- */
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* --- Icon button (theme toggle, hamburger) --------------------------------- */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  transition: background-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
+}
+.icon-btn:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border);
+  color: var(--color-text-strong);
+}
+.icon-btn svg { width: 18px; height: 18px; display: block; }
+
+/* Tap targets must clear 44px on touch even though the visual box is 40px. */
+@media (pointer: coarse) {
+  .icon-btn { width: 44px; height: 44px; }
+}
+
+/* --- Theme toggle ---------------------------------------------------------
+   One button, two icons, crossfaded. The icon shown is the theme you will
+   get, which is the convention users expect. */
+.theme-toggle__icon {
+  position: absolute;
+  transition: opacity var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-spring);
+}
+.theme-toggle {
+  position: relative;
+  overflow: hidden;
+}
+.theme-toggle__icon--sun  { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+.theme-toggle__icon--moon { opacity: 1; transform: rotate(0) scale(1); }
+
+[data-theme="dark"] .theme-toggle__icon--sun  { opacity: 1; transform: rotate(0) scale(1); }
+[data-theme="dark"] .theme-toggle__icon--moon { opacity: 0; transform: rotate(90deg) scale(0.6); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle__icon--sun  { opacity: 1; transform: rotate(0) scale(1); }
+  :root:not([data-theme="light"]) .theme-toggle__icon--moon { opacity: 0; transform: rotate(90deg) scale(0.6); }
+}
+
+/* --- Hamburger ------------------------------------------------------------ */
+.nav-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.nav-toggle__bar {
+  display: block;
+  width: 17px;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform var(--dur-base) var(--ease-out),
+              opacity var(--dur-fast) var(--ease-out);
+}
+/* Hamburger morphs into a close mark — spatial continuity, not a swap. */
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+
+/* ==========================================================================
+   Primary navigation
+   Mobile: a panel that drops from the header.
+   Desktop (>= 860px): an inline row with a pill hover treatment.
+   ========================================================================== */
+.site-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  background: var(--color-bg);
+  border-block: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+
+  /* Animated open/close rather than display:none, so it reads as motion.
+     visibility (not just opacity) keeps it out of the tab order when shut. */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out),
+              visibility 0s linear var(--dur-base);
+}
+.site-nav.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out),
+              visibility 0s;
+}
+
+.site-nav ul {
+  list-style: none;
+  margin: 0 auto;
+  max-width: var(--max-width);
+  padding: var(--space-3) var(--gutter) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-snug);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: color var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out);
+}
+.site-nav a:hover {
+  color: var(--color-text-strong);
+  background: var(--color-surface-hover);
+}
+.site-nav a[aria-current="page"] {
+  color: var(--color-text-strong);
+  font-weight: var(--weight-semibold);
+  background: var(--color-surface-hover);
+}
+
+/* Current page carries a shape cue as well as a colour cue. */
+.site-nav a[aria-current="page"]::before {
+  content: "";
+  width: 3px;
+  height: 15px;
+  margin-inline-end: var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+}
+
+@media (min-width: 860px) {
+  .nav-toggle { display: none; }
+
+  .site-nav {
+    position: static;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    transition: none;
+  }
+  .site-nav ul {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0;
+    max-width: none;
+  }
+  .site-nav a {
+    min-height: 34px;
+    padding-inline: var(--space-3);
+    font-size: var(--text-sm);
+  }
+  .site-nav a[aria-current="page"]::before { display: none; }
+
+  /* On desktop the underline replaces the bar — less noisy in a row. */
+  .site-nav a[aria-current="page"] {
+    background: transparent;
+    color: var(--color-text-strong);
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  /* The conversion link promotes to a button on desktop rather than being
+     duplicated as a separate CTA — one destination, one control. */
+  .site-nav__cta-item { margin-inline-start: var(--space-3); }
+  .site-nav a.site-nav__cta,
+  .site-nav a.site-nav__cta[aria-current="page"] {
+    min-height: 36px;
+    padding-inline: var(--space-4);
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition: background-color var(--dur-fast) var(--ease-out),
+                box-shadow var(--dur-fast) var(--ease-out);
+  }
+  .site-nav a.site-nav__cta:hover {
+    background: var(--color-primary-hover);
+    color: var(--color-on-primary);
+    box-shadow: 0 0 0 5px var(--color-primary-glow);
+  }
+}
+
+/* ==========================================================================
+   Section rhythm
+   Generous, fluid vertical space is the main carrier of the premium read.
+   ========================================================================== */
+.section { padding-block: var(--section-y); }
+.section--lg { padding-block: var(--section-y-lg); }
+.section--alt {
+  background: var(--color-bg-subtle);
+  border-block: 1px solid var(--color-border);
+}
+.section__head { max-width: var(--max-width-prose); margin-bottom: var(--space-7); }
+.section__title { margin-bottom: var(--space-4); }
+.section__title + .lede { margin-bottom: 0; }
+
+.page { padding-block: var(--section-y) var(--section-y-lg); }
+.page__head { max-width: var(--max-width-prose); margin-bottom: var(--space-8); }
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  background: var(--color-bg-subtle);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding-block: var(--space-7);
+}
+.site-footer__brand { display: flex; flex-direction: column; gap: var(--space-2); }
+.site-footer__tagline { color: var(--color-text-subtle); max-width: 38ch; }
+.site-footer p { margin: 0; }
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-footer a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.site-footer a:hover { color: var(--color-text-strong); }
+
+.site-footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-subtle);
+  font-size: var(--text-xs);
+}
+
+@media (min-width: 768px) {
+  .site-footer__inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .site-footer__meta { order: 3; }
+}

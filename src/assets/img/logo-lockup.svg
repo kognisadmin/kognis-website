@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 64" role="img" aria-label="Kognis">
+  <title>Kognis</title>
+  <!-- Monogram -->
+  <rect x="8" y="8" width="48" height="48" rx="12" fill="#d7261e"/>
+  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round">
+    <line x1="26" y1="20" x2="26" y2="44"/>
+    <line x1="26" y1="32" x2="42" y2="20"/>
+    <line x1="26" y1="32" x2="42" y2="44"/>
+  </g>
+  <!-- Wordmark (dark grey) -->
+  <text x="74" y="43" fill="#33383f"
+        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="38" font-weight="700" letter-spacing="-1">Kognis</text>
+</svg>

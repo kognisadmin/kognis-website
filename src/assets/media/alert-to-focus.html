@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kognis — From Alert Flood to Human Focus</title>
+<style>
+  :root{
+    --navy:#0a0e1a; --navy2:#0e1424; --panel:#131c30; --panel2:#182339;
+    --line:#243149; --ink:#e7ebf2; --muted:#8a94a6;
+    --red:#ff4d4d; --brand:#d7261e; --amber:#ffb020; --green:#35c463;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;background:#05070d;color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1120px;margin:0 auto;padding:24px 16px;}
+  .caption{color:#7f8aaa;font-size:.85rem;margin:10px 2px 0;}
+
+  /* 16:9 stage; container units scale all inner sizing with stage width */
+  .stage{
+    position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;
+    background:
+      radial-gradient(120% 90% at 50% -10%, #12203a 0%, var(--navy2) 45%, var(--navy) 100%);
+    container-type:size; box-shadow:0 20px 60px rgba(0,0,0,.5);
+    border:1px solid #1b2540;
+  }
+  .grid-bg{position:absolute;inset:0;opacity:.25;
+    background:
+      linear-gradient(0deg, transparent 96%, #1b2a47 100%) 0 0/100% 6cqh,
+      linear-gradient(90deg, transparent 97%, #16233d 100%) 0 0/6cqw 100%;}
+  .vignette{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 120% at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%);}
+
+  /* scene layering */
+  .scene{position:absolute;inset:0;opacity:0;transition:opacity .7s cubic-bezier(0.22,1,0.36,1);
+    pointer-events:none;transform-origin:50% 50%;}
+  .scene.is-active{opacity:1;}
+  .scene .anim{animation-play-state:paused;animation-fill-mode:both;}
+  .scene.is-active .anim{animation-play-state:running;}
+
+  /* --- HUD text --- */
+  .hud{position:absolute;font-weight:700;letter-spacing:.2px;}
+  .counter{top:6cqh;right:6cqw;text-align:right;}
+  .counter .num{font-size:6.2cqw;line-height:1;color:var(--red);
+    font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(255,77,77,.35);}
+  .counter.calm .num{color:var(--green);text-shadow:0 0 18px rgba(53,196,99,.35);}
+  .counter .lbl{font-size:1.7cqw;color:var(--muted);text-transform:uppercase;letter-spacing:.16em;margin-top:.5cqh;}
+  .kicker{top:6cqh;left:6cqw;font-size:2cqw;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.22em;}
+
+  /* --- source pipes --- */
+  .src{position:absolute;left:3cqw;display:flex;align-items:center;gap:1.2cqw;}
+  .src .dot{width:2.4cqw;height:2.4cqw;border-radius:50%;box-shadow:0 0 14px currentColor;}
+  .src .tag{font-size:2.4cqw;font-weight:700;background:var(--panel);border:1px solid var(--line);
+    padding:.6cqh 1.4cqw;border-radius:8px;}
+  .src.siem{top:34cqh;color:var(--red);}
+  .src.edr{top:52cqh;color:var(--amber);}
+
+  /* --- alert tiles --- */
+  .tile{position:absolute;left:11cqw;top:44cqh;width:9cqw;height:3.4cqh;border-radius:4px;
+    background:var(--red);opacity:0;box-shadow:0 2px 8px rgba(0,0,0,.4);
+    display:flex;align-items:center;padding-left:.6cqw;font-size:1.2cqw;color:#fff8;}
+  .tile.amber{background:var(--amber);}
+  .tile.dup{outline:1px dashed #ffffff55;}
+
+  /* --- Scene 2 hub --- */
+  .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.4);opacity:0;}
+  .hub .logo{width:14cqw;height:14cqw;border-radius:3cqw;background:var(--brand);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 0 rgba(215,38,30,.5);}
+  .hub .logo svg{width:9cqw;height:9cqw;}
+  .hub .ring{position:absolute;inset:-3cqw;border-radius:50%;border:1px solid #ffffff22;}
+  .cluster{position:absolute;left:64cqw;top:30cqh;opacity:0;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.4cqh 1.2cqw;}
+  .badge{position:absolute;top:-1.6cqh;right:-1.2cqw;background:var(--brand);color:#fff;
+    font-size:1.6cqw;font-weight:700;border-radius:20px;padding:.3cqh 1cqw;}
+  .merge-line{position:absolute;height:2px;background:linear-gradient(90deg,transparent,#4a5a80);}
+
+  /* --- Scene 3 dossier --- */
+  .dossier{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:52cqw;background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+    padding:3cqh 3cqw;opacity:0;box-shadow:0 24px 60px rgba(0,0,0,.5);}
+  .dossier h3{margin:0 0 1.6cqh;font-size:2.4cqw;}
+  .tl{display:flex;gap:.8cqw;align-items:flex-end;height:8cqh;margin-bottom:2cqh;}
+  .tl span{flex:1;background:#2b3a58;border-radius:3px;transform-origin:bottom;transform:scaleY(.1);}
+  .chips{display:flex;gap:1cqw;flex-wrap:wrap;margin-bottom:2cqh;}
+  .chip{font-size:1.7cqw;background:#20304c;border:1px solid var(--line);border-radius:20px;
+    padding:.5cqh 1.4cqw;color:#c7d1e2;opacity:0;}
+  .meter{height:2.4cqh;background:#20304c;border-radius:20px;overflow:hidden;}
+  .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--green));}
+  .verdict{position:absolute;inset:0;border-radius:12px;background:rgba(20,42,26,.96);
+    border:1px solid #2f6b45;display:flex;flex-direction:column;justify-content:center;
+    align-items:center;text-align:center;opacity:0;padding:0 3cqw;}
+  .verdict .stamp{color:var(--green);font-size:3cqw;font-weight:800;letter-spacing:.02em;}
+  .verdict .why{color:#bfe6cd;font-size:1.9cqw;margin-top:1.4cqh;}
+  .archive{position:absolute;left:50%;bottom:4cqh;transform:translateX(-50%);
+    display:flex;flex-direction:column;gap:.5cqh;opacity:0;}
+  .archive span{width:26cqw;height:1.8cqh;background:#173026;border-left:3px solid var(--green);border-radius:3px;}
+
+  /* --- Scene 4 human --- */
+  .escwrap{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+    display:flex;gap:2cqw;}
+  .esc{width:15cqw;background:var(--panel2);border:1px solid #6a5320;border-top:4px solid var(--amber);
+    border-radius:10px;padding:2cqh 1.2cqw;opacity:0;box-shadow:0 0 30px rgba(255,176,32,.18);}
+  .esc .st{color:var(--amber);font-weight:800;font-size:1.5cqw;text-transform:uppercase;letter-spacing:.06em;}
+  .esc .ln{height:1.3cqh;background:#2b3a58;border-radius:3px;margin-top:1cqh;}
+  .esc .ln.s{width:70%;}
+  .hand{position:absolute;left:50%;bottom:-40cqh;width:22cqw;transform:translateX(-30%);opacity:.9;}
+  .s4msg{position:absolute;left:50%;bottom:7cqh;transform:translateX(-50%);
+    font-size:2.4cqw;font-weight:700;color:#fff;opacity:0;text-align:center;}
+  .s4msg b{color:var(--amber);}
+
+  /* --- Scene 5 close --- */
+  .logrows{position:absolute;inset:0;opacity:.16;overflow:hidden;}
+  .logrows div{position:absolute;left:4cqw;white-space:nowrap;color:#4de08a;font-family:ui-monospace,monospace;
+    font-size:1.5cqw;}
+  .endcard{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;gap:2.4cqh;}
+  .endcard .brandmark{width:12cqw;height:12cqw;border-radius:2.6cqw;background:var(--brand);
+    display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(215,38,30,.4);}
+  .endcard .brandmark svg{width:8cqw;height:8cqw;}
+  .endcard .word{font-size:5cqw;font-weight:800;letter-spacing:-.02em;}
+  .endcard .tag{font-size:2.3cqw;color:#cdd6e6;max-width:74cqw;line-height:1.5;font-weight:600;}
+  .endcard .tag b{color:#fff;}
+
+  .controls{position:absolute;bottom:3cqh;right:3cqw;display:flex;gap:1cqw;z-index:5;}
+  .ctl{background:#ffffff14;border:1px solid #ffffff2a;color:#cdd6e6;border-radius:20px;
+    padding:.8cqh 1.8cqw;font-size:1.5cqw;cursor:pointer;font-family:inherit;}
+  .ctl:hover{background:#ffffff22;}
+  .ctl[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .replay{opacity:0;transition:opacity .4s;pointer-events:none;}
+  .stage.done .replay{opacity:1;pointer-events:auto;}
+  /* caption bar */
+  .cc{position:absolute;left:8cqw;right:8cqw;bottom:11cqh;text-align:center;z-index:5;
+    font-size:2.3cqw;line-height:1.35;font-weight:600;color:#fff;
+    text-shadow:0 2px 10px rgba(0,0,0,.9);opacity:0;transition:opacity .4s;}
+  .cc.show{opacity:1;}
+  .stage.cc-off .cc{display:none;}
+
+  /* keyframes — cinematic easings baked per-segment (expo/power/back .out) */
+  @keyframes floodIn{
+    0%{transform:translate(-24cqw,14cqh) scale(.5);opacity:0;animation-timing-function:cubic-bezier(0.215,0.61,0.355,1);}
+    18%{opacity:1;}
+    100%{transform:translate(var(--tx),var(--ty)) scale(1);opacity:1;}
+  }
+  @keyframes hubIn{0%{transform:translate(-50%,-50%) scale(.4);opacity:0;animation-timing-function:cubic-bezier(0.34,1.56,0.64,1);}
+    60%{opacity:1;}100%{transform:translate(-50%,-50%) scale(1);opacity:1;}}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(215,38,30,.5);}
+    50%{box-shadow:0 0 0 2.4cqw rgba(215,38,30,0);}}
+  @keyframes fadeUp{0%{opacity:0;transform:translateY(2cqh);animation-timing-function:cubic-bezier(0.16,1,0.3,1);}100%{opacity:1;transform:none;}}
+  @keyframes fadeIn{from{animation-timing-function:cubic-bezier(0.16,1,0.3,1);}to{opacity:1;}}
+  @keyframes grow{from{animation-timing-function:cubic-bezier(0.16,1,0.3,1);}to{transform:scaleY(1);}}
+  @keyframes fill{from{animation-timing-function:cubic-bezier(0.215,0.61,0.355,1);}to{width:var(--w,96%);}}
+  @keyframes stampIn{0%{opacity:0;transform:scale(1.15);animation-timing-function:cubic-bezier(0.34,1.56,0.64,1);}60%{opacity:1;}100%{opacity:1;transform:scale(1);}}
+  @keyframes dossierIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.9);animation-timing-function:cubic-bezier(0.165,0.84,0.44,1);}100%{opacity:1;transform:translate(-50%,-50%) scale(1);}}
+  @keyframes handIn{0%{transform:translate(-30%,20cqh);opacity:0;animation-timing-function:cubic-bezier(0.165,0.84,0.44,1);}100%{transform:translate(-30%,0);opacity:.92;}}
+  @keyframes escIn{0%{opacity:0;transform:translateY(3cqh) scale(.96);animation-timing-function:cubic-bezier(0.165,0.84,0.44,1);}100%{opacity:1;transform:none;}}
+  @keyframes escFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-1.1cqh);}}
+  @keyframes logscroll{0%{transform:translateY(0);}100%{transform:translateY(-40cqh);}}
+  @keyframes cardBend{0%{transform:translate(-40cqw,10cqh);opacity:0;animation-timing-function:cubic-bezier(0.165,0.84,0.44,1);}100%{transform:translate(0,0);opacity:1;}}
+
+  /* cinematic slow camera pushes (per storyboard) */
+  @keyframes camDrift{from{transform:scale(1);}to{transform:scale(1.05);}}
+  @keyframes camPush{from{transform:scale(1);}to{transform:scale(1.06);}}
+  @keyframes camPull{from{transform:scale(1.06);}to{transform:scale(1);}}
+  .s1.is-active{animation:camDrift 9s linear both;}
+  .s3.is-active{animation:camPush 15s cubic-bezier(0.16,1,0.3,1) both;}
+  .s5.is-active{animation:camPull 8s cubic-bezier(0.16,1,0.3,1) both;}
+
+  @media (prefers-reduced-motion: reduce){
+    .scene{transition:none;}
+    *{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage" id="stage" role="img"
+       aria-label="Kognis takes a flood of thousands of SIEM and EDR alerts, deduplicates and correlates them, investigates and closes the false positives automatically with documented rationale, and escalates only a handful of real threats for a human to decide — every alert investigated, every decision documented.">
+
+    <div class="grid-bg"></div>
+
+    <!-- SCENE 1 — The flood -->
+    <section class="scene s1" data-scene="1">
+      <div class="kicker anim" style="animation:fadeIn .8s .2s both;">Security operations · live</div>
+      <div class="src siem anim" style="animation:fadeUp .6s .1s both;"><span class="dot"></span><span class="tag">SIEM</span></div>
+      <div class="src edr anim" style="animation:fadeUp .6s .3s both;"><span class="dot"></span><span class="tag">EDR</span></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="counter hud">
+        <div class="num" id="c1">0</div>
+        <div class="lbl">alerts today</div>
+      </div>
+    </section>
+
+    <!-- SCENE 2 — The tool engages -->
+    <section class="scene s2" data-scene="2">
+      <div class="hub anim" style="animation:hubIn 1.1s .1s both;">
+        <div class="logo anim" style="animation:pulse 2.4s 1s infinite;">
+          <svg viewBox="0 0 64 64" fill="none"><g stroke="#fff" stroke-width="6" stroke-linecap="round">
+            <line x1="26" y1="20" x2="26" y2="44"/><line x1="26" y1="32" x2="42" y2="20"/><line x1="26" y1="32" x2="42" y2="44"/></g></svg>
+        </div>
+      </div>
+      <div class="cluster anim" style="animation:cardBend 1s .8s both;">
+        <div class="card" style="width:20cqw;">
+          <div style="font-size:1.7cqw;color:var(--muted);">Deduplicated</div>
+          <div style="font-size:2.2cqw;font-weight:700;">Suspicious PowerShell</div>
+          <span class="badge">×47</span>
+        </div>
+      </div>
+      <div class="cluster anim" style="left:64cqw;top:56cqh;animation:cardBend 1s 1.4s both;">
+        <div class="card" style="width:22cqw;border-left:3px solid var(--brand);">
+          <div style="font-size:1.7cqw;color:var(--muted);">SIEM + EDR correlated</div>
+          <div style="font-size:2.2cqw;font-weight:700;">1 incident</div>
+        </div>
+      </div>
+      <div class="kicker anim" style="animation:fadeIn .8s .3s both;">Kognis · correlating</div>
+    </section>
+
+    <!-- SCENE 3 — Autonomous investigation -->
+    <section class="scene s3" data-scene="3">
+      <div class="dossier anim" style="animation:dossierIn .8s .1s both;">
+        <h3>Investigating · alert #4471</h3>
+        <div class="tl">
+          <span class="anim" style="animation:grow .5s .5s both;height:40%"></span>
+          <span class="anim" style="animation:grow .5s .7s both;height:70%"></span>
+          <span class="anim" style="animation:grow .5s .9s both;height:55%"></span>
+          <span class="anim" style="animation:grow .5s 1.1s both;height:90%"></span>
+          <span class="anim" style="animation:grow .5s 1.3s both;height:65%"></span>
+          <span class="anim" style="animation:grow .5s 1.5s both;height:80%"></span>
+        </div>
+        <div class="chips">
+          <span class="chip anim" style="animation:fadeUp .4s 1.6s both;">host · FIN-WS-12</span>
+          <span class="chip anim" style="animation:fadeUp .4s 1.8s both;">user · j.doe</span>
+          <span class="chip anim" style="animation:fadeUp .4s 2.0s both;">ip · 10.4.2.19</span>
+        </div>
+        <div class="meter"><i class="anim" style="--w:96%;animation:fill 1.4s 2.2s both;"></i></div>
+        <div style="font-size:1.6cqw;color:var(--muted);margin-top:1cqh;">confidence</div>
+        <div class="verdict anim" style="animation:stampIn .7s 3.8s both;">
+          <div class="stamp">✓ Closed — False Positive</div>
+          <div class="why">matches approved maintenance window — confidence 96%</div>
+        </div>
+      </div>
+      <div class="archive anim" style="animation:fadeIn .6s 4.6s both;">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="counter calm hud">
+        <div class="num" id="c3">0</div>
+        <div class="lbl">investigated &amp; documented</div>
+      </div>
+    </section>
+
+    <!-- SCENE 4 — Human decision -->
+    <section class="scene s4" data-scene="4">
+      <div class="kicker anim" style="animation:fadeIn .8s .2s both;">Escalated · awaiting human</div>
+      <div class="escwrap">
+        <div class="esc anim" style="animation:escIn .6s .3s both, escFloat 4.5s ease-in-out 1.0s infinite;"><div class="st">Escalated</div><div style="font-size:1.4cqw;color:var(--muted);margin-top:.6cqh;">Human decision required</div><div class="ln"></div><div class="ln s"></div></div>
+        <div class="esc anim" style="animation:escIn .6s .6s both, escFloat 5.3s ease-in-out 1.4s infinite;"><div class="st">Escalated</div><div style="font-size:1.4cqw;color:var(--muted);margin-top:.6cqh;">Human decision required</div><div class="ln"></div><div class="ln s"></div></div>
+        <div class="esc anim" style="animation:escIn .6s .9s both, escFloat 4.8s ease-in-out 1.7s infinite;"><div class="st">Escalated</div><div style="font-size:1.4cqw;color:var(--muted);margin-top:.6cqh;">Human decision required</div><div class="ln"></div><div class="ln s"></div></div>
+        <div class="esc anim" style="animation:escIn .6s 1.2s both, escFloat 5.6s ease-in-out 2.0s infinite;"><div class="st">Escalated</div><div style="font-size:1.4cqw;color:var(--muted);margin-top:.6cqh;">Human decision required</div><div class="ln"></div><div class="ln s"></div></div>
+      </div>
+      <svg class="hand anim" viewBox="0 0 200 260" style="animation:handIn 1.4s 1.4s both;" aria-hidden="true">
+        <g fill="#0c1322" stroke="#31405f" stroke-width="3">
+          <path d="M60 250 V120 q0-16 16-16 t16 16 V96 q0-16 16-16 t16 16 v10 q0-14 15-14 t15 14 v10 q0-12 14-12 t14 12 v60 q0 60-52 74 q-46 8-70-20 z"/>
+        </g>
+      </svg>
+      <div class="s4msg anim" style="animation:fadeUp .8s 2s both;">Thousands became <b>five</b>.</div>
+    </section>
+
+    <!-- SCENE 5 — Closing -->
+    <section class="scene s5" data-scene="5">
+      <div class="logrows" id="logrows"></div>
+      <div class="endcard">
+        <div class="brandmark anim" style="animation:hubIn .9s .1s both;">
+          <svg viewBox="0 0 64 64" fill="none"><g stroke="#fff" stroke-width="6" stroke-linecap="round">
+            <line x1="26" y1="20" x2="26" y2="44"/><line x1="26" y1="32" x2="42" y2="20"/><line x1="26" y1="32" x2="42" y2="44"/></g></svg>
+        </div>
+        <div class="word anim" style="animation:fadeUp .8s .5s both;">Kognis</div>
+        <div class="tag anim" style="animation:fadeUp .9s .9s both;">Your SOC, at machine speed.</div>
+      </div>
+    </section>
+
+    <div class="vignette"></div>
+    <div class="cc" id="cc" aria-live="off"></div>
+    <div class="controls">
+      <button class="ctl" id="playSound" type="button">🔊 Play with sound</button>
+      <button class="ctl" id="ccToggle" type="button" aria-pressed="true">CC</button>
+      <button class="ctl replay" id="replay" type="button">↻ Replay</button>
+    </div>
+  </div>
+  <!-- Narration: drop a rendered voiceover here as narration.mp3 (same folder).
+       See the VO script + TTS command in docs/video-narration.md. -->
+  <audio id="vo" preload="auto" src="narration.mp3"></audio>
+  <p class="caption">Illustrative motion graphic of the Kognis workflow. Figures shown are for demonstration.</p>
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var scenes=[].slice.call(stage.querySelectorAll('.scene'));
+  var cc=document.getElementById('cc');
+  var audio=document.getElementById('vo');
+  var CUES=[0,9,19,34,49,60];                 // scene start seconds + end
+  var DUR=[9000,10000,15000,15000,11000];     // per-scene ms (silent fallback)
+  var CAPS=[
+    "Every day, your tools raise thousands of alerts — SIEM, EDR — a relentless flood, and most of it is noise.",
+    "Kognis takes over the instant alerts arrive — collapsing duplicates and correlating SIEM and EDR into single incidents.",
+    "It investigates every alert — timeline, entities, evidence — and closes routine false positives automatically, each with a documented rationale.",
+    "What remains is what needs human judgment: a handful of real threats, each with a full investigation already attached.",
+    "Kognis. Every alert investigated. Every decision documented. Humans decide only what matters."
+  ];
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function tween(el,from,to,ms){
+    if(!el)return; var t0=null;
+    function step(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/ms);
+      var e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(from+(to-from)*e).toLocaleString('en-US');
+      if(p<1)requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function spawnFlood(){
+    var box=document.getElementById('tiles'); if(!box||box.childElementCount)return;
+    for(var i=0;i<54;i++){
+      var d=document.createElement('div');
+      var amber=Math.random()<0.4, dup=Math.random()<0.28;
+      d.className='tile anim'+(amber?' amber':'')+(dup?' dup':'');
+      var tx=(38+Math.random()*46).toFixed(1)+'cqw';
+      var ty=(-24+Math.random()*54).toFixed(1)+'cqh';
+      d.style.setProperty('--tx',tx); d.style.setProperty('--ty',ty);
+      d.style.animation='floodIn '+(1.6+Math.random()*1.2).toFixed(2)+'s '+(i*0.13).toFixed(2)+'s both';
+      if(dup)d.textContent='dup';
+      box.appendChild(d);
+    }
+  }
+  function spawnLogs(){
+    var box=document.getElementById('logrows'); if(!box||box.childElementCount)return;
+    var msgs=['[audit] alert #4471 closed — false positive (conf 96%)',
+      '[audit] incident #88 escalated → analyst queue',
+      '[audit] dedup cluster ×47 merged',
+      '[audit] entity enriched host=FIN-WS-12 user=j.doe',
+      '[audit] action recommended: isolate host (pending approval)',
+      '[audit] SIEM+EDR correlation linked 3 signals'];
+    for(var i=0;i<14;i++){ var r=document.createElement('div');
+      r.textContent=msgs[i%msgs.length]; r.style.top=(i*7)+'cqh';
+      r.style.animation='logscroll '+(16)+'s linear infinite'; box.appendChild(r); }
+  }
+
+  var cur=-1;
+  function activate(n){
+    if(n===cur) return; cur=n;
+    scenes.forEach(function(s,k){ s.classList.toggle('is-active',k===n); });
+    if(cc){ cc.textContent=CAPS[n]||''; cc.classList.add('show'); }
+    if(n===0){ spawnFlood(); tween(document.getElementById('c1'),0,8000,7000); }
+    if(n===2){ tween(document.getElementById('c3'),4200,7982,6000); }
+    if(n===4){ spawnLogs(); }
+  }
+
+  var timer=null, mode=null;
+  function resetVisuals(){
+    stage.classList.remove('done'); cur=-1;
+    var t=document.getElementById('tiles'); if(t)t.innerHTML='';
+    var l=document.getElementById('logrows'); if(l)l.innerHTML='';
+    if(cc)cc.classList.remove('show');
+    clearTimeout(timer);
+    if(audio){ try{audio.pause();audio.currentTime=0;}catch(e){} audio.removeEventListener('timeupdate',onTime); audio.removeEventListener('ended',onEnd); }
+  }
+  // silent, timer-driven timeline (no voiceover)
+  function runSilent(i){ activate(i);
+    timer=setTimeout(function(){ i++; if(i>=scenes.length){ stage.classList.add('done'); return; } runSilent(i); }, DUR[i]); }
+  // audio-driven timeline (voiceover present) — scenes follow the narration clock
+  function onTime(){ var t=audio.currentTime; for(var k=scenes.length-1;k>=0;k--){ if(t>=CUES[k]){ activate(k); break; } } }
+  function onEnd(){ stage.classList.add('done'); }
+
+  function startSilent(){ resetVisuals(); mode='silent';
+    if(reduce){ scenes.forEach(function(s,k){s.classList.toggle('is-active',k===scenes.length-1);}); if(cc){cc.textContent=CAPS[4];cc.classList.add('show');} stage.classList.add('done'); return; }
+    runSilent(0);
+  }
+  function startWithAudio(){
+    resetVisuals(); mode='audio';
+    audio.currentTime=0;
+    var p=audio.play();
+    if(p&&p.catch){ p.catch(function(){ startSilent(); }); } // no file / blocked → silent
+    audio.addEventListener('timeupdate',onTime);
+    audio.addEventListener('ended',onEnd);
+    activate(0);
+  }
+
+  document.getElementById('replay').addEventListener('click',function(){ mode==='audio'?startWithAudio():startSilent(); });
+  document.getElementById('playSound').addEventListener('click',startWithAudio);
+  document.getElementById('ccToggle').addEventListener('click',function(){
+    var on=stage.classList.toggle('cc-off')===false; this.setAttribute('aria-pressed',String(on));
+  });
+
+  startSilent(); // autoplay silent preview; user clicks "Play with sound" for narration
+})();
+</script>
+</body>
+</html>
