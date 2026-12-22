@@ -7,10 +7,20 @@ DOWNLOAD_ENABLED = True below, run the script, review, commit and push.
 Every edit here is idempotent: running it twice gives the same result.
 Shared header/footer, pricing.html, download.html, 404.html, sitemap.xml and
 robots.txt are (re)generated; index/get-started/contact are patched in place."""
+import json
 import re, sys, pathlib
 
 # ---- The one switch ---------------------------------------------------------
-DOWNLOAD_ENABLED = False
+DOWNLOAD_ENABLED = True
+
+# Umami Cloud website ID (cookie-less analytics). Empty = no analytics script
+# on the site and the privacy page says so. Paste the ID from
+# cloud.umami.is > Settings > Websites, run the script, commit and push.
+ANALYTICS_WEBSITE_ID = ""
+
+# Latest Kognis Community release, served at /version.json for the app's
+# update check. Bump with each release. Not in the sitemap.
+COMMUNITY_VERSION = "0.1.0"
 # -----------------------------------------------------------------------------
 
 SRC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "src")
@@ -51,6 +61,7 @@ FOOTER_NAV = """<nav aria-label="Footer">
           <li><a href="download.html">Download</a></li>
           <li><a href="get-started.html">Get Started</a></li>
           <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
         </ul>
       </nav>"""
 
@@ -323,7 +334,7 @@ DOWNLOAD_MAIN = f"""  <main id="main">
         </li>
         <li class="steps__item" data-reveal>
           <h2 class="steps__title">Double-click Start Kognis</h2>
-          <p class="steps__text">On Mac, open <span class="inline-code">Start Kognis.command</span>. On Windows, open <span class="inline-code">Start Kognis.bat</span>. The first start takes a few minutes, then your browser opens Kognis at <span class="inline-code">http://localhost:8000</span>. Add your LLM key and connect one SIEM and one EDR.</p>
+          <p class="steps__text">On Mac, open <span class="inline-code">Start Kognis.command</span>. On Windows, open <span class="inline-code">Start Kognis.bat</span>. On Linux, run <span class="inline-code">./"Start Kognis.command"</span> in a terminal from the Kognis folder. The first start takes a few minutes, then your browser opens Kognis, usually at <span class="inline-code">http://localhost:8000</span>. Add your LLM key and connect one SIEM and one EDR.</p>
         </li>
       </ol>
     </section>
@@ -387,6 +398,89 @@ HOME_EDITIONS = f"""    <!-- ==== Editions teaser ==============================
 """
 
 
+AN = bool(ANALYTICS_WEBSITE_ID)
+ANALYTICS_TAG = (f'  <!-- Analytics: Umami, cookie-less, no personal data. See /privacy.html -->\n'
+                 f'  <script defer src="https://cloud.umami.is/script.js" data-website-id="{ANALYTICS_WEBSITE_ID}" '
+                 f'data-domains="getkognis.com" data-do-not-track="true" data-exclude-search="true"></script>\n')
+
+PRIVACY_ANALYTICS = ("""        <p>We count visits to this website with <a href="https://umami.is" rel="noopener">Umami</a>, a privacy-friendly analytics service. It <strong>does not use cookies</strong>, does not store your IP address, does not build a profile of you and does not follow you across other websites. We see only totals, such as how many people opened a page.</p>
+        <p>For each page view Umami records the page address, the site that linked you here, your browser, operating system and device type, your screen size, your language and an approximate country. To tell repeat visits apart in a day it uses a one-way code built from your browser details and a secret that changes, so the code cannot be traced back to you.</p>
+        <p>We also count clicks on the <strong>Download</strong>, <strong>Get the free edition</strong> and <strong>Notify me</strong> buttons, and note which page the click came from. This tells us how many people are interested in Kognis Community before we release it.</p>
+        <p>If your browser sends a Do Not Track signal, nothing is counted at all. Analytics data is kept for up to 6 months.</p>""" if AN else
+"""        <p>This website does not currently use any analytics, cookies or tracking scripts. If we add visit counting later, it will be cookie-less and this page will explain exactly what is counted before it starts.</p>""")
+
+PRIVACY_MAIN = f"""  <main id="main">
+    <section class="page container" aria-labelledby="privacy-title">
+      <div class="page__head">
+        <span class="eyebrow">Privacy</span>
+        <h1 id="privacy-title">Privacy on getkognis.com</h1>
+        <p class="lede">Short version: no cookies, no ads, no selling data, no sign-up.{" We count visits in a way that cannot identify you." if AN else ""}</p>
+      </div>
+      <div class="prose">
+        <h2>Visit and click counting</h2>
+{PRIVACY_ANALYTICS}
+        <h2>Cookies</h2>
+        <p>This website sets no cookies. It stores one setting in your own browser, your light or dark theme choice, which never leaves your device.</p>
+        <h2>Emails you send us</h2>
+        <p>The contact form opens your own email app with a message addressed to <a href="mailto:{EMAIL}">{EMAIL}</a>. Nothing is sent until you press Send there. We use your email only to reply to you and never share or sell it.</p>
+        <h2>Hosting</h2>
+        <p>This website is hosted on GitHub Pages. Like any web host, GitHub may log technical details such as IP addresses to keep the service secure. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>.</p>
+        <h2>The Kognis Community app</h2>
+        <p>Kognis Community runs on your own computer. Your alerts, investigations and keys stay there, and alerts are sent only to the LLM provider whose key you add. The app never sends your alerts or keys to us.</p>
+        <p>The app offers three optional choices in Settings. <strong>All three are unticked by default</strong>, nothing is sent for a choice that is unticked, and you can change them at any time.</p>
+        <h3>Share anonymous usage</h3>
+        <p>Once a day, each install sends one short report so we can see how many people use Kognis and how far they get with setup. It contains only:</p>
+        <ul>
+          <li>a random install ID made only for this report, not derived from you or your computer</li>
+          <li>the app version and edition, for example 0.1.0 and community</li>
+          <li>whether setup is finished, and yes or no for each setup step: AI model, SIEM, EDR and first alert</li>
+          <li>days since install</li>
+          <li>how many SIEM and EDR connections are switched on, and how many agents are paired</li>
+          <li>how many alerts arrived in the last 24 hours (a number only, never the alerts)</li>
+          <li>whether the AI model is local, cloud or none</li>
+        </ul>
+        <p>We store these with the date received, one row per install per day, and delete them automatically after 400 days.</p>
+        <h3>Check for updates</h3>
+        <p>Once a day the app downloads <a href="/version.json">getkognis.com/version.json</a> to tell you when a new release is out. The request carries no install ID or other identifier. As with any web request, the website host can see your IP address.</p>
+        <h3>Email me Kognis news</h3>
+        <p>When you tick this, the app sends your email address once, with the time you agreed. It is kept in a separate database that has no install ID and cannot be matched to usage reports, and it is never sent together with a usage report. If you untick it in Settings before it is sent, it is never sent. To remove an address we already have, email <a href="mailto:{EMAIL}">{EMAIL}</a> and we will delete it. We keep email addresses until you ask us to remove them.</p>
+        <h3>Confirming your email address</h3>
+        <p>When you set up Kognis Community, you can confirm the admin email address, or choose <strong>Verify later</strong>. If you confirm, the app sends your address and a 6-digit code to the Kognis mail service, which emails the code to you from info@getkognis.com. The code expires after 15 minutes, and the app keeps only a scrambled (hashed) copy of it. Once you confirm, we send one welcome email. Replies to it go to info@getkognis.com.</p>
+        <p>The mail service does not store your email address or your IP address. To enforce sending limits and stop abuse, it keeps daily counters keyed by a one-way keyed hash of your email address and of your network (for IPv6, the /64 prefix), and deletes them after two days. If an email is rejected, only the error code is logged, never the address. After a code is sent, the app keeps a signed token on your computer, valid for 7 days, that it uses to request the one welcome email. The emails are delivered through Titan, the email provider for getkognis.com, which may keep its own delivery records.</p>
+        <p>Confirming your address does not sign you up for news. That is only the separate <strong>Email me Kognis news</strong> choice.</p>
+        <h3>Where this data is kept</h3>
+        <p>Usage reports and news sign-ups are stored with Cloudflare, a US company, in databases in the Asia-Pacific region. We do not store IP addresses or other request details with them. The mail service also runs on Cloudflare and works as described above.</p>
+        <h2>Questions</h2>
+        <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a>. Last updated 22 December 2026.</p>
+      </div>
+    </section>
+  </main>"""
+
+EVENT_TARGETS = [  # (href test, event name)
+    (lambda h: h.startswith("https://github.com/kognisadmin/kognis-community/releases"), "Download file"),
+    (lambda h: h.startswith("mailto:") and "Notify" in h, "Notify me"),
+    (lambda h: h.lstrip("/") == "download.html", "Download button"),
+]
+
+
+def finish(html, fname):
+    """Analytics script and click events. Idempotent; inert when AN is False."""
+    html = re.sub(r'  <!-- Analytics: Umami.*?</script>\n', "", html, flags=re.S)
+    html = re.sub(r' data-umami-event(-[a-z]+)?="[^"]*"', "", html)
+    if not AN:
+        return html
+    html = html.replace("</head>", ANALYTICS_TAG + "</head>", 1)
+    page = fname.replace(".html", "")
+
+    def tag(m):
+        a, href = m.group(0), m.group(1)
+        for test, name in EVENT_TARGETS:
+            if test(href.replace("&amp;", "&")):
+                return a[:-1] + f' data-umami-event="{name}" data-umami-event-page="{page}">'
+        return a
+    return re.sub(r'<a [^>]*href="([^"]+)"[^>]*>', tag, html)
+
+
 def build_page(template, fname, title, desc, ogdesc, jsonld, main, robots="index, follow"):
     head_end = template.index("</head>")
     head = head_from(template[:head_end], title, desc, fname, ogdesc, jsonld)
@@ -417,7 +511,7 @@ HOWTO = (''
     f'{{"@type":"HowTo","name":"Install Kognis Community","totalTime":"PT15M","step":['
     + '{"@type":"HowToStep","position":1,"name":"Install Docker Desktop","text":"Download and install Docker Desktop for Mac or Windows, then open it once."},'
     + '{"@type":"HowToStep","position":2,"name":"Download and unzip Kognis","text":"Download Kognis-Community.zip from the latest GitHub release and unzip it."},'
-    + '{"@type":"HowToStep","position":3,"name":"Start Kognis","text":"Double-click Start Kognis. Your browser opens Kognis at http://localhost:8000."}]},\n    '
+    + '{"@type":"HowToStep","position":3,"name":"Start Kognis","text":"Double-click Start Kognis (on Linux, run Start Kognis.command in a terminal). Your browser opens Kognis, usually at http://localhost:8000."}]},\n    '
 )
 
 
@@ -481,6 +575,12 @@ def main():
             + (HOWTO if ON else '')
             + crumbs("Download", "download.html") + '\n  ]}',
             DOWNLOAD_MAIN),
+        "privacy.html": build_page(
+            tmpl, "privacy.html", "Privacy — Kognis",
+            "How getkognis.com handles your data: no cookies, no tracking across sites, cookie-less visit counting, and what happens to emails you send us.",
+            "No cookies, no ads, no selling data. How getkognis.com counts visits without identifying you.",
+            '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + crumbs("Privacy", "privacy.html") + '\n  ]}',
+            PRIVACY_MAIN),
         "404.html": build_page(
             tmpl, "404.html", "Page not found — Kognis", "This page does not exist.", "This page does not exist.",
             '{"@context":"https://schema.org","@graph":[' + ORG + ']}', NOTFOUND_MAIN, robots="noindex"),
@@ -488,7 +588,7 @@ def main():
     for f, h in pages.items():
         if f == "404.html":
             # 404 is served from any path, so asset links must be root-relative.
-            h = re.sub(r'(href|src)="(assets/|index\.html|how-it-works|pricing|download|get-started|contact)',
+            h = re.sub(r'(href|src)="(assets/|index\.html|how-it-works|pricing|download|get-started|contact|privacy)',
                        lambda m: f'{m.group(1)}="/{m.group(2)}', h)
             h = re.sub(r'\s*<link rel="canonical"[^>]*>', "", h)
         (SRC / f).write_text(h)
@@ -497,8 +597,8 @@ def main():
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, prio, freq in [("", "1.0", "weekly"), ("download.html", "0.9", "weekly"), ("pricing.html", "0.9", "monthly"),
                              ("how-it-works.html", "0.8", "monthly"), ("get-started.html", "0.6", "monthly"),
-                             ("contact.html", "0.5", "yearly")]:
-        sitemap.append(f"  <url>\n    <loc>{DOMAIN}/{path}</loc>\n    <lastmod>2026-12-21</lastmod>\n"
+                             ("contact.html", "0.5", "yearly"), ("privacy.html", "0.3", "yearly")]:
+        sitemap.append(f"  <url>\n    <loc>{DOMAIN}/{path}</loc>\n    <lastmod>2026-12-22</lastmod>\n"
                        f"    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>")
     sitemap.append("</urlset>\n")
     (SRC / "sitemap.xml").write_text("\n".join(sitemap))
@@ -506,6 +606,10 @@ def main():
         "# Kognis — allow all crawlers full access.\nUser-agent: *\nAllow: /\nDisallow: /tokens-preview.html\n\n"
         f"Sitemap: {DOMAIN}/sitemap.xml\n")
     (SRC / "CNAME").write_text("getkognis.com\n")
+    (SRC / "version.json").write_text(json.dumps({"version": COMMUNITY_VERSION}) + "\n")
+    for f in sorted(SRC.glob("*.html")):
+        if f.name != "tokens-preview.html":
+            f.write_text(finish(f.read_text(), f.name))
 
 
 main()
