@@ -30,6 +30,7 @@ NAV_CTA = "Download free" if ON else "Free edition"
 DOMAIN = "https://getkognis.com"
 EMAIL = "admin@getkognis.com"
 RELEASES = "https://github.com/kognisadmin/kognis-community/releases/latest"
+ZIP_URL = RELEASES + "/download/Kognis-Community.zip"  # one zip for Mac, Windows, Linux
 REPO = "https://github.com/kognisadmin/kognis-community"
 ARROW = '<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 DL_ICON = '<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
@@ -135,7 +136,7 @@ SOFTWARE = (f'{{"@type":"SoftwareApplication","@id":"{DOMAIN}/#software","name":
             f'"applicationCategory":"SecurityApplication","applicationSubCategory":"AI SOC analyst",'
             f'"operatingSystem":"Windows 10/11, macOS (Docker Desktop), Linux (Docker)",'
             f'"url":"{DOMAIN}/",'
-            + (f'"downloadUrl":"{RELEASES}","installUrl":"{DOMAIN}/download.html",' if ON else "")
+            + (f'"downloadUrl":"{ZIP_URL}","installUrl":"{DOMAIN}/download.html",' if ON else "")
             + f''
             f'"softwareRequirements":"Docker Desktop, 8 GB RAM, 10 GB disk",'
             f'"publisher":{{"@id":"{DOMAIN}/#org"}},'
@@ -302,12 +303,12 @@ PRICING_MAIN = f"""  <main id="main">
 
 DL_EYEBROW = "Free download" if ON else "Free edition &middot; coming soon"
 DL_H1 = "Download Kognis Community" if ON else "Kognis Community, free and coming soon"
-DL_STEP2 = (f'Click <a href="{RELEASES}" rel="noopener">Download</a>' if ON else "Download")
+DL_STEP2 = (f'Click <a href="{ZIP_URL}">Download</a> to save <span class="inline-code">Kognis-Community.zip</span>' if ON else "Download")
 DL_HERO = (f"""        <div class="download-hero">
-          <a class="btn btn--primary btn--lg" href="{RELEASES}" rel="noopener">Download for Mac, Windows or Linux {DL_ICON}</a>
+          <a class="btn btn--primary btn--lg" href="{ZIP_URL}">Download for Mac, Windows or Linux {DL_ICON}</a>
           <a class="btn btn--secondary btn--lg" href="{REPO}" rel="noopener">View on GitHub</a>
         </div>
-        <p class="download-meta">Get <strong>Kognis-Community.zip</strong> from the latest release on GitHub. Needs Docker Desktop, 8 GB memory and 10 GB disk.</p>""" if ON else f"""        <p class="download-meta"><strong>The free download is coming soon.</strong> We are finishing the first public release and will open downloads once it is fully ready. Ask to be told the day it goes live.</p>
+        <p class="download-meta">One small file, <strong>Kognis-Community.zip</strong>, for every computer. Needs Docker Desktop, 8 GB memory and 10 GB disk. <a href="{RELEASES}" rel="noopener">Release notes</a></p>""" if ON else f"""        <p class="download-meta"><strong>The free download is coming soon.</strong> We are finishing the first public release and will open downloads once it is fully ready. Ask to be told the day it goes live.</p>
         <div class="download-hero">
           <a class="btn btn--primary btn--lg" href="{NOTIFY}">Notify me when it's ready {ARROW}</a>
           <a class="btn btn--secondary btn--lg" href="pricing.html">Compare editions</a>
@@ -326,7 +327,7 @@ DOWNLOAD_MAIN = f"""  <main id="main">
       <ol class="steps">
         <li class="steps__item" data-reveal>
           <h2 class="steps__title">Install Docker Desktop (free)</h2>
-          <p class="steps__text">Kognis runs inside Docker Desktop. Download it for <a href="https://docs.docker.com/desktop/setup/install/mac-install/" rel="noopener">Mac</a> or <a href="https://docs.docker.com/desktop/setup/install/windows-install/" rel="noopener">Windows</a>, install it like any other app, and open it once. On Linux, install <a href="https://docs.docker.com/engine/install/" rel="noopener">Docker Engine</a>.</p>
+          <p class="steps__text">Kognis runs inside Docker Desktop. Download it for <a href="https://docs.docker.com/desktop/setup/install/mac-install/" rel="noopener">Mac</a> or <a href="https://docs.docker.com/desktop/setup/install/windows-install/" rel="noopener">Windows</a>, install it like any other app, and open it once. On Linux, install <a href="https://docs.docker.com/engine/install/" rel="noopener">Docker Engine</a> with the compose plugin, or Docker Desktop.</p>
         </li>
         <li class="steps__item" data-reveal>
           <h2 class="steps__title">Download and unzip Kognis</h2>
@@ -334,7 +335,7 @@ DOWNLOAD_MAIN = f"""  <main id="main">
         </li>
         <li class="steps__item" data-reveal>
           <h2 class="steps__title">Double-click Start Kognis</h2>
-          <p class="steps__text">On Mac, open <span class="inline-code">Start Kognis.command</span>. On Windows, open <span class="inline-code">Start Kognis.bat</span>. On Linux, run <span class="inline-code">./"Start Kognis.command"</span> in a terminal from the Kognis folder. The first start takes a few minutes, then your browser opens Kognis, usually at <span class="inline-code">http://localhost:8000</span>. Add your LLM key and connect one SIEM and one EDR.</p>
+          <p class="steps__text">On Mac, open <span class="inline-code">Start Kognis.command</span>. On Windows, open <span class="inline-code">Start Kognis.bat</span>. On Linux, run <span class="inline-code">sh "Start Kognis.command"</span> in a terminal in the Kognis folder. The first start takes a few minutes, then Kognis opens in your browser (usually <span class="inline-code">http://localhost:8000</span>). Add your LLM key and connect one SIEM and one EDR.</p>
         </li>
       </ol>
     </section>
@@ -510,8 +511,8 @@ CONTACT_TRY = ('If you just want to try it, <a href="download.html">download Kog
 HOWTO = (''
     f'{{"@type":"HowTo","name":"Install Kognis Community","totalTime":"PT15M","step":['
     + '{"@type":"HowToStep","position":1,"name":"Install Docker Desktop","text":"Download and install Docker Desktop for Mac or Windows, then open it once."},'
-    + '{"@type":"HowToStep","position":2,"name":"Download and unzip Kognis","text":"Download Kognis-Community.zip from the latest GitHub release and unzip it."},'
-    + '{"@type":"HowToStep","position":3,"name":"Start Kognis","text":"Double-click Start Kognis (on Linux, run Start Kognis.command in a terminal). Your browser opens Kognis, usually at http://localhost:8000."}]},\n    '
+    + '{"@type":"HowToStep","position":2,"name":"Download and unzip Kognis","text":"Download Kognis-Community.zip from getkognis.com and unzip it."},'
+    + '{"@type":"HowToStep","position":3,"name":"Start Kognis","text":"Double-click Start Kognis (on Linux, run sh Start Kognis.command in the folder). Kognis opens in your browser, usually at http://localhost:8000."}]},\n    '
 )
 
 
