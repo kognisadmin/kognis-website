@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
 <title>Kognis — From Alert Flood to Human Focus</title>
 <style>
   :root{
@@ -171,6 +172,7 @@
     .scene{transition:none;}
     *{animation:none !important;}
   }
+  [hidden]{display:none !important;}
 </style>
 </head>
 <body>
@@ -282,14 +284,14 @@
     <div class="vignette"></div>
     <div class="cc" id="cc" aria-live="off"></div>
     <div class="controls">
-      <button class="ctl" id="playSound" type="button">🔊 Play with sound</button>
+      <button class="ctl" id="playSound" hidden type="button">🔊 Play with sound</button>
       <button class="ctl" id="ccToggle" type="button" aria-pressed="true">CC</button>
       <button class="ctl replay" id="replay" type="button">↻ Replay</button>
     </div>
   </div>
   <!-- Narration: drop a rendered voiceover here as narration.mp3 (same folder).
        See the VO script + TTS command in docs/video-narration.md. -->
-  <audio id="vo" preload="auto" src="narration.mp3"></audio>
+  <audio id="vo" preload="none"></audio> <!-- add src="narration.mp3" and unhide #playSound once the file exists -->
   <p class="caption">Illustrative motion graphic of the Kognis workflow. Figures shown are for demonstration.</p>
 </div>
 

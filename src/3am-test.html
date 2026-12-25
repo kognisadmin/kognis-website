@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>3 am Test: Free Cyber Attack Readiness Check | Kognis</title>
+  <meta name="description" content="Somebody breaks in on a Friday night. Answer five questions and see what time your organisation would find out. Free, about a minute, no sign-up.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- Theme bootstrap. Must run before first paint, so it is inline and not
+       deferred. No stored preference means "follow the OS", which the
+       prefers-color-scheme block in tokens.css handles. -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("kognis-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) { /* storage disabled — fall through to the OS preference */ }
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/launch.js" defer></script>
+  <script src="assets/js/night.js" defer></script>
+
+  <!-- Canonical & indexing (G1) -->
+  <link rel="canonical" href="https://getkognis.com/3am-test.html">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <!-- Open Graph / Twitter (G2) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kognis">
+  <meta property="og:title" content="3 am Test: Free Cyber Attack Readiness Check | Kognis">
+  <meta property="og:description" content="Somebody breaks in on a Friday night. What time would your organisation find out?">
+  <meta property="og:url" content="https://getkognis.com/3am-test.html">
+  <meta property="og:image" content="https://getkognis.com/assets/img/og-3am.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An office block at 3:16 am with red windows. What time would you find out?">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3 am Test: Free Cyber Attack Readiness Check | Kognis">
+  <meta name="twitter:description" content="Somebody breaks in on a Friday night. What time would your organisation find out?">
+  <meta name="twitter:image" content="https://getkognis.com/assets/img/og-3am.png">
+  <!-- Structured data (G3) -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Organization","@id":"https://getkognis.com/#org","name":"Kognis","url":"https://getkognis.com/","logo":"https://getkognis.com/assets/img/logo.svg","description":"Kognis builds AI security products: an AI SOC analyst, an AI-native SIEM and an AI detection engineering platform.","email":"admin@getkognis.com","sameAs":["https://github.com/kognisadmin"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"admin@getkognis.com","availableLanguage":"English"}},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://getkognis.com/"},{"@type":"ListItem","position":2,"name":"The 3 am Test","item":"https://getkognis.com/3am-test.html"}]}
+  ]}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ==== ANNOUNCEMENT ==== -->
+  <div class="announce" role="region" aria-label="Announcement">
+    <a class="announce__link container" href="siem.html"><strong>Kognis SIEM launches January 11, 2027.</strong> <span>The SIEM that investigates for you.</span> <span class="announce__more">See what's coming</span></a>
+  </div>
+  <!-- ==== /ANNOUNCEMENT ==== -->
+
+  <!-- ==== SHARED HEADER (see docs/partials/header.html) ==================== -->
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a class="brand" href="index.html" aria-label="Kognis — home">
+        <svg class="brand__logo" viewBox="0 0 232 64" width="102" height="28" aria-hidden="true" focusable="false">
+          <rect x="8" y="8" width="48" height="48" rx="12" fill="#d7261e"/>
+          <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round">
+            <line x1="26" y1="20" x2="26" y2="44"/>
+            <line x1="26" y1="32" x2="42" y2="20"/>
+            <line x1="26" y1="32" x2="42" y2="44"/>
+          </g>
+          <text x="74" y="43" font-size="38" font-weight="700" letter-spacing="-1" fill="currentColor">Kognis</text>
+        </svg>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <button class="site-nav__btn" type="button" aria-expanded="false" aria-controls="menu-products">Products <svg class="site-nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="mega" id="menu-products">
+              <section class="mega__col">
+                <p class="mega__status when when--now">Available now</p>
+                <a class="mega__name" href="soc-analyst.html">Kognis Analyst</a>
+                <p class="mega__text">The AI SOC analyst that works inside your SIEM and EDR.</p>
+                <ul>
+                  <li><a href="how-it-works.html">How it works</a></li>
+                  <li><a href="analyst-features.html">Features</a></li>
+                  <li><a href="pricing.html">Pricing</a></li>
+                  <li><a href="analyst-faq.html">FAQ</a></li>
+                </ul>
+              </section>
+              <section class="mega__col">
+                <p class="mega__status when when--pro">Launches Jan 11, 2027</p>
+                <a class="mega__name" href="siem.html">Kognis SIEM</a>
+                <p class="mega__text">The AI-native SIEM that investigates for you.</p>
+                <ul>
+                  <li><a href="siem-how-it-works.html">How it works</a></li>
+                  <li><a href="siem-features.html">Features</a></li>
+                  <li><a href="siem-pricing.html">Pricing</a></li>
+                  <li><a href="siem-faq.html">FAQ</a></li>
+                </ul>
+              </section>
+              <section class="mega__col">
+                <p class="mega__status when when--later">Launch date to be announced</p>
+                <a class="mega__name" href="tune.html">Kognis Tune</a>
+                <p class="mega__text">AI detection engineering that quietens noisy rules.</p>
+                <ul>
+                  <li><a href="tune.html#how">How it works</a></li>
+                  <li><a href="tune.html#features">Features</a></li>
+                  <li><a href="tune.html#pricing">Pricing</a></li>
+                  <li><a href="tune.html#faq">FAQ</a></li>
+                </ul>
+              </section>
+            </div>
+          </li>
+          <li><a href="security.html">Security</a></li>
+          <li class="site-nav__item">
+            <button class="site-nav__btn is-active" type="button" aria-expanded="false" aria-controls="menu-resources">Resources <svg class="site-nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="mega mega--small" id="menu-resources">
+              <ul>
+                <li><a href="guides.html"><strong>Guides</strong> <span>Plain answers about AI SOC, SIEM and detection rules.</span></a></li>
+                <li><a href="3am-test.html" aria-current="page"><strong>The 3 am test</strong> <span>Five questions that show when you would notice an attack.</span></a></li>
+                <li><a href="get-started.html"><strong>Get started</strong> <span>Bring in Kognis Analyst in three stages.</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a href="partners.html">Partners</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="site-nav__cta-item"><a class="site-nav__cta" href="download.html">Download free</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- ==== /SHARED HEADER =================================================== -->
+
+  <main id="main">
+    <section class="night" data-night aria-labelledby="night-title">
+      <!-- Runs before first paint, so the list never flashes up and jumps. -->
+      <script>document.currentScript.parentNode.classList.add("is-live");</script>
+      <div class="container night__layout">
+        <div class="night__panel">
+          <p class="night__clock" data-night-clock aria-hidden="true"><span data-day>Friday</span> <strong data-time>11:52 pm</strong></p>
+          <div data-night-intro>
+            <h1 class="night__title" id="night-title">What time would you find out?</h1>
+            <p class="lede">It is Friday night and everyone has gone home. Somebody has just stolen a password. Answer five questions to see when your organisation would notice.</p>
+            <button type="button" class="btn btn--primary btn--lg" data-night-start>Start the night <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <p class="night__small">Takes about a minute. Your answers stay in your browser.</p>
+          </div>
+          <ol class="night__steps">
+          <li class="night__step" data-step data-mins="0" data-day="Friday" data-clock="11:52 pm" data-gap="Spotting a strange sign-in at night">
+            <p class="night__when">Friday, 11:52 pm</p>
+            <h2 class="night__event" tabindex="-1">A stolen password works.</h2>
+            <p class="night__text">Someone signs in as one of your colleagues, from a country where you have no staff.</p>
+            <p class="night__ask" id="ask-0">Would anyone in your organisation be told tonight?</p>
+            <div class="night__answers" role="group" aria-labelledby="ask-0" hidden>
+              <button type="button" class="btn btn--secondary btn--lg" data-answer="yes">Yes</button>
+              <button type="button" class="btn btn--secondary btn--lg" data-answer="no">No</button>
+              <button type="button" class="btn btn--secondary btn--lg" data-answer="unsure">Not sure</button>
+            </div>
+          </li>
+          <li class="night__step" data-step data-mins="48" data-day="Saturday" data-clock="12:40 am" data-gap="Questioning a new admin account">
+            <p class="night__when">Saturday, 12:40 am</p>
+            <h2 class="night__event" tabindex="-1">They make themselves an administrator.</h2>
+            <p class="night__text">A new admin account appears. It has a dull name, so it looks like it belongs there.</p>
+            <p class="night__ask" id="ask-1">Would somebody question that account before morning?</p>
+            <div class="night__answers" role="group" aria-labelledby="ask-1" hidden>
+              <button type="button" class="btn btn--secondary btn--lg" data-answer="yes">Yes</button>
+              <button type="button" class="btn btn--secondary btn--lg" data-answer="no">No</button>
+              <button type="button" class="btn btn--secondary btn--lg" data-answer="unsure">Not sure</button>
+            </div>
+          </li>
+          <li class="night__step" data-step data-mins="204" data-day="Saturday" data-clock="3:16 am" data-gap="Looking at an alert at 3 am">
+            <p class="night__when">Saturday, 3:16 am</p>
+            <h2 class="night__event" tabindex="-1">They reach the server that controls every account.</h2>
+            <p class="night__text">In the real break-ins Sophos studied, getting this far took just 3.4 hours.</p>
+            <p class="night__ask" id="ask-2">If an alert fired at 3 am, would anyone look at it?</p>
+            <div class="night__answers" role="group" aria-labelledby="ask-2" hidden>
+              <button type="button" class="btn btn--secondary btn--lg" data-answer="yes">Yes</button>
+              <button type="button" class="btn btn--secondary btn--lg" data-answer="no">No</button>
+              <button type="button" class="btn btn--secondary btn--lg" data-answer="unsure">Not sure</button>
+            </div>
+          </li>
+          <li class="night__step" data-step data-mins="278" data-day="Saturday" data-clock="4:30 am" data-gap="Noticing data leaving overnight">
+            <p class="night__when">Saturday, 4:30 am</p>
+            <h2 class="night__event" tabindex="-1">Your files start to leave.</h2>
+            <p class="night__text">Contracts, payroll and customer records are copied out, a few at a time.</p>
+            <p class="night__ask" id="ask-3">Would you notice that much data leaving overnight?</p>
+            <div class="night__answers" role="group" aria-labelledby="ask-3" hidden>
+              <button type="button" class="btn btn--secondary btn--lg" data-answer="yes">Yes</button>
+              <button type="button" class="btn btn--secondary btn--lg" data-answer="no">No</button>
+              <button type="button" class="btn btn--secondary btn--lg" data-answer="unsure">Not sure</button>
+            </div>
+          </li>
+          <li class="night__step" data-step data-mins="353" data-day="Saturday" data-clock="5:45 am" data-gap="Cutting off a machine at the weekend">
+            <p class="night__when">Saturday, 5:45 am</p>
+            <h2 class="night__event" tabindex="-1">The first computer locks.</h2>
+            <p class="night__text">Ransomware starts on one machine and looks for the next.</p>
+            <p class="night__ask" id="ask-4">Could somebody cut that machine off before it spreads?</p>
+            <div class="night__answers" role="group" aria-labelledby="ask-4" hidden>
+              <button type="button" class="btn btn--secondary btn--lg" data-answer="yes">Yes</button>
+              <button type="button" class="btn btn--secondary btn--lg" data-answer="no">No</button>
+              <button type="button" class="btn btn--secondary btn--lg" data-answer="unsure">Not sure</button>
+            </div>
+          </li>
+          </ol>
+          <button type="button" class="night__back" data-night-back hidden>Back</button>
+          <div class="night__result" data-night-result hidden>
+            <h2 class="night__event" tabindex="-1" data-result-title></h2>
+            <p class="night__text" data-result-text></p>
+            <div data-result-gaps>
+              <p class="night__ask">What you could not say yes to</p>
+              <ul class="night__gaps"></ul>
+            </div>
+            <div class="night__answers">
+              <a class="btn btn--primary btn--lg" href="#ask">Ask Kognis about my night <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <button type="button" class="btn btn--secondary btn--lg" data-night-share>Challenge a colleague</button>
+            </div>
+            <p class="night__small" role="status" data-share-status></p>
+            <button type="button" class="night__back" data-night-again>Start again</button>
+          </div>
+        </div>
+        <div class="night__scene" data-night-scene aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="section" id="ask" aria-labelledby="ask-title">
+      <div class="container split-ask">
+        <div>
+          <h2 class="section__title" id="ask-title">Let's change how your night ends</h2>
+          <p class="lede">Tell us what you use today. A person from Kognis will reply with how our products would handle this night in your organisation.</p>
+          <p>Kognis Analyst triages and investigates the alerts your security tools raise, day and night. It is <a href="soc-analyst.html">available now</a>, with a free edition.</p>
+          <p>Kognis SIEM collects your logs and detects attacks as they happen. It <a href="siem.html">launches January 11, 2027</a>.</p>
+        </div>
+        <form class="form" id="night-form" data-mailform="My 3 am test" action="mailto:admin@getkognis.com" method="post" enctype="text/plain" novalidate>
+          <p class="form__status" role="status" aria-live="polite"></p>
+          <div class="field">
+            <label for="nt-name">Name</label>
+            <input type="text" id="nt-name" name="Name" autocomplete="name" required data-error="Please enter your name." aria-describedby="nt-name-error">
+            <span class="field__error" id="nt-name-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="nt-email">Work email</label>
+            <input type="email" id="nt-email" name="Work email" autocomplete="email" required data-error="Please enter a valid email address." aria-describedby="nt-email-error">
+            <span class="field__error" id="nt-email-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="nt-message">Your message</label>
+            <span class="field__hint" id="nt-message-hint">Change or remove anything you would rather not share.</span>
+            <textarea id="nt-message" name="Your message" rows="4" required data-error="Please tell us a little about your organisation." aria-describedby="nt-message-hint nt-message-error"></textarea>
+            <span class="field__error" id="nt-message-error" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn btn--primary btn--lg">Ask Kognis about my night</button>
+          <p class="form__footnote">Opens your email app with the message ready to send to <a href="mailto:admin@getkognis.com">admin@getkognis.com</a>. We use it only to reply to you.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="facts-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="facts-title">Why we set it on a Friday night</h2>
+          <p class="lede">The night above is an illustration. The pattern behind it is real. Use our <a href="weekend-ransomware-checklist.html">weekend ransomware checklist</a> to close the gaps.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>88%</dt><dd>of ransomware is set off outside business hours. <a href="https://www.sophos.com/en-us/press/press-releases/sophos-active-adversary-report-2026-identity-attacks-dominate-as-threat-groups-proliferate" rel="noopener">Sophos, 661 incidents, 2026</a></dd></div>
+          <div><dt>3.4 hours</dt><dd>is how fast attackers reached the server that controls every account. <a href="https://www.sophos.com/en-us/press/press-releases/sophos-active-adversary-report-2026-identity-attacks-dominate-as-threat-groups-proliferate" rel="noopener">Sophos, 661 incidents, 2026</a></dd></div>
+          <div><dt>78%</dt><dd>of companies cut security staffing by half or more on holidays and weekends. <a href="https://www.semperis.com/press-release/semperis-study-reveals-majority-ransomware-attacks-continue-during-holidays-weekends/" rel="noopener">Semperis survey, 2025</a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==== SHARED FOOTER (see docs/partials/footer.html) ==================== -->
+  <footer class="site-footer">
+    <div class="site-footer__inner container">
+      <div class="site-footer__brand">
+        <svg class="brand__logo" viewBox="0 0 232 64" width="94" height="26" aria-hidden="true" focusable="false">
+          <rect x="8" y="8" width="48" height="48" rx="12" fill="#d7261e"/>
+          <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round">
+            <line x1="26" y1="20" x2="26" y2="44"/>
+            <line x1="26" y1="32" x2="42" y2="20"/>
+            <line x1="26" y1="32" x2="42" y2="44"/>
+          </g>
+          <text x="74" y="43" font-size="38" font-weight="700" letter-spacing="-1" fill="currentColor">Kognis</text>
+        </svg>
+        <p class="site-footer__tagline">AI security products for organisations anywhere in the world.</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Footer">
+          <section>
+            <h2>Kognis Analyst</h2>
+            <ul>
+              <li><a href="soc-analyst.html">Overview</a></li>
+              <li><a href="how-it-works.html">How it works</a></li>
+              <li><a href="analyst-features.html">Features</a></li>
+              <li><a href="pricing.html">Pricing</a></li>
+              <li><a href="analyst-faq.html">FAQ</a></li>
+              <li><a href="download.html">Download free</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2>Kognis SIEM</h2>
+            <ul>
+              <li><a href="siem.html">Overview</a></li>
+              <li><a href="siem-how-it-works.html">How it works</a></li>
+              <li><a href="siem-features.html">Features</a></li>
+              <li><a href="siem-pricing.html">Pricing</a></li>
+              <li><a href="siem-faq.html">FAQ</a></li>
+              <li><a href="siem.html#launch">Join the launch list</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2>Kognis Tune</h2>
+            <ul>
+              <li><a href="tune.html">Overview</a></li>
+              <li><a href="tune.html#how">How it works</a></li>
+              <li><a href="tune.html#features">Features</a></li>
+              <li><a href="tune.html#pricing">Pricing</a></li>
+              <li><a href="tune.html#faq">FAQ</a></li>
+              <li><a href="tune.html#ask">Get launch news</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="guides.html">Guides</a></li>
+              <li><a href="what-is-an-ai-soc-analyst.html">What is an AI SOC analyst?</a></li>
+              <li><a href="what-is-an-ai-native-siem.html">What is an AI-native SIEM?</a></li>
+              <li><a href="3am-test.html">The 3 am test</a></li>
+              <li><a href="get-started.html">Get started</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2>Company</h2>
+            <ul>
+              <li><a href="security.html">Security and trust</a></li>
+              <li><a href="partners.html">Partners</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="privacy.html">Privacy</a></li>
+              <li><a href="https://github.com/kognisadmin/kognis-community">GitHub</a></li>
+            </ul>
+          </section>
+      </nav>
+
+      <div class="site-footer__meta">
+        <p>&copy; 2026 Kognis</p>
+        <p>Licensing: <a href="mailto:admin@getkognis.com">admin@getkognis.com</a></p>
+      </div>
+    </div>
+  </footer>
+  <!-- ==== /SHARED FOOTER =================================================== -->
+</body>
+</html>

@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kognis//Launch//EN
+BEGIN:VEVENT
+UID:kognis-siem-launch-2027@getkognis.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Kognis SIEM launches
+DESCRIPTION:The AI-native SIEM from Kognis. https://getkognis.com/siem.html
+URL:https://getkognis.com/siem.html
+END:VEVENT
+END:VCALENDAR

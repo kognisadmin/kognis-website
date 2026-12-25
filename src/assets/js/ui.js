@@ -83,6 +83,47 @@
     }, { threshold: 0.15 }).observe(svg);
   }
 
+  /* --- 4. Enquiries --------------------------------------------------------
+     The site is static, so a form opens the visitor's email app. Many people
+     read email in a browser and have no such app, so the same message is also
+     offered in Gmail, in Outlook and as text to copy. */
+  window.kognisCopy = function (text, done) {
+    if (!navigator.clipboard) { done(false); return; }
+    navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+  };
+
+  window.kognisMail = function (subject, body, status) {
+    var to = "admin@getkognis.com", s = encodeURIComponent(subject), b = encodeURIComponent(body);
+    window.location.href = "mailto:" + to + "?subject=" + s + "&body=" + b;
+
+    status.className = "form__status form__status--ok";
+    status.textContent = "Your message is ready in your email app. Press Send there to finish. No email app? Use one of these:";
+    var row = document.createElement("span");
+    row.className = "form__ways";
+    [["Open in Gmail", "https://mail.google.com/mail/?view=cm&fs=1&to=" + to + "&su=" + s + "&body=" + b],
+     ["Open in Outlook", "https://outlook.office.com/mail/deeplink/compose?to=" + to + "&subject=" + s + "&body=" + b]].forEach(function (w) {
+      var a = document.createElement("a");
+      a.className = "btn btn--secondary";
+      a.href = w[1];
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = w[0];
+      row.appendChild(a);
+    });
+    var c = document.createElement("button");
+    c.type = "button";
+    c.className = "btn btn--secondary";
+    c.textContent = "Copy message";
+    c.addEventListener("click", function () {
+      window.kognisCopy("To: " + to + "\nSubject: " + subject + "\n\n" + body, function (ok) {
+        c.textContent = ok ? "Copied" : "Copying is blocked here";
+      });
+    });
+    row.appendChild(c);
+    status.appendChild(row);
+    status.scrollIntoView({ block: "center" });
+  };
+
   function init() {
     stickyHeader();
     scrollReveal();

@@ -32,6 +32,13 @@ The Community download is switched **off** (pages say "coming soon" and offer a 
 2. Run `python3 tools/build_site.py src` from the repo root.
 3. Review, commit and push to `main`. GitHub Pages redeploys automatically.
 
+## Search engines
+
+- Paste the Google Search Console and Bing Webmaster Tools codes into `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` in `tools/build_site.py`.
+- Update `LASTMOD` there when content changes.
+- After each deploy, run `python3 tools/indexnow.py src` to tell Bing and other IndexNow engines. Google reads `sitemap.xml` through Search Console.
+- Menus for all three products live in `tools/site_nav.py`.
+
 ## Repository Structure
 
 ```

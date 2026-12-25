@@ -1,0 +1,40 @@
+# Kognis
+
+> Kognis builds AI cyber security products: Kognis Analyst (an AI SOC analyst), Kognis SIEM (an AI-native SIEM) and Kognis Tune (AI detection engineering and rule tuning).
+
+## Kognis Analyst (available now)
+
+- [Kognis Analyst: Free AI SOC Analyst, 24/7 Alert Triage](https://getkognis.com/soc-analyst.html): Kognis Analyst is an AI SOC analyst that triages alerts 24/7 inside your SIEM and EDR. Free Community edition. Pro adds investigation from $750 a month.
+- [How an AI SOC Analyst Works, Step by Step | Kognis](https://getkognis.com/how-it-works.html): See how Kognis Analyst connects to your SIEM and EDR, investigates every alert, explains its verdict and keeps your team in control.
+- [Kognis Analyst Features and SIEM, EDR Integrations](https://getkognis.com/analyst-features.html): Kognis Analyst features by edition: AI alert triage, investigation, response, audit trail, and integrations with Splunk, Sentinel, CrowdStrike and more.
+- [Kognis Analyst Pricing: Free, Pro and Enterprise](https://getkognis.com/pricing.html): Kognis Analyst pricing: free Community edition, Pro at $750 a month, Enterprise at $1,650 a month, MSSP at $250 per client. No per-seat fees.
+- [AI SOC Analyst FAQ: Trust, Data, Setup, Cost | Kognis](https://getkognis.com/analyst-faq.html): Answers about Kognis Analyst: which SIEM and EDR tools it connects to, how to trust its verdicts, where alert data goes and what it costs.
+- [Download Kognis Analyst: Free AI SOC Analyst](https://getkognis.com/download.html): Download Kognis Community free. Install Docker Desktop, unzip, double-click Start Kognis, and triage your security alerts with AI on your own computer.
+- [Get Started with an AI SOC Analyst in Shadow Mode | Kognis](https://getkognis.com/get-started.html): Start Kognis in shadow mode. It investigates your real alerts without acting, so you can compare its verdicts with your team's before you rely on it.
+
+## Kognis SIEM (launches January 11, 2027)
+
+- [Kognis SIEM: AI-Native SIEM with a Free Edition](https://getkognis.com/siem.html): An AI-native SIEM that detects attacks as they happen and investigates alerts for you. Free Community edition launches January 11, 2027.
+- [How an AI-Native SIEM Works, Step by Step | Kognis SIEM](https://getkognis.com/siem-how-it-works.html): Follow one alert through Kognis SIEM: Sigma rules check every event, AI agents investigate with cited evidence, and your team makes the decision.
+- [Kognis SIEM Features: Detection, AI Investigation, Audit](https://getkognis.com/siem-features.html): Every Kognis SIEM feature and when it arrives: log collection, Sigma detection, AI investigation, response, compliance reports and high availability.
+- [Kognis SIEM Pricing: Free Community Edition and Pro](https://getkognis.com/siem-pricing.html): Kognis SIEM pricing. A free Community edition from January 11, 2027, and licensed Pro and provider editions by quote. Compare limits side by side.
+- [Kognis SIEM FAQ: Launch, Free Edition, Setup and AI](https://getkognis.com/siem-faq.html): Answers about Kognis SIEM: the launch date, what the free edition includes, the server you need, detection rules, AI models and where your data goes.
+
+## Kognis Tune (launch date to be announced)
+
+- [Kognis Tune: AI SIEM Rule Tuning, Detection Engineering](https://getkognis.com/tune.html): AI detection engineering that turns alert triage into better SIEM rules. Cut false positives, backtest every change and approve it in one click.
+
+## Guides
+
+- [What Is an AI SOC Analyst? A Plain Guide | Kognis](https://getkognis.com/what-is-an-ai-soc-analyst.html): What an AI SOC analyst does, what it should never do alone, how it differs from SOAR and a SIEM, and seven questions to ask before you trust one.
+- [What Is an AI-Native SIEM? How to Choose One | Kognis](https://getkognis.com/what-is-an-ai-native-siem.html): What makes a SIEM AI native, how it differs from a traditional SIEM with an AI add-on, what a free SIEM really costs, and how to choose one.
+- [Weekend Ransomware Checklist for Small Teams | Kognis](https://getkognis.com/weekend-ransomware-checklist.html): Most ransomware is set off outside business hours. A practical checklist to run before a weekend or holiday, and what to do in the first hour of an attack.
+- [Self-Hosted AI SOC Analyst: What You Need | Kognis](https://getkognis.com/self-hosted-ai-soc-analyst.html): How to run an AI SOC analyst on your own server with your own LLM key: the three kinds of self-hosting, hardware, running costs and a one-week test.
+- [How to Reduce SIEM False Positives: 7 Steps | Kognis](https://getkognis.com/reduce-siem-false-positives.html): A step-by-step way to cut SIEM false positives without missing attacks: find the noisy rules, write narrow exclusions, test on past logs and review them.
+- [3 am Test: Free Cyber Attack Readiness Check | Kognis](https://getkognis.com/3am-test.html): Somebody breaks in on a Friday night. Answer five questions and see what time your organisation would find out. Free, about a minute, no sign-up.
+
+## Company
+
+- [Security and Trust: Where Your Data Goes | Kognis](https://getkognis.com/security.html): How Kognis products handle security data: where logs are stored, which AI model reads them, what the AI may do, audit trails and how to report a problem.
+- [Security Partner Program for MSSPs and Resellers | Kognis](https://getkognis.com/partners.html): Join the Kognis partner program for MSSPs, resellers and consultants. Refer, resell, manage or integrate Kognis Analyst, Kognis SIEM and Kognis Tune.
+- [Contact Kognis: Analyst, SIEM, Tune and Partners](https://getkognis.com/contact.html): Ask Kognis about Kognis Analyst licences, the Kognis SIEM launch, Kognis Tune or becoming a partner. Write to admin@getkognis.com and a person replies.

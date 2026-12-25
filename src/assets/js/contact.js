@@ -77,8 +77,6 @@
     var subject = "Kognis: " + (topic ? topic.value : "Website enquiry");
     var body = fields.message.el.value.trim() + "\n\n" +
       fields.name.el.value.trim() + "\n" + fields.email.el.value.trim();
-    window.location.href = "mailto:admin@getkognis.com?subject=" +
-      encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    setStatus("ok", "Your email app should open with the message ready. If it doesn't, email admin@getkognis.com directly.");
+    window.kognisMail(subject, body, status);
   });
 })();

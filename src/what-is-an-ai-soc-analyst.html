@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>What Is an AI SOC Analyst? A Plain Guide | Kognis</title>
+  <meta name="description" content="What an AI SOC analyst does, what it should never do alone, how it differs from SOAR and a SIEM, and seven questions to ask before you trust one.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- Theme bootstrap. Must run before first paint, so it is inline and not
+       deferred. No stored preference means "follow the OS", which the
+       prefers-color-scheme block in tokens.css handles. -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("kognis-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) { /* storage disabled — fall through to the OS preference */ }
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+
+  <!-- Canonical & indexing (G1) -->
+  <link rel="canonical" href="https://getkognis.com/what-is-an-ai-soc-analyst.html">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <!-- Open Graph / Twitter (G2) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Kognis">
+  <meta property="og:title" content="What Is an AI SOC Analyst? A Plain Guide | Kognis">
+  <meta property="og:description" content="What an AI SOC analyst does, what it should never do alone, how it differs from SOAR and a SIEM, and seven questions to ask before you trust one.">
+  <meta property="og:url" content="https://getkognis.com/what-is-an-ai-soc-analyst.html">
+  <meta property="og:image" content="https://getkognis.com/assets/img/og-brand.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kognis. AI that defends your business.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Is an AI SOC Analyst? A Plain Guide | Kognis">
+  <meta name="twitter:description" content="What an AI SOC analyst does, what it should never do alone, how it differs from SOAR and a SIEM, and seven questions to ask before you trust one.">
+  <meta name="twitter:image" content="https://getkognis.com/assets/img/og-brand.png">
+  <!-- Structured data (G3) -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Organization","@id":"https://getkognis.com/#org","name":"Kognis","url":"https://getkognis.com/","logo":"https://getkognis.com/assets/img/logo.svg","description":"Kognis builds AI security products: an AI SOC analyst, an AI-native SIEM and an AI detection engineering platform.","email":"admin@getkognis.com","sameAs":["https://github.com/kognisadmin"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"admin@getkognis.com","availableLanguage":"English"}},
+    {"@type":"Article","headline":"What is an AI SOC analyst?","description":"What an AI SOC analyst does, what it should never do alone, how it differs from SOAR and a SIEM, and seven questions to ask before you trust one.","url":"https://getkognis.com/what-is-an-ai-soc-analyst.html","mainEntityOfPage":"https://getkognis.com/what-is-an-ai-soc-analyst.html","image":"https://getkognis.com/assets/img/og-brand.png","datePublished":"2026-12-25","dateModified":"2026-12-25","inLanguage":"en","author":{"@id":"https://getkognis.com/#org"},"publisher":{"@id":"https://getkognis.com/#org"}},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://getkognis.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://getkognis.com/guides.html"},{"@type":"ListItem","position":3,"name":"What is an AI SOC analyst?","item":"https://getkognis.com/what-is-an-ai-soc-analyst.html"}]}
+  ]}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ==== ANNOUNCEMENT ==== -->
+  <div class="announce" role="region" aria-label="Announcement">
+    <a class="announce__link container" href="siem.html"><strong>Kognis SIEM launches January 11, 2027.</strong> <span>The SIEM that investigates for you.</span> <span class="announce__more">See what's coming</span></a>
+  </div>
+  <!-- ==== /ANNOUNCEMENT ==== -->
+
+  <!-- ==== SHARED HEADER (see docs/partials/header.html) ==================== -->
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a class="brand" href="index.html" aria-label="Kognis — home">
+        <svg class="brand__logo" viewBox="0 0 232 64" width="102" height="28" aria-hidden="true" focusable="false">
+          <rect x="8" y="8" width="48" height="48" rx="12" fill="#d7261e"/>
+          <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round">
+            <line x1="26" y1="20" x2="26" y2="44"/>
+            <line x1="26" y1="32" x2="42" y2="20"/>
+            <line x1="26" y1="32" x2="42" y2="44"/>
+          </g>
+          <text x="74" y="43" font-size="38" font-weight="700" letter-spacing="-1" fill="currentColor">Kognis</text>
+        </svg>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <button class="site-nav__btn" type="button" aria-expanded="false" aria-controls="menu-products">Products <svg class="site-nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="mega" id="menu-products">
+              <section class="mega__col">
+                <p class="mega__status when when--now">Available now</p>
+                <a class="mega__name" href="soc-analyst.html">Kognis Analyst</a>
+                <p class="mega__text">The AI SOC analyst that works inside your SIEM and EDR.</p>
+                <ul>
+                  <li><a href="how-it-works.html">How it works</a></li>
+                  <li><a href="analyst-features.html">Features</a></li>
+                  <li><a href="pricing.html">Pricing</a></li>
+                  <li><a href="analyst-faq.html">FAQ</a></li>
+                </ul>
+              </section>
+              <section class="mega__col">
+                <p class="mega__status when when--pro">Launches Jan 11, 2027</p>
+                <a class="mega__name" href="siem.html">Kognis SIEM</a>
+                <p class="mega__text">The AI-native SIEM that investigates for you.</p>
+                <ul>
+                  <li><a href="siem-how-it-works.html">How it works</a></li>
+                  <li><a href="siem-features.html">Features</a></li>
+                  <li><a href="siem-pricing.html">Pricing</a></li>
+                  <li><a href="siem-faq.html">FAQ</a></li>
+                </ul>
+              </section>
+              <section class="mega__col">
+                <p class="mega__status when when--later">Launch date to be announced</p>
+                <a class="mega__name" href="tune.html">Kognis Tune</a>
+                <p class="mega__text">AI detection engineering that quietens noisy rules.</p>
+                <ul>
+                  <li><a href="tune.html#how">How it works</a></li>
+                  <li><a href="tune.html#features">Features</a></li>
+                  <li><a href="tune.html#pricing">Pricing</a></li>
+                  <li><a href="tune.html#faq">FAQ</a></li>
+                </ul>
+              </section>
+            </div>
+          </li>
+          <li><a href="security.html">Security</a></li>
+          <li class="site-nav__item">
+            <button class="site-nav__btn" type="button" aria-expanded="false" aria-controls="menu-resources">Resources <svg class="site-nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="mega mega--small" id="menu-resources">
+              <ul>
+                <li><a href="guides.html"><strong>Guides</strong> <span>Plain answers about AI SOC, SIEM and detection rules.</span></a></li>
+                <li><a href="3am-test.html"><strong>The 3 am test</strong> <span>Five questions that show when you would notice an attack.</span></a></li>
+                <li><a href="get-started.html"><strong>Get started</strong> <span>Bring in Kognis Analyst in three stages.</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a href="partners.html">Partners</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="site-nav__cta-item"><a class="site-nav__cta" href="download.html">Download free</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- ==== /SHARED HEADER =================================================== -->
+
+  <main id="main">
+    <article class="page container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="guides.html">Guides</a></nav>
+      <h1>What is an AI SOC analyst?</h1>
+      <p class="guide__date">By Kognis. Updated <time datetime="2026-12-25">December 25, 2026</time>.</p>
+      <div class="prose guide">
+        <p class="lede">An AI SOC analyst is software that does the first work on a security alert. It reads the alert, gathers evidence from your tools, decides whether it looks real, and writes down why. A person then makes the decisions that carry risk.</p>
+
+        <h2>What it does with one alert</h2>
+        <p>Say your endpoint tool reports a strange script on a laptop in accounts. A human analyst would open four or five screens to understand it. An AI SOC analyst follows the same path:</p>
+        <ol>
+          <li><strong>Reads the alert</strong> and works out which person, computer and file it is about.</li>
+          <li><strong>Looks around it.</strong> Did that person sign in from somewhere new? Has the script run on other machines?</li>
+          <li><strong>Puts events in order,</strong> so you can see what happened first.</li>
+          <li><strong>Gives a verdict</strong> with a confidence level, and the evidence behind it.</li>
+          <li><strong>Suggests what to do next,</strong> such as isolating the laptop or closing the alert.</li>
+        </ol>
+        <p>The point is not that a machine is cleverer than your analyst. It is that it does these steps for every alert, including the ones that arrive at 3 am and the ones nobody has time to open.</p>
+
+        <h2>How it differs from a SIEM and from SOAR</h2>
+        <div class="table-wrap"><table class="compare compare--fit">
+          <thead><tr><th scope="col">Tool</th><th scope="col">Its job</th><th scope="col">Where it stops</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SIEM</th><td>Collects logs and raises alerts when a rule matches</td><td>Somebody still has to investigate each alert</td></tr>
+            <tr><th scope="row">SOAR</th><td>Runs playbooks you wrote in advance</td><td>Struggles when an alert does not fit a playbook</td></tr>
+            <tr><th scope="row">AI SOC analyst</th><td>Investigates each alert and explains a verdict</td><td>Needs good alerts and logs to work from, and a person to own the decision</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>What it cannot do</h2>
+        <ul>
+          <li><strong>See what you do not log.</strong> If nothing records sign-ins to an app, no AI can investigate them.</li>
+          <li><strong>Be right every time.</strong> Language models make mistakes and can sound sure while making them. That is why the evidence matters more than the verdict.</li>
+          <li><strong>Know your business.</strong> It cannot tell that the finance director is travelling unless something tells it.</li>
+          <li><strong>Take responsibility.</strong> Shutting down a production server is a business decision.</li>
+        </ul>
+
+        <p>There is one more gap. Closing a false alarm does not fix the rule that raised it. Rule tuning is separate work, and it is what <a href="tune.html">Kognis Tune</a> is planned to do.</p>
+
+        <h2>Seven questions to ask before you trust one</h2>
+        <ol>
+          <li>Can I see the evidence behind each verdict, or only a score?</li>
+          <li>Can it run beside my team without acting, so I can compare its verdicts with ours?</li>
+          <li>Which actions can it take, and can I require approval for each kind?</li>
+          <li>Which AI model reads my alerts, and where does that data go?</li>
+          <li>Is every action recorded in a log that nobody can quietly edit?</li>
+          <li>What happens when the model is unavailable? Do alerts still reach a person?</li>
+          <li>Can I try it on my own alerts before I pay?</li>
+        </ol>
+        <p>The second question is the most useful. Run the tool silently on real alerts for a few weeks and count how often it agrees with your analysts. Look hardest at the alerts it closed that they would have opened.</p>
+
+        <h2>How Kognis does it</h2>
+        <p><a href="soc-analyst.html">Kognis Analyst</a> works inside the SIEM and EDR you already run. The free Community edition triages alerts, explains each verdict and never acts on its own. Paid editions add full investigation and response with your approval. You bring your own AI model key, so you choose who reads your data. See <a href="how-it-works.html">how it works</a> or <a href="pricing.html">compare the editions</a>.</p>
+      </div>
+      <p class="guide__cta"><a class="btn btn--primary btn--lg" href="download.html">Download Kognis Analyst free <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      <p>Read next: <a href="what-is-an-ai-native-siem.html">What is an AI-native SIEM?</a> and <a href="weekend-ransomware-checklist.html">The weekend ransomware checklist</a></p>
+    </article>
+  </main>
+
+  <!-- ==== SHARED FOOTER (see docs/partials/footer.html) ==================== -->
+  <footer class="site-footer">
+    <div class="site-footer__inner container">
+      <div class="site-footer__brand">
+        <svg class="brand__logo" viewBox="0 0 232 64" width="94" height="26" aria-hidden="true" focusable="false">
+          <rect x="8" y="8" width="48" height="48" rx="12" fill="#d7261e"/>
+          <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round">
+            <line x1="26" y1="20" x2="26" y2="44"/>
+            <line x1="26" y1="32" x2="42" y2="20"/>
+            <line x1="26" y1="32" x2="42" y2="44"/>
+          </g>
+          <text x="74" y="43" font-size="38" font-weight="700" letter-spacing="-1" fill="currentColor">Kognis</text>
+        </svg>
+        <p class="site-footer__tagline">AI security products for organisations anywhere in the world.</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Footer">
+          <section>
+            <h2>Kognis Analyst</h2>
+            <ul>
+              <li><a href="soc-analyst.html">Overview</a></li>
+              <li><a href="how-it-works.html">How it works</a></li>
+              <li><a href="analyst-features.html">Features</a></li>
+              <li><a href="pricing.html">Pricing</a></li>
+              <li><a href="analyst-faq.html">FAQ</a></li>
+              <li><a href="download.html">Download free</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2>Kognis SIEM</h2>
+            <ul>
+              <li><a href="siem.html">Overview</a></li>
+              <li><a href="siem-how-it-works.html">How it works</a></li>
+              <li><a href="siem-features.html">Features</a></li>
+              <li><a href="siem-pricing.html">Pricing</a></li>
+              <li><a href="siem-faq.html">FAQ</a></li>
+              <li><a href="siem.html#launch">Join the launch list</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2>Kognis Tune</h2>
+            <ul>
+              <li><a href="tune.html">Overview</a></li>
+              <li><a href="tune.html#how">How it works</a></li>
+              <li><a href="tune.html#features">Features</a></li>
+              <li><a href="tune.html#pricing">Pricing</a></li>
+              <li><a href="tune.html#faq">FAQ</a></li>
+              <li><a href="tune.html#ask">Get launch news</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="guides.html">Guides</a></li>
+              <li><a href="what-is-an-ai-soc-analyst.html">What is an AI SOC analyst?</a></li>
+              <li><a href="what-is-an-ai-native-siem.html">What is an AI-native SIEM?</a></li>
+              <li><a href="3am-test.html">The 3 am test</a></li>
+              <li><a href="get-started.html">Get started</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2>Company</h2>
+            <ul>
+              <li><a href="security.html">Security and trust</a></li>
+              <li><a href="partners.html">Partners</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="privacy.html">Privacy</a></li>
+              <li><a href="https://github.com/kognisadmin/kognis-community">GitHub</a></li>
+            </ul>
+          </section>
+      </nav>
+
+      <div class="site-footer__meta">
+        <p>&copy; 2026 Kognis</p>
+        <p>Licensing: <a href="mailto:admin@getkognis.com">admin@getkognis.com</a></p>
+      </div>
+    </div>
+  </footer>
+  <!-- ==== /SHARED FOOTER =================================================== -->
+</body>
+</html>

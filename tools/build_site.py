@@ -5,10 +5,18 @@ Usage:  python3 tools/build_site.py src            (from the repo root)
 To switch the free download ON once Kognis Community is ready, set
 DOWNLOAD_ENABLED = True below, run the script, review, commit and push.
 Every edit here is idempotent: running it twice gives the same result.
-Shared header/footer, pricing.html, download.html, 404.html, sitemap.xml and
-robots.txt are (re)generated; index/get-started/contact are patched in place."""
+Shared header/footer, index.html, siem.html, partners.html, pricing.html, download.html,
+404.html, sitemap.xml and robots.txt are (re)generated; soc-analyst/get-started/contact are patched in place."""
 import json
 import re, sys, pathlib
+
+import guides  # guides.html and one page per guide
+import home_page as home  # the brand home page
+import night_page as night  # the 3 am test
+import tune_page as tune
+import site_nav  # header, product menus and footer
+import product_pages as prod  # Kognis Analyst features and FAQ, security page
+import siem_pages as siem  # Kognis SIEM and partner pages; the launch date lives there
 
 # ---- The one switch ---------------------------------------------------------
 DOWNLOAD_ENABLED = True
@@ -21,6 +29,18 @@ ANALYTICS_WEBSITE_ID = ""
 # Latest Kognis Community release, served at /version.json for the app's
 # update check. Bump with each release. Not in the sitemap.
 COMMUNITY_VERSION = "0.1.0"
+
+# Ownership codes from Google Search Console and Bing Webmaster Tools (the
+# "HTML tag" method: paste only the content value). Empty = no tag.
+GOOGLE_SITE_VERIFICATION = ""
+BING_SITE_VERIFICATION = ""
+
+# Tells Bing and other IndexNow search engines about new pages. The key is
+# public by design. After a deploy, run: python3 tools/indexnow.py src
+INDEXNOW_KEY = "7c1e5b0d94a84f3e9a62d8f0b35c17ae"
+
+# Date of the last content change, shown to search engines in sitemap.xml.
+LASTMOD = "2026-12-25"
 # -----------------------------------------------------------------------------
 
 SRC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "src")
@@ -35,37 +55,6 @@ REPO = "https://github.com/kognisadmin/kognis-community"
 ARROW = '<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 DL_ICON = '<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
 
-PAGES = [  # file, nav label (None = not in main nav)
-    ("index.html", "Home"),
-    ("how-it-works.html", "How It Works"),
-    ("pricing.html", "Pricing"),
-    ("contact.html", "Contact"),
-]
-
-
-def nav(active):
-    items = []
-    for f, label in PAGES:
-        cur = ' aria-current="page"' if f == active else ""
-        items.append(f'          <li><a href="{f}"{cur}>{label}</a></li>')
-    cur = ' aria-current="page"' if active == "download.html" else ""
-    items.append(f'          <li class="site-nav__cta-item"><a class="site-nav__cta" href="download.html"{cur}>{NAV_CTA}</a></li>')
-    return ('<nav class="site-nav" id="site-nav" aria-label="Primary">\n        <ul>\n'
-            + "\n".join(items) + "\n        </ul>\n      </nav>")
-
-
-FOOTER_NAV = """<nav aria-label="Footer">
-        <ul class="site-footer__links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="how-it-works.html">How It Works</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
-          <li><a href="download.html">Download</a></li>
-          <li><a href="get-started.html">Get Started</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="privacy.html">Privacy</a></li>
-        </ul>
-      </nav>"""
-
 FOOTER_META = f"""<div class="site-footer__meta">
         <p>&copy; 2026 Kognis</p>
         <p>Licensing: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
@@ -73,9 +62,14 @@ FOOTER_META = f"""<div class="site-footer__meta">
 
 
 def fix_shell(html, fname):
-    html = re.sub(r'<nav class="site-nav".*?</nav>', nav(fname), html, flags=re.S)
-    html = re.sub(r'<nav aria-label="Footer">.*?</nav>', FOOTER_NAV, html, flags=re.S)
+    html = re.sub(r'<nav class="site-nav".*?</nav>', lambda m: site_nav.header_nav(fname, NAV_CTA), html, flags=re.S)
+    html = re.sub(r'<nav [^>]*aria-label="Footer">.*?</nav>', lambda m: site_nav.footer_nav(), html, flags=re.S)
+    html = re.sub(r'(<p class="site-footer__tagline">).*?(</p>)', lambda m: m.group(1) + home.TAGLINE + m.group(2), html, flags=re.S)
     html = re.sub(r'<div class="site-footer__meta">.*?</div>', FOOTER_META, html, flags=re.S)
+    html = re.sub(r'<!-- ==== ANNOUNCEMENT ==== -->.*?<!-- ==== /ANNOUNCEMENT ==== -->\n\n  ', "", html, flags=re.S)
+    html = html.replace("<!-- ==== SHARED HEADER", siem.ANNOUNCE + "\n\n  <!-- ==== SHARED HEADER", 1)
+    html = re.sub(r'<!-- ==== PRODUCT NAV ==== -->.*?<!-- ==== /PRODUCT NAV ==== -->\n\n  ', "", html, flags=re.S)
+    html = html.replace('<main id="main">', site_nav.subnav(fname) + '<main id="main">', 1)
     html = html.replace("https://www.kognis.example", DOMAIN)
     html = re.sub(r'\s*<!-- Canonical & indexing \(G1\)\. Absolute URLs use the placeholder domain;\s*find-replace https://www\.kognis\.example at deploy\. -->',
                   "\n  <!-- Canonical & indexing (G1) -->", html)
@@ -84,15 +78,16 @@ def fix_shell(html, fname):
 
 
 ORG = (f'{{"@type":"Organization","@id":"{DOMAIN}/#org","name":"Kognis","url":"{DOMAIN}/",'
-       f'"logo":"{DOMAIN}/assets/img/logo.svg","email":"{EMAIL}",'
+       f'"logo":"{DOMAIN}/assets/img/logo.svg","description":"Kognis builds AI security products: an AI SOC analyst, an AI-native SIEM and an AI detection engineering platform.","email":"{EMAIL}",'
        f'"sameAs":["https://github.com/kognisadmin"],'
        f'"contactPoint":{{"@type":"ContactPoint","contactType":"sales","email":"{EMAIL}","availableLanguage":"English"}}}}')
 
 
 def crumbs(name, f):
-    return (f'{{"@type":"BreadcrumbList","itemListElement":['
-            f'{{"@type":"ListItem","position":1,"name":"Home","item":"{DOMAIN}/"}},'
-            f'{{"@type":"ListItem","position":2,"name":"{name}","item":"{DOMAIN}/{f}"}}]}}')
+    above = site_nav.parent(f)
+    trail = [("Home", "")] + ([above] if above else []) + [(name, f)]
+    return ('{"@type":"BreadcrumbList","itemListElement":['
+            + ",".join(f'{{"@type":"ListItem","position":{i},"name":"{n}","item":"{DOMAIN}/{p}"}}' for i, (n, p) in enumerate(trail, 1)) + "]}")
 
 
 def head_from(template, title, desc, fname, ogdesc, jsonld):
@@ -132,10 +127,10 @@ def offer_ld(name, price, desc):
             f'"description":"{desc}","url":"{DOMAIN}/pricing.html","availability":"https://schema.org/{avail}"{spec}}}')
 
 
-SOFTWARE = (f'{{"@type":"SoftwareApplication","@id":"{DOMAIN}/#software","name":"Kognis",'
+SOFTWARE = (f'{{"@type":"SoftwareApplication","@id":"{DOMAIN}/#software","name":"Kognis Analyst",'
             f'"applicationCategory":"SecurityApplication","applicationSubCategory":"AI SOC analyst",'
             f'"operatingSystem":"Windows 10/11, macOS (Docker Desktop), Linux (Docker)",'
-            f'"url":"{DOMAIN}/",'
+            f'"url":"{DOMAIN}/soc-analyst.html",'
             + (f'"downloadUrl":"{ZIP_URL}","installUrl":"{DOMAIN}/download.html",' if ON else "")
             + f''
             f'"softwareRequirements":"Docker Desktop, 8 GB RAM, 10 GB disk",'
@@ -258,15 +253,17 @@ def faq_html():
 PRICING_MAIN = f"""  <main id="main">
     <section class="page container" aria-labelledby="pricing-title">
       <div class="page__head">
-        <span class="eyebrow">Editions &amp; pricing</span>
+        <span class="eyebrow">Kognis Analyst pricing</span>
         <h1 id="pricing-title">Start free. Pay only when Kognis earns it.</h1>
         <p class="lede">Kognis Community is free to download and run on your own alerts. Paid editions add investigation, response and team controls, at a price lean SOC teams can afford. No per-seat fees.</p>
       </div>
 
+      <h2 class="sr-only">Editions</h2>
       <ul class="plans">
 {chr(10).join(PLANS)}
       </ul>
       <p class="pricing-note">Prices assume you bring your own LLM API key (BYOK), so you pay your model provider directly for AI usage. A Kognis-hosted model is available on paid plans at usage cost. Extra connectors on Pro are $100 a month each.</p>
+{siem.PRICING_NOTE}
     </section>
 
     <section class="section section--alt" aria-labelledby="compare-title">
@@ -302,7 +299,7 @@ PRICING_MAIN = f"""  <main id="main">
   </main>"""
 
 DL_EYEBROW = "Free download" if ON else "Free edition &middot; coming soon"
-DL_H1 = "Download Kognis Community" if ON else "Kognis Community, free and coming soon"
+DL_H1 = "Download Kognis Analyst Community" if ON else "Kognis Community, free and coming soon"
 DL_STEP2 = (f'Click <a href="{ZIP_URL}">Download</a> to save <span class="inline-code">Kognis-Community.zip</span>' if ON else "Download")
 DL_HERO = (f"""        <div class="download-hero">
           <a class="btn btn--primary btn--lg" href="{ZIP_URL}">Download for Mac, Windows or Linux {DL_ICON}</a>
@@ -320,7 +317,7 @@ DOWNLOAD_MAIN = f"""  <main id="main">
       <div class="page__head">
         <span class="eyebrow">{DL_EYEBROW}</span>
         <h1 id="download-title">{DL_H1}</h1>
-        <p class="lede">The free AI SOC analyst that runs on your own computer. Your alerts stay with you. No sign-up, no credit card.</p>
+        <p class="lede">Kognis Analyst is the AI SOC analyst that runs on your own computer, and the Community edition is free. Your alerts stay with you. No sign-up, no credit card.</p>
 {DL_HERO}
       </div>
 
@@ -379,26 +376,6 @@ NOTFOUND_MAIN = """  <main id="main">
     </section>
   </main>"""
 
-HOME_EDITIONS = f"""    <!-- ==== Editions teaser =============================================== -->
-    <section class="section section--alt" aria-labelledby="editions-title">
-      <div class="container">
-        <div class="section__head">
-          <span class="eyebrow">Editions</span>
-          <h2 class="section__title" id="editions-title">Free to start. Affordable to grow.</h2>
-          <p class="lede">Download Kognis Community free and run it on your own alerts today. Upgrade with a licence key when you want Kognis to investigate and act, with no reinstall.</p>
-        </div>
-        <ul class="plans plans--three">
-{PLANS[0]}
-{PLANS[1]}
-{PLANS[2]}
-        </ul>
-        <p class="pricing-note">Managed security provider? <a href="pricing.html">MSSP pricing</a> is $250 per client a month. See the <a href="pricing.html">full comparison</a>.</p>
-      </div>
-    </section>
-
-"""
-
-
 AN = bool(ANALYTICS_WEBSITE_ID)
 ANALYTICS_TAG = (f'  <!-- Analytics: Umami, cookie-less, no personal data. See /privacy.html -->\n'
                  f'  <script defer src="https://cloud.umami.is/script.js" data-website-id="{ANALYTICS_WEBSITE_ID}" '
@@ -423,7 +400,8 @@ PRIVACY_MAIN = f"""  <main id="main">
         <h2>Cookies</h2>
         <p>This website sets no cookies. It stores one setting in your own browser, your light or dark theme choice, which never leaves your device.</p>
         <h2>Emails you send us</h2>
-        <p>The contact form opens your own email app with a message addressed to <a href="mailto:{EMAIL}">{EMAIL}</a>. Nothing is sent until you press Send there. We use your email only to reply to you and never share or sell it.</p>
+        <p>The contact, launch list, partner and 3 am test forms open your own email app, or Gmail or Outlook if you choose, with a message addressed to <a href="mailto:{EMAIL}">{EMAIL}</a>. Nothing is sent until you press Send there. We use your email only to reply to you or to tell you about the launch you asked about, and never share or sell it.</p>
+        <p>Your answers to the 3 am test stay in your browser. They reach us only if you send them in an email.</p>
         <h2>Hosting</h2>
         <p>This website is hosted on GitHub Pages. Like any web host, GitHub may log technical details such as IP addresses to keep the service secure. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>.</p>
         <h2>The Kognis Community app</h2>
@@ -452,7 +430,7 @@ PRIVACY_MAIN = f"""  <main id="main">
         <h3>Where this data is kept</h3>
         <p>Usage reports and news sign-ups are stored with Cloudflare, a US company, in databases in the Asia-Pacific region. We do not store IP addresses or other request details with them. The mail service also runs on Cloudflare and works as described above.</p>
         <h2>Questions</h2>
-        <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a>. Last updated 22 December 2026.</p>
+        <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a>. Last updated 24 December 2026.</p>
       </div>
     </section>
   </main>"""
@@ -465,7 +443,21 @@ EVENT_TARGETS = [  # (href test, event name)
 
 
 def finish(html, fname):
-    """Analytics script and click events. Idempotent; inert when AN is False."""
+    """Headings, page meta, then analytics script and click events. Idempotent;
+    analytics is inert when AN is False."""
+    # The small line above a headline names the page's subject, so it belongs
+    # to the h1: search engines and screen readers then get both.
+    if fname in EYEBROW_IN_H1:
+        html = re.sub(r'<span class="eyebrow">([^<]*)</span>\s*<h1([^>]*)>', r'<h1\2><span class="eyebrow">\1<span class="sr-only">:</span></span> ', html, count=1)
+    if fname in META:
+        html = set_meta(html, *META[fname])
+    # Let search and AI results show full snippets and large images.
+    html = html.replace('content="index, follow">', 'content="index, follow, max-snippet:-1, max-image-preview:large">')
+    html = re.sub(r'  <meta name="(google-site-verification|msvalidate\.01)"[^>]*>\n', "", html)
+    if fname == "index.html":
+        for name, code in (("google-site-verification", GOOGLE_SITE_VERIFICATION), ("msvalidate.01", BING_SITE_VERIFICATION)):
+            if code:
+                html = html.replace("</head>", f'  <meta name="{name}" content="{code}">\n</head>', 1)
     html = re.sub(r'  <!-- Analytics: Umami.*?</script>\n', "", html, flags=re.S)
     html = re.sub(r' data-umami-event(-[a-z]+)?="[^"]*"', "", html)
     if not AN:
@@ -482,16 +474,37 @@ def finish(html, fname):
     return re.sub(r'<a [^>]*href="([^"]+)"[^>]*>', tag, html)
 
 
+# Title (up to about 60 characters) and description (up to about 158) for the
+# pages that are patched in place or whose subject people search for by name.
+EYEBROW_IN_H1 = {"tune.html", "index.html", "soc-analyst.html", "siem.html", "pricing.html", "partners.html", "how-it-works.html", "siem-how-it-works.html", "siem-features.html", "siem-pricing.html", "siem-faq.html", "analyst-features.html", "analyst-faq.html", "security.html"}
+META = {
+    "how-it-works.html": ("How an AI SOC Analyst Works, Step by Step | Kognis",
+        "See how Kognis Analyst connects to your SIEM and EDR, investigates every alert, explains its verdict and keeps your team in control."),
+    "get-started.html": ("Get Started with an AI SOC Analyst in Shadow Mode | Kognis",
+        "Start Kognis in shadow mode. It investigates your real alerts without acting, so you can compare its verdicts with your team's before you rely on it."),
+    "contact.html": ("Contact Kognis: Analyst, SIEM, Tune and Partners",
+        "Ask Kognis about Kognis Analyst licences, the Kognis SIEM launch, Kognis Tune or becoming a partner. Write to admin@getkognis.com and a person replies."),
+}
+
+
+def set_meta(h, title, desc):
+    for pat in (r"(<title>).*?(</title>)", r'(<meta property="og:title" content=").*?(">)', r'(<meta name="twitter:title" content=").*?(">)'):
+        h = re.sub(pat, lambda m: m.group(1) + title + m.group(2), h, count=1)
+    for pat in (r'(<meta name="description" content=").*?(">)', r'(<meta property="og:description" content=").*?(">)', r'(<meta name="twitter:description" content=").*?(">)'):
+        h = re.sub(pat, lambda m: m.group(1) + desc + m.group(2), h, count=1)
+    return h
+
+
 def build_page(template, fname, title, desc, ogdesc, jsonld, main, robots="index, follow"):
     head_end = template.index("</head>")
     head = head_from(template[:head_end], title, desc, fname, ogdesc, jsonld)
-    head = head.replace('<meta name="robots" content="index, follow">', f'<meta name="robots" content="{robots}">')
+    head = re.sub(r'<meta name="robots" content=".*?">', f'<meta name="robots" content="{robots}">', head)
     body = template[head_end:]
     body = re.sub(r"  <main id=\"main\">.*?</main>", lambda m: main, body, flags=re.S)
     return fix_shell(head + body, fname)
 
 
-HOME_DESC_TAIL = ("Download the free Community edition, or upgrade to Pro from $750 a month." if ON
+SOC_DESC_TAIL = ("Free Community edition. Pro adds investigation from $750 a month." if ON
                   else "Free Community edition coming soon; Pro from $750 a month.")
 
 GS_CTA = f"""<div class="cta-panel">
@@ -516,10 +529,36 @@ HOWTO = (''
 )
 
 
+LLMS_ORDER = [
+    ("Kognis Analyst (available now)", ["soc-analyst.html", "how-it-works.html", "analyst-features.html", "pricing.html", "analyst-faq.html", "download.html", "get-started.html"]),
+    (f"Kognis SIEM (launches {siem.DATE})", ["siem.html", "siem-how-it-works.html", "siem-features.html", "siem-pricing.html", "siem-faq.html"]),
+    ("Kognis Tune (launch date to be announced)", ["tune.html"]),
+    ("Guides", [g[0] for g in guides.GUIDES] + [night.PAGE]),
+    ("Company", ["security.html", "partners.html", "contact.html"]),
+]
+
+
+def llms_txt(pages):
+    """A plain index for AI assistants that look for one. Google says it does
+    not use this file, so nothing depends on it."""
+    out = ["# Kognis", "", "> Kognis builds AI cyber security products: Kognis Analyst (an AI SOC analyst), "
+           "Kognis SIEM (an AI-native SIEM) and Kognis Tune (AI detection engineering and rule tuning).", ""]
+    for title, files in LLMS_ORDER:
+        out += [f"## {title}", ""]
+        for f in files:
+            h = pages.get(f) or (SRC / f).read_text()
+            h = finish(h, f)
+            t = re.search(r"<title>(.*?)</title>", h).group(1)
+            d = re.search(r'<meta name="description" content="(.*?)">', h).group(1)
+            out.append(f"- [{t}]({DOMAIN}/{f}): {d}")
+        out.append("")
+    return "\n".join(out)
+
+
 def main():
-    index = (SRC / "index.html").read_text()
-    index = fix_shell(index, "index.html")
-    # --- home page edits (idempotent) ---
+    index = (SRC / "soc-analyst.html").read_text()
+    index = fix_shell(index, "soc-analyst.html")
+    # --- Kognis Analyst page edits (idempotent) ---
     primary = (f'<a class="btn btn--primary btn--lg" href="download.html">\n            Download free\n            {DL_ICON}\n          </a>' if ON else
                f'<a class="btn btn--primary btn--lg" href="download.html">\n            Get the free edition\n            {ARROW}\n          </a>')
     hero_actions = f'<div class="hero__actions">\n          {primary}\n          <a class="btn btn--secondary btn--lg" href="pricing.html">See editions &amp; pricing</a>\n        </div>'
@@ -531,21 +570,20 @@ def main():
     note = ("Free download. No sign-up, no credit card, no sales call." if ON
             else "Free Community edition coming soon. Paid editions from $750 a month, no sales call needed.")
     index = re.sub(r'<p class="cta-panel__note">.*?</p>', f'<p class="cta-panel__note">{note}</p>', index, count=1, flags=re.S)
-    if "<!-- ==== Editions teaser" in index:
-        index = re.sub(r"    <!-- ==== Editions teaser.*?(?=    <!-- ==== Closing CTA)", lambda m: HOME_EDITIONS, index, flags=re.S)
-    else:
-        index = index.replace("    <!-- ==== Closing CTA", HOME_EDITIONS + "    <!-- ==== Closing CTA")
-    index = index.replace("<title>Kognis — AI SOC Analyst for 24/7 Alert Triage</title>",
-                          "<title>Kognis — Free AI SOC Analyst for 24/7 Alert Triage</title>")
-    index = re.sub(r'<meta name="description" content=".*?">',
-                   f'<meta name="description" content="Kognis is an AI SOC analyst that triages and investigates security alerts 24/7 inside your SIEM and EDR. {HOME_DESC_TAIL}">',
-                   index, count=1)
-    index = re.sub(r'<script type="application/ld\+json">.*?</script>',
-                   '<script type="application/ld+json">\n  {"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    '
-                   + f'{{"@type":"WebSite","@id":"{DOMAIN}/#website","name":"Kognis","url":"{DOMAIN}/","publisher":{{"@id":"{DOMAIN}/#org"}}}},\n    '
-                   + SOFTWARE + '\n  ]}\n  </script>', index, flags=re.S)
-    assert index.count('href="download.html"') >= 3, "home CTA patch failed"
-    (SRC / "index.html").write_text(index)
+    index = re.sub(r"    <!-- ==== (Editions teaser|Tools and links).*?(?=    <!-- ==== (Closing CTA|Product FAQ))", "", index, flags=re.S)
+    index = re.sub(r'<h1([^>]*)><span class="eyebrow">.*?</span></span> ', r'<span class="eyebrow">Kognis Analyst, your AI SOC analyst</span>\n        <h1\1>', index, count=1)
+    head_end = index.index("</head>")
+    index = head_from(
+        index[:head_end], "Kognis Analyst: Free AI SOC Analyst, 24/7 Alert Triage",
+        f"Kognis Analyst is an AI SOC analyst that triages alerts 24/7 inside your SIEM and EDR. {SOC_DESC_TAIL}",
+        "soc-analyst.html",
+        "An AI SOC analyst that triages, investigates, and resolves security alerts 24/7 inside your existing SIEM and EDR, with your team in control.",
+        '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + SOFTWARE + ',\n    '
+        + crumbs("Kognis Analyst", "soc-analyst.html") + '\n  ]}') + index[head_end:]
+    index = re.sub(r"    <!-- ==== Product FAQ ==== -->.*?<!-- ==== /Product FAQ ==== -->\n\n", "", index, flags=re.S)
+    index = index.replace("    <!-- ==== Closing CTA", prod.A_TOOLS + "    <!-- ==== Closing CTA", 1)
+    assert index.count('href="download.html"') >= 3, "Kognis Analyst CTA patch failed"
+    (SRC / "soc-analyst.html").write_text(index)
 
     for f in ["how-it-works.html", "get-started.html", "contact.html"]:
         h = fix_shell((SRC / f).read_text(), f)
@@ -554,21 +592,34 @@ def main():
         if f == "contact.html":
             h = re.sub(r'(<h2 class="contact-aside__title">Skip the sales call</h2>\s*<p class="contact-aside__text">).*?(</p>)',
                        lambda m: m.group(1) + CONTACT_TRY + m.group(2), h, count=1, flags=re.S)
+        if f == "contact.html" and "Kognis Tune</option>" not in h:
+            h = h.replace("              <option>Partner program</option>", "              <option>Kognis Tune</option>\n              <option>Partner program</option>", 1)
+        if f == "contact.html" and "Kognis SIEM</option>" not in h:
+            h = h.replace("              <option>Something else</option>",
+                          "              <option>Kognis SIEM</option>\n              <option>Partner program</option>\n              <option>Something else</option>", 1)
         h = re.sub(r'\{"@type":"Organization","@id":"' + re.escape(DOMAIN) + r'/#org"[^\n]*?\},\n', ORG + ",\n", h)
         (SRC / f).write_text(h)
 
-    tmpl = (SRC / "index.html").read_text()
+    tmpl = (SRC / "soc-analyst.html").read_text()
     pages = {
+        "index.html": build_page(
+            tmpl, "index.html",
+            "Kognis: AI Cyber Security, AI SOC Analyst and SIEM",
+            "AI cyber security products for organisations worldwide. Kognis Analyst is available now with a free edition. Kognis SIEM launches " + siem.DATE + ".",
+            "AI that defends your business. Kognis Analyst is available now, and Kognis SIEM launches " + siem.DATE + ".",
+            '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    '
+            + f'{{"@type":"WebSite","@id":"{DOMAIN}/#website","name":"Kognis","url":"{DOMAIN}/","publisher":{{"@id":"{DOMAIN}/#org"}}}}'
+            + '\n  ]}', home.HOME_MAIN),
         "pricing.html": build_page(
             tmpl, "pricing.html",
-            "Kognis Pricing — Free Community, Pro, Enterprise and MSSP editions",
-            "Kognis pricing: free Community edition, Pro at $750 a month, Enterprise at $1,650 a month, MSSP at $250 per client. No per-seat fees. Bring your own LLM key.",
+            "Kognis Analyst Pricing: Free, Pro and Enterprise",
+            "Kognis Analyst pricing: free Community edition, Pro at $750 a month, Enterprise at $1,650 a month, MSSP at $250 per client. No per-seat fees.",
             "Free Community edition. Pro $750/mo, Enterprise $1,650/mo, MSSP $250 per client/mo. No per-seat fees.",
             '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + SOFTWARE + ',\n    ' + FAQ_LD + ',\n    ' + crumbs("Pricing", "pricing.html") + '\n  ]}',
             PRICING_MAIN),
         "download.html": build_page(
             tmpl, "download.html",
-            "Download Kognis Community — Free AI SOC Analyst for Mac, Windows and Linux" if ON else "Kognis Community — Free AI SOC Analyst (download coming soon)",
+            "Download Kognis Analyst: Free AI SOC Analyst" if ON else "Kognis Community — Free AI SOC Analyst (download coming soon)",
             "Download Kognis Community free. Install Docker Desktop, unzip, double-click Start Kognis, and triage your security alerts with AI on your own computer." if ON
             else "Kognis Community is a free AI SOC analyst for Mac, Windows and Linux. The download is coming soon; ask to be notified when it is ready.",
             "Free AI SOC analyst. Install in 3 steps on Mac, Windows or Linux. No sign-up, no credit card." if ON else "Free AI SOC analyst for Mac, Windows and Linux. Download coming soon.",
@@ -576,6 +627,73 @@ def main():
             + (HOWTO if ON else '')
             + crumbs("Download", "download.html") + '\n  ]}',
             DOWNLOAD_MAIN),
+        "siem.html": build_page(
+            tmpl, "siem.html",
+            "Kognis SIEM: AI-Native SIEM with a Free Edition",
+            f"An AI-native SIEM that detects attacks as they happen and investigates alerts for you. Free Community edition launches {siem.DATE}.",
+            f"The SIEM that investigates for you. Free Community edition launches {siem.DATE}.",
+            '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + siem.siem_ld() + ',\n    ' + crumbs("Kognis SIEM", "siem.html") + '\n  ]}',
+            siem.SIEM_MAIN),
+        night.PAGE: build_page(
+            tmpl, night.PAGE,
+            "3 am Test: Free Cyber Attack Readiness Check | Kognis",
+            "Somebody breaks in on a Friday night. Answer five questions and see what time your organisation would find out. Free, about a minute, no sign-up.",
+            "Somebody breaks in on a Friday night. What time would your organisation find out?",
+            '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + crumbs("The 3 am Test", night.PAGE) + '\n  ]}',
+            night.NIGHT_MAIN),
+        "tune.html": build_page(
+            tmpl, "tune.html", tune.TITLE, tune.DESC, "Fix the rule, not just the alert. " + tune.DESC,
+            '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + tune.tune_ld() + ',\n    ' + crumbs("Kognis Tune", "tune.html") + '\n  ]}',
+            tune.TUNE_MAIN),
+        "partners.html": build_page(
+            tmpl, "partners.html",
+            "Security Partner Program for MSSPs and Resellers | Kognis",
+            "Join the Kognis partner program for MSSPs, resellers and consultants. Refer, resell, manage or integrate Kognis Analyst, Kognis SIEM and Kognis Tune.",
+            "Refer, resell, manage or integrate. Three products, one customer conversation.",
+            '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + crumbs("Partners", "partners.html") + '\n  ]}',
+            siem.PARTNERS_MAIN),
+        "siem-how-it-works.html": build_page(
+            tmpl, "siem-how-it-works.html", "How an AI-Native SIEM Works, Step by Step | Kognis SIEM",
+            "Follow one alert through Kognis SIEM: Sigma rules check every event, AI agents investigate with cited evidence, and your team makes the decision.",
+            "From a log line to a decision. See how Kognis SIEM detects and investigates.",
+            '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + crumbs("How it works", "siem-how-it-works.html") + '\n  ]}',
+            siem.HOW_MAIN),
+        "siem-features.html": build_page(
+            tmpl, "siem-features.html", "Kognis SIEM Features: Detection, AI Investigation, Audit",
+            "Every Kognis SIEM feature and when it arrives: log collection, Sigma detection, AI investigation, response, compliance reports and high availability.",
+            "Enterprise SIEM capability, end to end, with the arrival date of each feature.",
+            '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + crumbs("Features", "siem-features.html") + '\n  ]}',
+            siem.FEATURES_MAIN),
+        "siem-pricing.html": build_page(
+            tmpl, "siem-pricing.html", "Kognis SIEM Pricing: Free Community Edition and Pro",
+            f"Kognis SIEM pricing. A free Community edition from {siem.DATE}, and licensed Pro and provider editions by quote. Compare limits side by side.",
+            f"Free Community edition from {siem.DATE}. Licensed editions follow.",
+            '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + siem.siem_ld() + ',\n    ' + crumbs("Pricing", "siem-pricing.html") + '\n  ]}',
+            siem.SIEM_PRICING_MAIN),
+        "siem-faq.html": build_page(
+            tmpl, "siem-faq.html", "Kognis SIEM FAQ: Launch, Free Edition, Setup and AI",
+            "Answers about Kognis SIEM: the launch date, what the free edition includes, the server you need, detection rules, AI models and where your data goes.",
+            "The launch, the free edition, setup, and where your data goes.",
+            '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + siem.faq_ld(siem.FAQ) + ',\n    ' + crumbs("FAQ", "siem-faq.html") + '\n  ]}',
+            siem.SIEM_FAQ_MAIN),
+        "analyst-features.html": build_page(
+            tmpl, "analyst-features.html", "Kognis Analyst Features and SIEM, EDR Integrations",
+            "Kognis Analyst features by edition: AI alert triage, investigation, response, audit trail, and integrations with Splunk, Sentinel, CrowdStrike and more.",
+            "Every feature, and the edition it starts in.",
+            '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + crumbs("Features", "analyst-features.html") + '\n  ]}',
+            prod.A_FEATURES_MAIN),
+        "analyst-faq.html": build_page(
+            tmpl, "analyst-faq.html", "AI SOC Analyst FAQ: Trust, Data, Setup, Cost | Kognis",
+            "Answers about Kognis Analyst: which SIEM and EDR tools it connects to, how to trust its verdicts, where alert data goes and what it costs.",
+            "What it does, how far you can trust it and what it needs.",
+            '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + siem.faq_ld(prod.A_FAQ) + ',\n    ' + crumbs("FAQ", "analyst-faq.html") + '\n  ]}',
+            prod.A_FAQ_MAIN),
+        "security.html": build_page(
+            tmpl, "security.html", "Security and Trust: Where Your Data Goes | Kognis",
+            "How Kognis products handle security data: where logs are stored, which AI model reads them, what the AI may do, audit trails and how to report a problem.",
+            "Where your data goes, what the AI may do and who stays in charge.",
+            '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + crumbs("Security and trust", "security.html") + '\n  ]}',
+            prod.SECURITY_MAIN),
         "privacy.html": build_page(
             tmpl, "privacy.html", "Privacy — Kognis",
             "How getkognis.com handles your data: no cookies, no tracking across sites, cookie-less visit counting, and what happens to emails you send us.",
@@ -586,26 +704,69 @@ def main():
             tmpl, "404.html", "Page not found — Kognis", "This page does not exist.", "This page does not exist.",
             '{"@context":"https://schema.org","@graph":[' + ORG + ']}', NOTFOUND_MAIN, robots="noindex"),
     }
+    pages["guides.html"] = build_page(
+        tmpl, "guides.html", guides.HUB_TITLE, guides.HUB_DESC, guides.HUB_DESC,
+        '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + crumbs("Guides", "guides.html") + '\n  ]}', guides.HUB_MAIN)
+    for f, title, desc, head, _, body, cta in guides.GUIDES:
+        trail = (f'{{"@type":"BreadcrumbList","itemListElement":['
+                 f'{{"@type":"ListItem","position":1,"name":"Home","item":"{DOMAIN}/"}},'
+                 f'{{"@type":"ListItem","position":2,"name":"Guides","item":"{DOMAIN}/guides.html"}},'
+                 f'{{"@type":"ListItem","position":3,"name":"{head}","item":"{DOMAIN}/{f}"}}]}}')
+        h = build_page(tmpl, f, title, desc, desc,
+                       '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + guides.guide_ld(f, head, desc) + ',\n    ' + trail + '\n  ]}',
+                       guides.guide_main(f, head, body, cta))
+        pages[f] = h.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">')
+    brand = {"index.html", "guides.html", "security.html"} | {g[0] for g in guides.GUIDES}
     for f, h in pages.items():
+        if f in brand:
+            h = h.replace("assets/img/og-cover.png", "assets/img/og-brand.png")
+            h = re.sub(r'(<meta property="og:image:alt" content=").*?(">)', r'\1Kognis. AI that defends your business.\2', h)
+        if f == "index.html":
+            h = h.replace(DOMAIN + "/index.html", DOMAIN + "/")
+            h = h.replace('  <script src="assets/js/ui.js" defer></script>\n',
+                          '  <script src="assets/js/ui.js" defer></script>\n  <script src="assets/js/globe.js" defer></script>\n  <script src="assets/js/night.js" defer></script>\n', 1)
+        if f == "tune.html":
+            h = h.replace('  <script src="assets/js/ui.js" defer></script>\n',
+                          '  <script src="assets/js/ui.js" defer></script>\n  <script src="assets/js/launch.js" defer></script>\n', 1)
+            h = h.replace("assets/img/og-cover.png", "assets/img/og-tune.png")
+            h = re.sub(r'(<meta property="og:image:alt" content=").*?(">)', r'\1Kognis Tune. Fix the rule, not just the alert.\2', h)
+        if f == "partners.html" or f.startswith("siem"):
+            h = h.replace('  <script src="assets/js/ui.js" defer></script>\n',
+                          '  <script src="assets/js/ui.js" defer></script>\n  <script src="assets/js/launch.js" defer></script>\n', 1)
+            h = h.replace("assets/img/og-cover.png", "assets/img/og-siem.png")
+            h = re.sub(r'(<meta property="og:image:alt" content=").*?(">)', r'\1Kognis SIEM. The SIEM that investigates for you.\2', h)
+        if f == night.PAGE:
+            h = h.replace('  <script src="assets/js/ui.js" defer></script>\n',
+                          '  <script src="assets/js/ui.js" defer></script>\n  <script src="assets/js/launch.js" defer></script>\n  <script src="assets/js/night.js" defer></script>\n', 1)
+            h = h.replace("assets/img/og-cover.png", "assets/img/og-3am.png")
+            h = re.sub(r'(<meta property="og:image:alt" content=").*?(">)', r'\1An office block at 3:16 am with red windows. What time would you find out?\2', h)
         if f == "404.html":
             # 404 is served from any path, so asset links must be root-relative.
-            h = re.sub(r'(href|src)="(assets/|index\.html|how-it-works|pricing|download|get-started|contact|privacy)',
-                       lambda m: f'{m.group(1)}="/{m.group(2)}', h)
+            h = re.sub(r'(href|src)="(?!https?:|mailto:|/|#|data:)', r'\1="/', h)
             h = re.sub(r'\s*<link rel="canonical"[^>]*>', "", h)
         (SRC / f).write_text(h)
 
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for path, prio, freq in [("", "1.0", "weekly"), ("download.html", "0.9", "weekly"), ("pricing.html", "0.9", "monthly"),
-                             ("how-it-works.html", "0.8", "monthly"), ("get-started.html", "0.6", "monthly"),
-                             ("contact.html", "0.5", "yearly"), ("privacy.html", "0.3", "yearly")]:
-        sitemap.append(f"  <url>\n    <loc>{DOMAIN}/{path}</loc>\n    <lastmod>2026-12-22</lastmod>\n"
+    for path, prio, freq in [("", "1.0", "weekly"), ("siem.html", "1.0", "daily"), ("3am-test.html", "0.9", "weekly"), ("soc-analyst.html", "0.9", "weekly"), ("tune.html", "0.9", "weekly"), ("download.html", "0.9", "weekly"), ("pricing.html", "0.9", "monthly"),
+                             ("how-it-works.html", "0.8", "monthly"), ("analyst-features.html", "0.8", "monthly"), ("analyst-faq.html", "0.7", "monthly"),
+                             ("siem-how-it-works.html", "0.8", "weekly"), ("siem-features.html", "0.9", "weekly"), ("siem-pricing.html", "0.8", "weekly"), ("siem-faq.html", "0.7", "weekly"), ("security.html", "0.7", "monthly"),
+                             ("partners.html", "0.8", "monthly"), ("get-started.html", "0.6", "monthly"),
+                             ("contact.html", "0.5", "yearly"), ("privacy.html", "0.3", "yearly"), ("guides.html", "0.6", "monthly")] + [(g[0], "0.7", "monthly") for g in guides.GUIDES]:
+        sitemap.append(f"  <url>\n    <loc>{DOMAIN}/{path}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n"
                        f"    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>")
     sitemap.append("</urlset>\n")
     (SRC / "sitemap.xml").write_text("\n".join(sitemap))
     (SRC / "robots.txt").write_text(
         "# Kognis — allow all crawlers full access.\nUser-agent: *\nAllow: /\nDisallow: /tokens-preview.html\n\n"
         f"Sitemap: {DOMAIN}/sitemap.xml\n")
+    (SRC / "assets/kognis-siem-launch.ics").write_text(siem.ICS, newline="")
+    (SRC / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n")
+    (SRC / ".well-known").mkdir(exist_ok=True)
+    (SRC / ".well-known/security.txt").write_text(
+        f"Contact: mailto:{EMAIL}\nExpires: 2027-12-01T00:00:00.000Z\nPreferred-Languages: en\n"
+        f"Canonical: {DOMAIN}/.well-known/security.txt\nPolicy: {DOMAIN}/security.html#report\n")
+    (SRC / "llms.txt").write_text(llms_txt(pages))
     (SRC / "CNAME").write_text("getkognis.com\n")
     (SRC / "version.json").write_text(json.dumps({"version": COMMUNITY_VERSION}) + "\n")
     for f in sorted(SRC.glob("*.html")):
