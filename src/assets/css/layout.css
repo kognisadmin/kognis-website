@@ -83,7 +83,8 @@
   transition: opacity var(--dur-fast) var(--ease-out);
 }
 .brand:hover { color: var(--color-text-strong); opacity: 0.72; }
-.brand__logo { height: 26px; width: auto; display: block; }
+.brand__logo { height: 28px; width: auto; display: block; overflow: visible; }
+@media (min-width: 860px) { .site-header .brand__logo { height: 32px; } }
 .brand__logo text {
   font-family: var(--font-sans);
   font-weight: var(--weight-bold);

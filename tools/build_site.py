@@ -40,7 +40,7 @@ BING_SITE_VERIFICATION = ""
 INDEXNOW_KEY = "7c1e5b0d94a84f3e9a62d8f0b35c17ae"
 
 # Date of the last content change, shown to search engines in sitemap.xml.
-LASTMOD = "2026-12-25"
+LASTMOD = "2026-12-26"
 # -----------------------------------------------------------------------------
 
 SRC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "src")
