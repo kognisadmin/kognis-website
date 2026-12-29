@@ -40,7 +40,7 @@ BING_SITE_VERIFICATION = ""
 INDEXNOW_KEY = "7c1e5b0d94a84f3e9a62d8f0b35c17ae"
 
 # Date of the last content change, shown to search engines in sitemap.xml.
-LASTMOD = "2026-12-26"
+LASTMOD = "2026-12-29"
 # -----------------------------------------------------------------------------
 
 SRC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "src")
@@ -155,7 +155,7 @@ FAQ = [
     ("Does my data leave my network?",
      "Community and self-hosted paid editions run inside your own environment. Alerts go only to the LLM provider you configure. Enterprise can also run fully air-gapped with a self-hosted model."),
     ("What happens if a licence expires?",
-     "Kognis never stops collecting alerts. If a paid licence lapses, it falls back to Community features until you renew, so your SOC is never blinded."),
+     "Kognis Analyst never stops collecting alerts. If a paid licence lapses, it falls back to Community features until you renew."),
 ]
 
 FAQ_LD = ('{"@type":"FAQPage","mainEntity":['

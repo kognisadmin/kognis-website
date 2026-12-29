@@ -203,7 +203,7 @@ WHEN = {"now": "Launch day", "pro": "Pro", "later": "Roadmap"}
 STEPS = [
     ("term", "Install", "Run one command on a Linux server with 4 CPU cores and 8 GB of memory. It checks the server first and changes nothing if something is missing."),
     ("plug", "Connect", "Add the collector to Windows and Linux machines, and point firewalls, switches and apps at the server."),
-    ("eye", "Detect", "The starter rules are already on. They watch every log from every connected source and raise alerts within seconds."),
+    ("eye", "Detect", "The starter rules are already on. They watch the logs of your connected sources, within the limits of your edition, and raise alerts within seconds."),
     ("chat", "Ask", "Add your own AI model account. Investigations start on their own, and you can ask your first question."),
 ]
 
@@ -278,7 +278,9 @@ FAQ = [
         ("Is SIEM Community really free?",
          f"Yes. It is free to use, with no time limit. It covers {FREE_SOURCES}, so you can see it work on your own logs before you license it for the rest. You connect your own AI model account and pay that provider directly."),
         ("What happens if I go over a Community limit?",
-         f"Detection does not stop for anything already connected. Above {FREE_VOLUME} a day, rules still check every log and raise alerts, but logs not tied to an alert are not stored until midnight, and searches show the gap. A source above the limit is refused with a clear message."),
+         f"Kognis SIEM tells you, and gives you 7 days of notice. After that, logs above {FREE_VOLUME} a day are neither stored nor checked until midnight, so an attack that shows only in those logs raises no alert. Everything within the limit works as usual. A new source above the limit is refused with a clear message."),
+        ("What happens when a Pro licence ends?",
+         "Everything works for 14 more days. Kognis SIEM then becomes the free Community edition and gives you 7 days of notice. After that it no longer stores or checks logs above the Community limits. Renew before then to avoid a gap."),
         ("Can I move from Community to Pro later?",
          "Yes. The upgrade is designed to keep your logs, rules, cases and settings. You switch to the Pro version and add a licence, with no fresh start."),
     ]),
