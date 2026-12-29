@@ -39,6 +39,7 @@
 
 ## Company
 
+- [Live Demo: AI SOC Analyst, SIEM and Rule Tuning | Kognis](https://getkognis.com/demo.html): See Kognis Analyst, SIEM and Tune in your browser. Confirm your work email, get a demo login for 24 hours, and explore a full sample company.
 - [Security and Trust: Where Your Data Goes | Kognis](https://getkognis.com/security.html): How Kognis products handle security data: where logs are stored, which AI model reads them, what the AI may do, audit trails and how to report a problem.
 - [Security Partner Program for MSSPs and Resellers | Kognis](https://getkognis.com/partners.html): Join the Kognis partner program for MSSPs, resellers and consultants. Refer, resell, manage or integrate Kognis Analyst, Kognis SIEM and Kognis Tune.
 - [Contact Kognis: Analyst, SIEM, Tune and Partners](https://getkognis.com/contact.html): Ask Kognis about Kognis Analyst licences, the Kognis SIEM launch, Kognis Tune or becoming a partner. Write to admin@getkognis.com and a person replies.

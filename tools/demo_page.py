@@ -9,7 +9,7 @@ import pathlib
 API = "https://kognis-demo.getkognis.workers.dev"
 TURNSTILE_SITE_KEY = "0x4AAAAAAHG3e79ezOsP1pC2"  # public key of the Turnstile widget for getkognis.com
 SMS_CODES = False  # True adds the text message code. Set SMS_CODES in the Worker's wrangler.toml too
-SERVICE_LIVE = False  # set to True once the kognis-demo Worker is deployed; until then no page mentions the demos
+SERVICE_LIVE = True  # the kognis-demo Worker is deployed. False hides every mention of the demos
 ON = SERVICE_LIVE and bool(TURNSTILE_SITE_KEY)
 
 # id, name, page of the product. The ids match src/demos.ts in the Worker.
