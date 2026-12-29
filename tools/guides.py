@@ -276,8 +276,8 @@ GUIDES = [
 
         <h2>Where AI helps, and where it does not</h2>
         <p>AI is good at the slow parts: reading hundreds of closed alerts, spotting what they share and drafting the exclusion. It should not approve its own change. Ask any tool to show the test results and leave the last click to a person.</p>
-        <p><a href="soc-analyst.html">Kognis Analyst</a> triages alerts and labels each one today, which gives you step 1. <a href="tune.html">Kognis Tune</a> is in development to handle steps 2 to 6: it will draft the change, test it on your logs and wait for your approval.</p>
-""", ("See how Kognis Tune will work", "tune.html#how")),
+        <p><a href="soc-analyst.html">Kognis Analyst</a> triages alerts and labels each one today, which gives you step 1. <a href="tune.html">Kognis Tune</a> is coming soon to handle steps 2 to 6: it drafts the change, tests it on your past alerts or logs and waits for your approval.</p>
+""", ("See how Kognis Tune works", "tune-how-it-works.html")),
 ]
 
 _cards = "\n".join(f"""          <li class="card product">

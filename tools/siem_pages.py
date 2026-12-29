@@ -11,6 +11,8 @@ import html
 import json
 import re
 
+import demo_page as demo
+
 # ---- The one date -----------------------------------------------------------
 # Change it here, run build_site.py, and every page, the countdown, the
 # calendar file and the search data follow.
@@ -535,7 +537,7 @@ SIEM_MAIN = f"""  <main id="main">
         {countdown()}
         <div class="hero__actions">
           <a class="btn btn--primary btn--lg" href="#launch">Join the launch list {ARROW}</a>
-          <a class="btn btn--secondary btn--lg" href="assets/kognis-siem-launch.ics" download>{CAL} Add to calendar</a>
+          <a class="btn btn--secondary btn--lg" href="assets/kognis-siem-launch.ics" download>{CAL} Add to calendar</a>{demo.hero_button("siem.html")}
         </div>
       </div>
       <div class="hero__visual">
@@ -587,7 +589,7 @@ SIEM_MAIN = f"""  <main id="main">
           </div>
           <div class="card">
             <h3 class="contact-aside__title">Want AI to improve your rules?</h3>
-            <p class="contact-aside__text"><a href="tune.html">Kognis Tune</a> will draft better detection rules from your triage results, and test them on past logs before you approve them. Its launch date is to be announced.</p>
+            <p class="contact-aside__text"><a href="tune.html">Kognis Tune</a> will draft better detection rules from your triage results, and test them on past logs before you approve them. It is coming soon.</p>
           </div>
           <div class="card">
             <h3 class="contact-aside__title">Sell security?</h3>
@@ -664,7 +666,7 @@ PARTNERS_MAIN = f"""  <main id="main">
           <h2 class="section__title" id="plays-title">Where to start, and what to add next</h2>
           <p class="lede">Match what you hear from the customer to the product to lead with.</p>
         </div>
-{table(f"Kognis Analyst is available now. SIEM Community launches {DATE}; SIEM Pro follows it. The Kognis Tune launch date is to be announced.", ["What the customer has", "Lead with", "Add later"], PLAYS)}
+{table(f"Kognis Analyst is available now. SIEM Community launches {DATE}; SIEM Pro follows it. Kognis Tune is coming soon.", ["What the customer has", "Lead with", "Add later"], PLAYS)}
       </div>
     </section>
 
@@ -695,7 +697,7 @@ PARTNERS_MAIN = f"""  <main id="main">
 
 
 # ------------------------------------------------- pricing piece ----
-PRICING_NOTE = f"""      <p class="pricing-note">Looking for another product? See <a href="siem-pricing.html">Kognis SIEM pricing</a>. Pricing for <a href="tune.html">Kognis Tune</a> will be announced with its launch date.</p>"""
+PRICING_NOTE = f"""      <p class="pricing-note">Looking for another product? See <a href="siem-pricing.html">Kognis SIEM pricing</a> and <a href="tune-pricing.html">Kognis Tune pricing</a>.</p>"""
 
 
 # ------------------------------------------------------- structured data ----

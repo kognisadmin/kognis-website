@@ -127,7 +127,7 @@ A_FAQ = [
         ("Will it act on its own?", "Community only recommends. Pro acts after a person approves. Enterprise can act on its own within limits you set for each kind of action."),
         ("Can I make sure some servers always reach a person?", "Yes. You list your most important hosts, and a real threat to one of them is always sent to a person."),
         ("Can an attacker trick it through the text of an alert?", 'Any AI that reads outside text faces this risk. Kognis Analyst treats alert content as data and never runs it as a command, your limits on its actions still apply, and every action is recorded. See <a href="security.html">security and trust</a>.'),
-        ("What happens to rules that keep raising false alarms?", 'Its verdicts show which rules make the noise. <a href="tune.html">Kognis Tune</a> is planned to use those verdicts to propose better rules for your approval.'),
+        ("What happens to rules that keep raising false alarms?", 'Its verdicts show which rules make the noise. <a href="tune.html">Kognis Tune</a> uses those verdicts to propose better rules for your approval.'),
     ]),
     ("Running it", [
         ("What do I need to run it?", "A Mac, a Windows 10 or 11 PC, or a Linux machine, with Docker, 8 GB of memory and 10 GB of free disk space. You also need an API key from an AI model provider."),
@@ -187,6 +187,7 @@ FLOWS = [
     ("Kognis Analyst Enterprise", "Your server, your private cloud, Kognis cloud, or fully air-gapped", "Your AI provider, a model hosted by Kognis, or your own local model"),
     ("Kognis SIEM Community", "Your own Linux server", "The AI provider whose account you add. Secrets and personal data can be masked first"),
     ("Kognis SIEM Pro, planned", "Your own servers", "Your AI provider, a model in your own cloud, or a local one"),
+    ("Kognis Tune, coming soon", "Your own computer or server", "None, a Claude account that you add, or a local model"),
 ]
 
 DETAILS = [
@@ -212,7 +213,7 @@ SECURITY_MAIN = f"""  <main id="main">
           <h2 class="section__title" id="data-title">Where your data goes</h2>
           <p class="lede">Two questions matter: where is it stored, and which AI model reads it?</p>
         </div>
-{table(f"Kognis SIEM Community launches {DATE}. Kognis Tune will be added here when its design is final.", ["Product", "Stored on", "AI model that reads it"], FLOWS)}
+{table(f"Kognis SIEM Community launches {DATE}. Kognis Tune is coming soon.", ["Product", "Stored on", "AI model that reads it"], FLOWS)}
       </div>
     </section>
 

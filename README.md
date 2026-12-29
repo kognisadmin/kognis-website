@@ -98,3 +98,9 @@ Button clicks show in Umami under **Events** as `Download button`, `Notify me` a
 ## Community update check
 
 `/version.json` (`{"version": "x.y.z"}`) tells installed Kognis Community apps the latest release. Bump `COMMUNITY_VERSION` in `tools/build_site.py`, run the script, commit and push with each release. It is not in the sitemap.
+
+## Live demo
+
+`demo.html` is off until `TURNSTILE_SITE_KEY` in `tools/demo_page.py` is set. Then run `python3 tools/build_site.py src`, and the page, its links and its privacy section appear.
+
+The demo files, the sign-up checks and the visitor report live in the `kognis-demo-access` folder, which is **not** in this repository. This repository's content is public on the website, so never copy a demo file into it.

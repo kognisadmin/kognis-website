@@ -60,9 +60,9 @@ ROWS = [
      ["Installs with one command on your own server", "Open formats: Sigma rules and OCSF events", "Free Community edition on launch day"],
      CASE_PANEL, ("Join the launch list", "siem.html#launch"), "siem-pricing.html"),
     ("Kognis Tune", "tune.html", tune.STATUS, "later", "Better rules from every false alarm",
-     "Kognis Tune learns from triage results and rewrites the rules that waste your time. It works with Kognis Analyst and Kognis SIEM.",
-     ["Tests each change on your past logs", "Explains every rule in plain English", "Nothing goes live until you approve it"],
-     tune.PANEL, ("Get launch news", "tune.html#ask"), None),
+     "Kognis Tune learns from triage results and rewrites the rules that waste your time. It works with Kognis SIEM, and Tune Pro adds five more SIEMs.",
+     ["Tests each change before you decide", f"Free Community edition, with Pro at ${tune.PRO_PRICE} a month", "Nothing goes live until you approve it"],
+     tune.PANEL, tune.BUTTON, "tune-pricing.html"),
 ]
 
 

@@ -20,9 +20,13 @@
 - [Kognis SIEM Pricing: Free Community Edition and Pro](https://getkognis.com/siem-pricing.html): Kognis SIEM pricing. A free Community edition from January 11, 2027, and licensed Pro and provider editions by quote. Compare limits side by side.
 - [Kognis SIEM FAQ: Launch, Free Edition, Setup and AI](https://getkognis.com/siem-faq.html): Answers about Kognis SIEM: the launch date, what the free edition includes, the server you need, detection rules, AI models and where your data goes.
 
-## Kognis Tune (launch date to be announced)
+## Kognis Tune (coming soon)
 
 - [Kognis Tune: AI SIEM Rule Tuning, Detection Engineering](https://getkognis.com/tune.html): AI detection engineering that turns alert triage into better SIEM rules. Cut false positives, backtest every change and approve it in one click.
+- [How AI SIEM Rule Tuning Works, Step by Step | Kognis Tune](https://getkognis.com/tune-how-it-works.html): See how Kognis Tune turns closed alerts into better SIEM rules: it finds the noise, drafts the change, tests it on past data and waits for your approval.
+- [Kognis Tune Features: Rules for Splunk, Sentinel, Elastic](https://getkognis.com/tune-features.html): Kognis Tune features by SIEM: noise reports, targeted exclusions, AI-drafted rules and testing for Splunk, Sentinel, Elastic, Google SecOps and QRadar.
+- [Kognis Tune Pricing: Free Edition, Pro at $49 a Month](https://getkognis.com/tune-pricing.html): Kognis Tune pricing. A free Community edition for Kognis SIEM, and Pro at $49 a month for Splunk, Sentinel, Elastic, Google SecOps and QRadar.
+- [Kognis Tune FAQ: SIEMs, Pricing, AI Models and Data](https://getkognis.com/tune-faq.html): Answers about Kognis Tune: which SIEMs it works with, what the free edition includes, whether it can hide real attacks, and where your data goes.
 
 ## Guides
 

@@ -14,6 +14,7 @@ import guides  # guides.html and one page per guide
 import home_page as home  # the brand home page
 import night_page as night  # the 3 am test
 import tune_page as tune
+import demo_page as demo  # sign-up for the product demos
 import site_nav  # header, product menus and footer
 import product_pages as prod  # Kognis Analyst features and FAQ, security page
 import siem_pages as siem  # Kognis SIEM and partner pages; the launch date lives there
@@ -40,7 +41,7 @@ BING_SITE_VERIFICATION = ""
 INDEXNOW_KEY = "7c1e5b0d94a84f3e9a62d8f0b35c17ae"
 
 # Date of the last content change, shown to search engines in sitemap.xml.
-LASTMOD = "2026-12-26"
+LASTMOD = "2026-12-29"
 # -----------------------------------------------------------------------------
 
 SRC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "src")
@@ -392,7 +393,7 @@ PRIVACY_MAIN = f"""  <main id="main">
       <div class="page__head">
         <span class="eyebrow">Privacy</span>
         <h1 id="privacy-title">Privacy on getkognis.com</h1>
-        <p class="lede">Short version: no cookies, no ads, no selling data, no sign-up.{" We count visits in a way that cannot identify you." if AN else ""}</p>
+        <p class="lede">Short version: no cookies, no ads, no selling data, no sign-up{" except for the product demos" if demo.ON else ""}.{" We count visits in a way that cannot identify you." if AN else ""}</p>
       </div>
       <div class="prose">
         <h2>Visit and click counting</h2>
@@ -402,7 +403,7 @@ PRIVACY_MAIN = f"""  <main id="main">
         <h2>Emails you send us</h2>
         <p>The contact, launch list, partner and 3 am test forms open your own email app, or Gmail or Outlook if you choose, with a message addressed to <a href="mailto:{EMAIL}">{EMAIL}</a>. Nothing is sent until you press Send there. We use your email only to reply to you or to tell you about the launch you asked about, and never share or sell it.</p>
         <p>Your answers to the 3 am test stay in your browser. They reach us only if you send them in an email.</p>
-        <h2>Hosting</h2>
+{demo.PRIVACY if demo.ON else ""}        <h2>Hosting</h2>
         <p>This website is hosted on GitHub Pages. Like any web host, GitHub may log technical details such as IP addresses to keep the service secure. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>.</p>
         <h2>The Kognis Community app</h2>
         <p>Kognis Community runs on your own computer. Your alerts, investigations and keys stay there, and alerts are sent only to the LLM provider whose key you add. The app never sends your alerts or keys to us.</p>
@@ -476,7 +477,7 @@ def finish(html, fname):
 
 # Title (up to about 60 characters) and description (up to about 158) for the
 # pages that are patched in place or whose subject people search for by name.
-EYEBROW_IN_H1 = {"tune.html", "index.html", "soc-analyst.html", "siem.html", "pricing.html", "partners.html", "how-it-works.html", "siem-how-it-works.html", "siem-features.html", "siem-pricing.html", "siem-faq.html", "analyst-features.html", "analyst-faq.html", "security.html"}
+EYEBROW_IN_H1 = {"tune.html", *(p[0] for p in tune.SUBPAGES), "index.html", "soc-analyst.html", "siem.html", "pricing.html", "partners.html", "how-it-works.html", "siem-how-it-works.html", "siem-features.html", "siem-pricing.html", "siem-faq.html", "analyst-features.html", "analyst-faq.html", "security.html"}
 META = {
     "how-it-works.html": ("How an AI SOC Analyst Works, Step by Step | Kognis",
         "See how Kognis Analyst connects to your SIEM and EDR, investigates every alert, explains its verdict and keeps your team in control."),
@@ -532,9 +533,9 @@ HOWTO = (''
 LLMS_ORDER = [
     ("Kognis Analyst (available now)", ["soc-analyst.html", "how-it-works.html", "analyst-features.html", "pricing.html", "analyst-faq.html", "download.html", "get-started.html"]),
     (f"Kognis SIEM (launches {siem.DATE})", ["siem.html", "siem-how-it-works.html", "siem-features.html", "siem-pricing.html", "siem-faq.html"]),
-    ("Kognis Tune (launch date to be announced)", ["tune.html"]),
+    (f"Kognis Tune ({tune.STATUS.lower()})", ["tune.html"] + [p[0] for p in tune.SUBPAGES]),
     ("Guides", [g[0] for g in guides.GUIDES] + [night.PAGE]),
-    ("Company", ["security.html", "partners.html", "contact.html"]),
+    ("Company", (["demo.html"] if demo.ON else []) + ["security.html", "partners.html", "contact.html"]),
 ]
 
 
@@ -561,7 +562,7 @@ def main():
     # --- Kognis Analyst page edits (idempotent) ---
     primary = (f'<a class="btn btn--primary btn--lg" href="download.html">\n            Download free\n            {DL_ICON}\n          </a>' if ON else
                f'<a class="btn btn--primary btn--lg" href="download.html">\n            Get the free edition\n            {ARROW}\n          </a>')
-    hero_actions = f'<div class="hero__actions">\n          {primary}\n          <a class="btn btn--secondary btn--lg" href="pricing.html">See editions &amp; pricing</a>\n        </div>'
+    hero_actions = f'<div class="hero__actions">\n          {primary}\n          <a class="btn btn--secondary btn--lg" href="pricing.html">See editions &amp; pricing</a>{demo.hero_button("soc-analyst.html")}\n        </div>'
     close_primary = (f'<a class="btn btn--primary btn--lg" href="download.html">\n              Download Kognis Community\n              {DL_ICON}\n            </a>' if ON else
                      f'<a class="btn btn--primary btn--lg" href="download.html">\n              Get Kognis Community\n              {ARROW}\n            </a>')
     close_actions = f'<div class="hero__actions" style="justify-content:center">\n            {close_primary}\n            <a class="btn btn--secondary btn--lg" href="pricing.html">Compare editions</a>\n          </div>'
@@ -704,6 +705,14 @@ def main():
             tmpl, "404.html", "Page not found — Kognis", "This page does not exist.", "This page does not exist.",
             '{"@context":"https://schema.org","@graph":[' + ORG + ']}', NOTFOUND_MAIN, robots="noindex"),
     }
+    for f, crumb, title, desc, line, body in tune.SUBPAGES:
+        ld = {"tune-pricing.html": tune.tune_ld() + ",\n    ", "tune-faq.html": siem.faq_ld(tune.FAQ) + ",\n    "}.get(f, "")
+        pages[f] = build_page(tmpl, f, title, desc, line,
+                              '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + ld + crumbs(crumb, f) + '\n  ]}', body)
+    if demo.ON:
+        pages["demo.html"] = build_page(
+            tmpl, "demo.html", demo.TITLE, demo.DESC, demo.DESC,
+            '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + crumbs("Live demo", "demo.html") + '\n  ]}', demo.DEMO_MAIN)
     pages["guides.html"] = build_page(
         tmpl, "guides.html", guides.HUB_TITLE, guides.HUB_DESC, guides.HUB_DESC,
         '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + crumbs("Guides", "guides.html") + '\n  ]}', guides.HUB_MAIN)
@@ -725,7 +734,7 @@ def main():
             h = h.replace(DOMAIN + "/index.html", DOMAIN + "/")
             h = h.replace('  <script src="assets/js/ui.js" defer></script>\n',
                           '  <script src="assets/js/ui.js" defer></script>\n  <script src="assets/js/globe.js" defer></script>\n  <script src="assets/js/night.js" defer></script>\n', 1)
-        if f == "tune.html":
+        if f.startswith("tune"):
             h = h.replace('  <script src="assets/js/ui.js" defer></script>\n',
                           '  <script src="assets/js/ui.js" defer></script>\n  <script src="assets/js/launch.js" defer></script>\n', 1)
             h = h.replace("assets/img/og-cover.png", "assets/img/og-tune.png")
@@ -740,6 +749,9 @@ def main():
                           '  <script src="assets/js/ui.js" defer></script>\n  <script src="assets/js/launch.js" defer></script>\n  <script src="assets/js/night.js" defer></script>\n', 1)
             h = h.replace("assets/img/og-cover.png", "assets/img/og-3am.png")
             h = re.sub(r'(<meta property="og:image:alt" content=").*?(">)', r'\1An office block at 3:16 am with red windows. What time would you find out?\2', h)
+        if f == "demo.html":
+            h = h.replace('  <script src="assets/js/ui.js" defer></script>\n',
+                          '  <script src="assets/js/ui.js" defer></script>\n  <script src="assets/js/demo.js" defer></script>\n', 1)
         if f == "404.html":
             # 404 is served from any path, so asset links must be root-relative.
             h = re.sub(r'(href|src)="(?!https?:|mailto:|/|#|data:)', r'\1="/', h)
@@ -748,11 +760,11 @@ def main():
 
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for path, prio, freq in [("", "1.0", "weekly"), ("siem.html", "1.0", "daily"), ("3am-test.html", "0.9", "weekly"), ("soc-analyst.html", "0.9", "weekly"), ("tune.html", "0.9", "weekly"), ("download.html", "0.9", "weekly"), ("pricing.html", "0.9", "monthly"),
+    for path, prio, freq in [("", "1.0", "weekly"), ("siem.html", "1.0", "daily"), ("3am-test.html", "0.9", "weekly"), ("soc-analyst.html", "0.9", "weekly"), ("tune.html", "0.9", "weekly"), ("tune-how-it-works.html", "0.8", "weekly"), ("tune-features.html", "0.8", "weekly"), ("tune-pricing.html", "0.8", "weekly"), ("tune-faq.html", "0.7", "weekly"), ("download.html", "0.9", "weekly"), ("pricing.html", "0.9", "monthly"),
                              ("how-it-works.html", "0.8", "monthly"), ("analyst-features.html", "0.8", "monthly"), ("analyst-faq.html", "0.7", "monthly"),
                              ("siem-how-it-works.html", "0.8", "weekly"), ("siem-features.html", "0.9", "weekly"), ("siem-pricing.html", "0.8", "weekly"), ("siem-faq.html", "0.7", "weekly"), ("security.html", "0.7", "monthly"),
                              ("partners.html", "0.8", "monthly"), ("get-started.html", "0.6", "monthly"),
-                             ("contact.html", "0.5", "yearly"), ("privacy.html", "0.3", "yearly"), ("guides.html", "0.6", "monthly")] + [(g[0], "0.7", "monthly") for g in guides.GUIDES]:
+                             *([("demo.html", "0.9", "monthly")] if demo.ON else []), ("contact.html", "0.5", "yearly"), ("privacy.html", "0.3", "yearly"), ("guides.html", "0.6", "monthly")] + [(g[0], "0.7", "monthly") for g in guides.GUIDES]:
         sitemap.append(f"  <url>\n    <loc>{DOMAIN}/{path}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n"
                        f"    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>")
     sitemap.append("</urlset>\n")

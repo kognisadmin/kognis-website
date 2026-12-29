@@ -4,7 +4,8 @@ every one of its pages, and the footer. Used by build_site.py.
 Every product has the same five items in the same order, so a visitor who
 knows one product's menu knows them all. Change MENU to change all three."""
 from siem_pages import SHORT, svg
-from tune_page import STATUS as TUNE_STATUS
+from tune_page import BUTTON as TUNE_BUTTON, STATUS as TUNE_STATUS
+import demo_page as demo
 
 MENU = ("Overview", "How it works", "Features", "Pricing", "FAQ")
 
@@ -17,8 +18,8 @@ PRODUCTS = [
      ("siem.html", "siem-how-it-works.html", "siem-features.html", "siem-pricing.html", "siem-faq.html"),
      ("Join the launch list", "siem.html#launch"), ()),
     ("Kognis Tune", TUNE_STATUS, "later", "AI detection engineering that quietens noisy rules.",
-     ("tune.html", "tune.html#how", "tune.html#features", "tune.html#pricing", "tune.html#faq"),
-     ("Get launch news", "tune.html#ask"), ()),
+     ("tune.html", "tune-how-it-works.html", "tune-features.html", "tune-pricing.html", "tune-faq.html"),
+     TUNE_BUTTON, ()),
 ]
 
 RESOURCES = [
@@ -27,7 +28,7 @@ RESOURCES = [
     ("get-started.html", "Get started", "Bring in Kognis Analyst in three stages."),
 ]
 
-LINKS = [("security.html", "Security"), ("partners.html", "Partners"), ("contact.html", "Contact")]
+LINKS = ([("demo.html", "Live demo")] if demo.ON else []) + [("security.html", "Security"), ("partners.html", "Partners"), ("contact.html", "Contact")]
 
 CHEV = svg('<path d="M6 9l6 6 6-6"/>', "site-nav__chev")
 
@@ -89,6 +90,8 @@ def subnav(fname):
         return ""
     name, _, _, _, links, (label, href), _ = p
     items = "\n".join(f'        <li><a href="{h}"{_cur(h, fname)}>{t}</a></li>' for t, h in zip(MENU, links))
+    if demo.link_for(links[0]):
+        items += f'\n        <li><a href="{demo.link_for(links[0])}">Live demo</a></li>'
     return (f'<!-- ==== PRODUCT NAV ==== -->\n  <nav class="subnav" aria-label="{name}">\n    <div class="container subnav__inner">\n'
             f'      <a class="subnav__name" href="{links[0]}">{name}</a>\n      <ul>\n{items}\n      </ul>\n'
             f'      <a class="subnav__cta" href="{href}"{_cur(href, fname)}>{label}</a>\n'
@@ -99,7 +102,7 @@ def footer_nav():
     cols = [(p[0], list(zip(MENU, p[4])) + [p[5]]) for p in PRODUCTS]
     cols += [("Resources", [("Guides", "guides.html"), ("What is an AI SOC analyst?", "what-is-an-ai-soc-analyst.html"),
                             ("What is an AI-native SIEM?", "what-is-an-ai-native-siem.html"), ("The 3 am test", "3am-test.html"), ("Get started", "get-started.html")]),
-             ("Company", [("Security and trust", "security.html"), ("Partners", "partners.html"), ("Contact", "contact.html"), ("Privacy", "privacy.html"),
+             ("Company", ([("Live demo", "demo.html")] if demo.ON else []) + [("Security and trust", "security.html"), ("Partners", "partners.html"), ("Contact", "contact.html"), ("Privacy", "privacy.html"),
                           ("GitHub", "https://github.com/kognisadmin/kognis-community")])]
     html = "\n".join(f"""          <section>
             <h2>{t}</h2>
