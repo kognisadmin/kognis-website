@@ -229,7 +229,7 @@ def plan(tag, name, price, per, sub, items, label, href, primary, note):
 # Three editions, chosen by GCS 2026-12-31: Standard, Pro and providers (MSSP).
 # There is no Community edition of Kognis SIEM. Standard launches on SIEM_LAUNCH
 # (GCS, same day). It has no published price or limits yet, and does not
-# include the AI Fabric connection between SIEM, Analyst and Tune (GCS, same day).
+# include the AI Fabric connection between SIEM, Analyst and Tune; Pro does (GCS, same day).
 # Keep licence fees off the site for now, so the copy sends people to us for a quote. Add them here.
 PLANS = [
     plan(f"Launches {SHORT}", "SIEM Standard", "Contact us", "Tell us what you need to cover", "For organisations that want real-time detection and AI investigation on their own server.",
@@ -237,7 +237,7 @@ PLANS = [
           "Your own server, your own AI model account"],
          "Join the launch list", "siem.html#launch", True, "We will email you when it is ready"),
     plan("Licensed", "SIEM Pro", "By quote", "Founding customers first", "For organisations that need every source, longer history and proof for auditors.",
-         ["Everything in Standard", "Cloud, Microsoft 365 and endpoint sources", "AI investigation of every case, within your AI budget",
+         ["Everything in Standard", "Connects with Kognis Analyst and Kognis Tune", "Cloud, Microsoft 365 and endpoint sources", "AI investigation of every case, within your AI budget",
           "Many servers, no single point of failure", "Single sign-on and compliance reports", "Runs beside your current SIEM and imports its rules"],
          "Apply as a founding customer", "siem.html#launch", False, "Founding customers help decide what we build next"),
     plan("Licensed", "SIEM for providers (MSSP)", "By quote", "For MSSPs and MDR teams", "For service providers who want to run a SIEM for many clients.",
@@ -252,6 +252,7 @@ COMPARE = [
     ("Cloud, Microsoft 365, Okta and endpoint tools", "&mdash;", "Included"),
     ("Real-time detection with Sigma rules", "Included", "Included"),
     ("AI investigation and plain-language questions", "Included", "Included"),
+    ("Connection to Kognis Analyst and Kognis Tune", "&mdash;", "Included"),
     ("Servers", "One", "Many, with high availability"),
     ("Single sign-on and compliance reports", "&mdash;", "Included"),
     ("AI model", "Hosted model, your own account", "Hosted, in your own cloud, or local"),
@@ -271,9 +272,9 @@ FAQ = [
     ]),
     ("Editions and price", [
         ("Which editions are there?",
-         "Three. SIEM Standard covers detection and AI investigation on one server. SIEM Pro adds cloud and endpoint sources, high availability, single sign-on and compliance reports. SIEM for providers is for MSSPs and MDR teams that serve many customers."),
+         "Three. SIEM Standard covers detection and AI investigation on one server. SIEM Pro adds the connection to Kognis Analyst and Kognis Tune, cloud and endpoint sources, high availability, single sign-on and compliance reports. SIEM for providers is for MSSPs and MDR teams that serve many customers."),
         ("Does SIEM Standard connect to Kognis Analyst and Kognis Tune?",
-         "No. SIEM Standard does not include the connection that links the three products. Tell us if you want them to work together and we will help you choose the right edition."),
+         "No. The connection that links the three products comes with SIEM Pro."),
         ("Is there a free edition?",
          'No. Kognis SIEM is licensed. If you want to try Kognis at no cost, <a href="download.html">Kognis Analyst</a> has a free Community edition that works with the SIEM and EDR you already run.'),
         ("What does it cost?",
@@ -506,7 +507,7 @@ SIEM_PRICING_MAIN = f"""  <main id="main">
           <h2 class="section__title" id="limits-title">Standard and Pro, side by side</h2>
         </div>
 {table("What each edition covers may change before launch.", ["", "SIEM Standard", "SIEM Pro"], COMPARE)}
-        <p class="pricing-note">You bring your own AI model account and pay that provider for what you use. SIEM Standard does not include the connection that links Kognis SIEM, Kognis Analyst and Kognis Tune. More questions about the editions are answered in the <a href="siem-faq.html">Kognis SIEM FAQ</a>. Need help today? See <a href="pricing.html">Kognis Analyst pricing</a>.</p>
+        <p class="pricing-note">You bring your own AI model account and pay that provider for what you use. More questions about the editions are answered in the <a href="siem-faq.html">Kognis SIEM FAQ</a>. Need help today? See <a href="pricing.html">Kognis Analyst pricing</a>.</p>
       </div>
     </section>
 
