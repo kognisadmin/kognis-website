@@ -80,7 +80,8 @@ def loop(here="", level="h3"):
     return f"""        <ol class="loop">
 {items}
         </ol>
-        <p class="loop__back">{svg(IC["back"])} The better rule goes back to the start, once a person approves it.</p>"""
+        <p class="loop__back">{svg(IC["back"])} The better rule goes back to the start, once a person approves it.</p>
+        <p class="pricing-note">SIEM Standard does not include this connection between the products.</p>"""
 
 
 HOW = [
