@@ -176,11 +176,11 @@
   <main id="main">
     <section class="page container" aria-labelledby="page-title">
       <div class="page__head">
-        <h1 id="page-title"><span class="eyebrow">Kognis SIEM pricing<span class="sr-only">:</span></span> Three editions, one SIEM</h1>
-        <p class="lede">Choose Standard, Pro, or the edition for service providers. Every edition includes encryption, the audit log, AI guardrails and security fixes. Safety is never a paid extra.</p>
+        <h1 id="page-title"><span class="eyebrow">Kognis SIEM pricing<span class="sr-only">:</span></span> Standard or Pro. Choose what fits.</h1>
+        <p class="lede">Two editions for your own organisation. Run security for clients? See <a href="#providers">SIEM for providers (MSSP)</a>. Every edition includes encryption, the audit log, AI guardrails and security fixes. Safety is never a paid extra.</p>
       </div>
       <h2 class="sr-only">Editions</h2>
-      <ul class="plans plans--three">
+      <ul class="plans plans--two">
         <li class="plan" data-reveal>
           <span class="plan__tag">Launches Jan 11, 2027</span>
           <h3 class="plan__name">SIEM Standard</h3>
@@ -190,9 +190,10 @@
             <li>Priced by the number of log sources</li>
             <li>Priced by the number of rules you activate</li>
             <li>Sigma rules on every event, in real time</li>
-            <li>AI investigation with cited evidence</li>
+            <li>AI investigation of severe cases, with cited evidence</li>
             <li>Questions in plain language</li>
             <li>30 starter rules, plus your own</li>
+            <li>Email support, next business day</li>
             <li>Your own server, your own AI model account</li>
           </ul>
           <a class="btn btn--secondary" href="siem.html#launch">Join the launch list</a>
@@ -208,28 +209,14 @@
             <li>Everything in Standard</li>
             <li>No upper limit on log sources or rules</li>
             <li>Cloud, Microsoft 365 and endpoint sources</li>
-            <li>AI investigation of every case, within your AI budget</li>
+            <li>AI investigation of every case, checked by a second AI</li>
+            <li>Agreed support response time and a named contact</li>
             <li>Many instances across your servers, sized for the load</li>
             <li>Single sign-on and compliance reports</li>
             <li>Runs beside your current SIEM and imports its rules</li>
           </ul>
           <a class="btn btn--primary" href="siem.html#launch">Apply as a founding customer</a>
           <p class="plan__note">Founding customers help decide what we build next</p>
-        </li>
-        <li class="plan" data-reveal>
-          <span class="plan__tag">Licensed</span>
-          <h3 class="plan__name">SIEM for providers (MSSP)</h3>
-          <p class="plan__price">By quote<span class="plan__per">For MSSPs and MDR teams</span></p>
-          <p class="plan__sub">For service providers who want to run a SIEM for many clients.</p>
-          <ul class="plan__list">
-            <li>Built on SIEM Pro</li>
-            <li>Ready to connect to the AI Fabric (licensed separately)</li>
-            <li>Many customers on one platform</li>
-            <li>Each customer's data kept separate</li>
-            <li>A say in what we build first</li>
-          </ul>
-          <a class="btn btn--secondary" href="partners.html#apply">Talk to us</a>
-          <p class="plan__note">On the roadmap after Pro</p>
         </li>
       </ul>
     </section>
@@ -283,15 +270,42 @@
               <tr><th scope="row">Computers, servers, network devices and apps</th><td>Included</td><td>Included</td></tr>
               <tr><th scope="row">Cloud, Microsoft 365, Okta and endpoint tools</th><td>&mdash;</td><td>Included</td></tr>
               <tr><th scope="row">Real-time detection with Sigma rules</th><td>Included</td><td>Included</td></tr>
-              <tr><th scope="row">AI investigation and plain-language questions</th><td>Included</td><td>Included</td></tr>
+              <tr><th scope="row">AI investigation</th><td>Severe cases</td><td>Every case, checked by a second AI</td></tr>
+              <tr><th scope="row">Plain-language questions</th><td>Included</td><td>Included</td></tr>
+              <tr><th scope="row">Searchable log history</th><td>90 days (planned)</td><td>1 year (planned)</td></tr>
+              <tr><th scope="row">Threat intelligence feeds</th><td>&mdash;</td><td>Included</td></tr>
+              <tr><th scope="row">Automated response, approved by a person</th><td>&mdash;</td><td>Planned</td></tr>
+              <tr><th scope="row">Unusual behaviour detection</th><td>&mdash;</td><td>Planned</td></tr>
               <tr><th scope="row">Servers</th><td>One</td><td>Many instances on servers sized for your log sources</td></tr>
               <tr><th scope="row">Single sign-on and compliance reports</th><td>&mdash;</td><td>Included</td></tr>
               <tr><th scope="row">AI model</th><td>Hosted model, your own account</td><td>Hosted, in your own cloud, or local</td></tr>
+              <tr><th scope="row">Support</th><td>Email, next business day</td><td>Agreed response time and a named contact</td></tr>
               <tr><th scope="row">Encryption, audit log, AI guardrails, security fixes</th><td>Included</td><td>Included</td></tr>
             </tbody>
           </table>
         </div>
         <p class="pricing-note">You bring your own AI model account and pay that provider for what you use. More questions about the editions are answered in the <a href="siem-faq.html">Kognis SIEM FAQ</a>. Need help today? See <a href="pricing.html">Kognis Analyst pricing</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="providers" aria-labelledby="providers-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">For MSSPs and MDR teams</span>
+          <h2 class="section__title" id="providers-title">SIEM for providers (MSSP)</h2>
+          <p class="lede">Everything in SIEM Pro, plus what you need to run security for many clients. This edition is on the roadmap after Pro, so everything below is planned and may change.</p>
+        </div>
+        <dl class="ruled">
+          <div><dt>All clients in one console</dt><dd>Work across every client from one place, with each client's data kept apart.</dd></div>
+          <div><dt>One licence, shared</dt><dd>Move log sources between clients under a single licence.</dd></div>
+          <div><dt>Access by client</dt><dd>Give each analyst access only to the clients they look after.</dd></div>
+          <div><dt>Reports in your brand</dt><dd>Dashboards and reports for each client, with your name on them.</dd></div>
+          <div><dt>One rule, many clients</dt><dd>Write a rule once and send it to many clients at the same time.</dd></div>
+          <div><dt>Free licence for your own company</dt><dd>Protect your own business with the product you sell.</dd></div>
+          <div><dt>Partner onboarding</dt><dd>Help from our team to set up your first clients.</dd></div>
+        </dl>
+        <p class="pricing-note">Priced by quote. It can connect to the AI Fabric, with a separate AI Fabric licence.</p>
+        <p><a class="btn btn--primary" href="partners.html#apply">Talk to us</a></p>
       </div>
     </section>
 

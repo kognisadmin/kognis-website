@@ -181,11 +181,11 @@ CAPS = [
         ("now", "30 starter rules mapped to MITRE ATT&amp;CK"), ("now", "Your own rules and exceptions"),
         ("pro", "Connection to the AI Fabric, licensed separately"),
         ("pro", "Threat intelligence over STIX and TAXII"),
-        ("later", "Behaviour analytics and risk scoring")]),
+        ("later", "Unusual behaviour detection and risk scoring")]),
     ("Investigate", "search", [
-        ("now", "AI investigation with cited evidence"), ("now", "Plain-language questions"),
+        ("now", "AI investigation of severe cases, with cited evidence"), ("now", "Plain-language questions"),
         ("now", "Alerts grouped into cases with a timeline"),
-        ("pro", "A second AI that checks the first one"), ("pro", "MCP access for your own AI tools"),
+        ("pro", "AI investigation of every case, checked by a second AI"), ("pro", "MCP access for your own AI tools"),
         ("later", "Scheduled AI threat hunting"), ("later", "Search across other data stores")]),
     ("Respond", "term", [
         ("now", "Recommended next steps from AI"), ("now", "Assign, comment on and close cases"), ("now", "Email notifications"),
@@ -238,19 +238,30 @@ STANDARD_FROM = 49  # US dollars a month, the lowest price
 
 PLANS = [
     plan(f"Launches {SHORT}", "SIEM Standard", f"From ${STANDARD_FROM}", "a month, by log sources and active rules", "For organisations that want real-time detection and AI investigation on their own server.",
-         ["Priced by the number of log sources", "Priced by the number of rules you activate", "Sigma rules on every event, in real time", "AI investigation with cited evidence", "Questions in plain language", "30 starter rules, plus your own",
-          "Your own server, your own AI model account"],
+         ["Priced by the number of log sources", "Priced by the number of rules you activate", "Sigma rules on every event, in real time", "AI investigation of severe cases, with cited evidence", "Questions in plain language", "30 starter rules, plus your own",
+          "Email support, next business day", "Your own server, your own AI model account"],
          "Join the launch list", "siem.html#launch", False, "Prices in US dollars"),
     plan("Connects to AI Fabric", "SIEM Pro", "By quote", "By log sources, rules and servers", "For organisations that need every source, longer history and proof for auditors.",
-         ["<strong>Ready to connect to the AI Fabric (licensed separately)</strong>", "Everything in Standard", "No upper limit on log sources or rules", "Cloud, Microsoft 365 and endpoint sources", "AI investigation of every case, within your AI budget",
+         ["<strong>Ready to connect to the AI Fabric (licensed separately)</strong>", "Everything in Standard", "No upper limit on log sources or rules", "Cloud, Microsoft 365 and endpoint sources", "AI investigation of every case, checked by a second AI", "Agreed support response time and a named contact",
           "Many instances across your servers, sized for the load", "Single sign-on and compliance reports", "Runs beside your current SIEM and imports its rules"],
          "Apply as a founding customer", "siem.html#launch", True, "Founding customers help decide what we build next"),
-    plan("Licensed", "SIEM for providers (MSSP)", "By quote", "For MSSPs and MDR teams", "For service providers who want to run a SIEM for many clients.",
-         ["Built on SIEM Pro", "Ready to connect to the AI Fabric (licensed separately)", "Many customers on one platform", "Each customer's data kept separate", "A say in what we build first"],
-         "Talk to us", "partners.html#apply", False, "On the roadmap after Pro"),
 ]
 # -----------------------------------------------------------------------------
 
+# The provider edition has its own section, not a column beside Standard and Pro
+# (GCS, 2026-12-31). None of this is confirmed as built, so it stays "planned".
+PROVIDERS = [
+    ("All clients in one console", "Work across every client from one place, with each client's data kept apart."),
+    ("One licence, shared", "Move log sources between clients under a single licence."),
+    ("Access by client", "Give each analyst access only to the clients they look after."),
+    ("Reports in your brand", "Dashboards and reports for each client, with your name on them."),
+    ("One rule, many clients", "Write a rule once and send it to many clients at the same time."),
+    ("Free licence for your own company", "Protect your own business with the product you sell."),
+    ("Partner onboarding", "Help from our team to set up your first clients."),
+]
+
+# Accepted by GCS 2026-12-31. History lengths are not confirmed by the product
+# team yet, so they are marked as planned.
 COMPARE = [
     ("Availability", DATE, "After Standard; founding customers first"),
     ("Price", f"From ${STANDARD_FROM} a month", "By quote"),
@@ -260,10 +271,16 @@ COMPARE = [
     ("Computers, servers, network devices and apps", "Included", "Included"),
     ("Cloud, Microsoft 365, Okta and endpoint tools", "&mdash;", "Included"),
     ("Real-time detection with Sigma rules", "Included", "Included"),
-    ("AI investigation and plain-language questions", "Included", "Included"),
+    ("AI investigation", "Severe cases", "Every case, checked by a second AI"),
+    ("Plain-language questions", "Included", "Included"),
+    ("Searchable log history", "90 days (planned)", "1 year (planned)"),
+    ("Threat intelligence feeds", "&mdash;", "Included"),
+    ("Automated response, approved by a person", "&mdash;", "Planned"),
+    ("Unusual behaviour detection", "&mdash;", "Planned"),
     ("Servers", "One", "Many instances on servers sized for your log sources"),
     ("Single sign-on and compliance reports", "&mdash;", "Included"),
     ("AI model", "Hosted model, your own account", "Hosted, in your own cloud, or local"),
+    ("Support", "Email, next business day", "Agreed response time and a named contact"),
     ("Encryption, audit log, AI guardrails, security fixes", "Included", "Included"),
 ]
 
@@ -289,10 +306,12 @@ FAQ = [
     ]),
     ("Editions and price", [
         ("Which editions are there?",
-         "Three. SIEM Standard covers detection and AI investigation on one server. SIEM Pro adds the option to connect to the AI Fabric, unlimited log sources and rules, cloud and endpoint sources, high availability, single sign-on and compliance reports. SIEM for providers is for MSSPs and MDR teams that serve many customers."),
+         "Three. SIEM Standard covers detection on every event and AI investigation of severe cases, on one server. SIEM Pro adds AI investigation of every case, the option to connect to the AI Fabric, unlimited log sources and rules, cloud and endpoint sources, high availability, single sign-on and compliance reports. SIEM for providers is for MSSPs and MDR teams that serve many customers."),
         ("Does SIEM Standard connect to Kognis Analyst and Kognis Tune?",
          "No. That connection is the AI Fabric. SIEM Pro and SIEM for providers can connect to it, with a separate AI Fabric licence."),
         ("What is the AI Fabric?", FABRIC),
+        ("Does the AI investigate every case?",
+         "In SIEM Pro, yes, within the AI budget you set, and a second AI checks the result. In SIEM Standard, it investigates severe cases. In both editions, rules check every event and every alert reaches your team."),
         ("Is there a free edition?",
          'No. Kognis SIEM is licensed. If you want to try Kognis at no cost, <a href="download.html">Kognis Analyst</a> has a free Community edition that works with the SIEM and EDR you already run.'),
         ("What does it cost?",
@@ -512,9 +531,9 @@ FEATURES_MAIN = f"""  <main id="main">
 
 SIEM_PRICING_MAIN = f"""  <main id="main">
     <section class="page container" aria-labelledby="page-title">
-{page_head("Kognis SIEM pricing", "Three editions, one SIEM", "Choose Standard, Pro, or the edition for service providers. Every edition includes encryption, the audit log, AI guardrails and security fixes. Safety is never a paid extra.")}
+{page_head("Kognis SIEM pricing", "Standard or Pro. Choose what fits.", 'Two editions for your own organisation. Run security for clients? See <a href="#providers">SIEM for providers (MSSP)</a>. Every edition includes encryption, the audit log, AI guardrails and security fixes. Safety is never a paid extra.')}
       <h2 class="sr-only">Editions</h2>
-      <ul class="plans plans--three">
+      <ul class="plans plans--two">
 {chr(10).join(PLANS)}
       </ul>
     </section>
@@ -538,6 +557,21 @@ SIEM_PRICING_MAIN = f"""  <main id="main">
         </div>
 {table("What each edition covers may change before launch.", ["", "SIEM Standard", "SIEM Pro"], COMPARE)}
         <p class="pricing-note">You bring your own AI model account and pay that provider for what you use. More questions about the editions are answered in the <a href="siem-faq.html">Kognis SIEM FAQ</a>. Need help today? See <a href="pricing.html">Kognis Analyst pricing</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="providers" aria-labelledby="providers-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">For MSSPs and MDR teams</span>
+          <h2 class="section__title" id="providers-title">SIEM for providers (MSSP)</h2>
+          <p class="lede">Everything in SIEM Pro, plus what you need to run security for many clients. This edition is on the roadmap after Pro, so everything below is planned and may change.</p>
+        </div>
+        <dl class="ruled">
+{chr(10).join(f"          <div><dt>{t}</dt><dd>{d}</dd></div>" for t, d in PROVIDERS)}
+        </dl>
+        <p class="pricing-note">Priced by quote. It can connect to the AI Fabric, with a separate AI Fabric licence.</p>
+        <p><a class="btn btn--primary" href="partners.html#apply">Talk to us</a></p>
       </div>
     </section>
 
