@@ -179,7 +179,7 @@ CAPS = [
     ("Detect", "eye", [
         ("now", "Sigma rules on every event, in real time"), ("now", "Correlation across counts and sequences"),
         ("now", "30 starter rules mapped to MITRE ATT&amp;CK"), ("now", "Your own rules and exceptions"),
-        ("pro", "AI Fabric: plain-English changes become approved rules"),
+        ("pro", "Connection to the AI Fabric, licensed separately"),
         ("pro", "Threat intelligence over STIX and TAXII"),
         ("later", "Behaviour analytics and risk scoring")]),
     ("Investigate", "search", [
@@ -230,8 +230,9 @@ def plan(tag, name, price, per, sub, items, label, href, primary, note):
 # Three editions, chosen by GCS 2026-12-31: Standard, Pro and providers (MSSP).
 # There is no Community edition of Kognis SIEM. Standard launches on SIEM_LAUNCH
 # and is priced by log sources and active rules, from the price below. Pro has
-# no upper limit on either, runs as many instances, and includes the AI Fabric,
-# which Standard does not. GCS gave no public price for Pro or providers.
+# no upper limit on either, runs as many instances, and can connect to the AI
+# Fabric, as can the provider edition. Standard cannot. The AI Fabric licence is
+# separate and never included, so do not write that an edition includes it. GCS gave no public price for Pro or providers.
 STANDARD_FROM = 49  # US dollars a month, the lowest price
 # -----------------------------------------------------------------------------
 
@@ -240,12 +241,12 @@ PLANS = [
          ["Priced by the number of log sources", "Priced by the number of rules you activate", "Sigma rules on every event, in real time", "AI investigation with cited evidence", "Questions in plain language", "30 starter rules, plus your own",
           "Your own server, your own AI model account"],
          "Join the launch list", "siem.html#launch", False, "Prices in US dollars"),
-    plan("With AI Fabric", "SIEM Pro", "By quote", "By log sources, rules and servers", "For organisations that need every source, longer history and proof for auditors.",
-         ["<strong>AI Fabric: Kognis SIEM, Analyst and Tune working as one</strong>", "Everything in Standard", "No upper limit on log sources or rules", "Cloud, Microsoft 365 and endpoint sources", "AI investigation of every case, within your AI budget",
+    plan("Connects to AI Fabric", "SIEM Pro", "By quote", "By log sources, rules and servers", "For organisations that need every source, longer history and proof for auditors.",
+         ["<strong>Ready to connect to the AI Fabric (licensed separately)</strong>", "Everything in Standard", "No upper limit on log sources or rules", "Cloud, Microsoft 365 and endpoint sources", "AI investigation of every case, within your AI budget",
           "Many instances across your servers, sized for the load", "Single sign-on and compliance reports", "Runs beside your current SIEM and imports its rules"],
          "Apply as a founding customer", "siem.html#launch", True, "Founding customers help decide what we build next"),
     plan("Licensed", "SIEM for providers (MSSP)", "By quote", "For MSSPs and MDR teams", "For service providers who want to run a SIEM for many clients.",
-         ["Built on SIEM Pro", "Many customers on one platform", "Each customer's data kept separate", "A say in what we build first"],
+         ["Built on SIEM Pro", "Ready to connect to the AI Fabric (licensed separately)", "Many customers on one platform", "Each customer's data kept separate", "A say in what we build first"],
          "Talk to us", "partners.html#apply", False, "On the roadmap after Pro"),
 ]
 # -----------------------------------------------------------------------------
@@ -253,7 +254,7 @@ PLANS = [
 COMPARE = [
     ("Availability", DATE, "After Standard; founding customers first"),
     ("Price", f"From ${STANDARD_FROM} a month", "By quote"),
-    ("AI Fabric", "&mdash;", "Included"),
+    ("Connection to the AI Fabric", "&mdash;", "Available; AI Fabric licence sold separately"),
     ("Number of log sources", "Sets the price", "No upper limit"),
     ("Number of active rules", "Sets the price", "No upper limit"),
     ("Computers, servers, network devices and apps", "Included", "Included"),
@@ -266,7 +267,7 @@ COMPARE = [
     ("Encryption, audit log, AI guardrails, security fixes", "Included", "Included"),
 ]
 
-FABRIC = "The AI Fabric joins Kognis SIEM, Kognis Analyst and Kognis Tune in one closed loop. Say what you want to change in plain English. Tune turns it into a rule, a person approves it, Kognis SIEM runs it, and Kognis Analyst watches the result."
+FABRIC = "The AI Fabric joins Kognis SIEM, Kognis Analyst and Kognis Tune in one closed loop. Say what you want to change in plain English. Tune turns it into a rule, a person approves it, Kognis SIEM runs it, and Kognis Analyst watches the result. SIEM Pro and SIEM for providers can connect to it. The AI Fabric licence is separate and is not included in either edition."
 
 FABRIC_STEPS = [
     ("chat", "Ask", "Describe the change you want in plain English."),
@@ -288,9 +289,9 @@ FAQ = [
     ]),
     ("Editions and price", [
         ("Which editions are there?",
-         "Three. SIEM Standard covers detection and AI investigation on one server. SIEM Pro adds the AI Fabric, unlimited log sources and rules, cloud and endpoint sources, high availability, single sign-on and compliance reports. SIEM for providers is for MSSPs and MDR teams that serve many customers."),
+         "Three. SIEM Standard covers detection and AI investigation on one server. SIEM Pro adds the option to connect to the AI Fabric, unlimited log sources and rules, cloud and endpoint sources, high availability, single sign-on and compliance reports. SIEM for providers is for MSSPs and MDR teams that serve many customers."),
         ("Does SIEM Standard connect to Kognis Analyst and Kognis Tune?",
-         "No. That connection is the AI Fabric, and it comes with SIEM Pro."),
+         "No. That connection is the AI Fabric. SIEM Pro and SIEM for providers can connect to it, with a separate AI Fabric licence."),
         ("What is the AI Fabric?", FABRIC),
         ("Is there a free edition?",
          'No. Kognis SIEM is licensed. If you want to try Kognis at no cost, <a href="download.html">Kognis Analyst</a> has a free Community edition that works with the SIEM and EDR you already run.'),
@@ -521,8 +522,8 @@ SIEM_PRICING_MAIN = f"""  <main id="main">
     <section class="section section--alt" id="ai-fabric" aria-labelledby="fabric-title">
       <div class="container">
         <div class="section__head">
-          <h2 class="section__title" id="fabric-title">SIEM Pro comes with the AI Fabric</h2>
-          <p class="lede">Kognis SIEM, Kognis Analyst and Kognis Tune work as one closed loop. SIEM Standard does not include it.</p>
+          <h2 class="section__title" id="fabric-title">SIEM Pro connects to the AI Fabric</h2>
+          <p class="lede">Kognis SIEM, Kognis Analyst and Kognis Tune work as one closed loop. SIEM Pro and SIEM for providers can connect to it. The AI Fabric licence is separate and is not included. SIEM Standard cannot connect.</p>
         </div>
         <ol class="pipeline pipeline--four">
 {pipeline(FABRIC_STEPS)}

@@ -672,8 +672,8 @@ def main():
             siem.FEATURES_MAIN),
         "siem-pricing.html": build_page(
             tmpl, "siem-pricing.html", "Kognis SIEM Pricing: Standard, Pro and MSSP Editions",
-            f"Kognis SIEM pricing: Standard from ${siem.STANDARD_FROM} a month by log sources and rules, Pro with the AI Fabric and no upper limits. Compare the Standard and Pro editions.",
-            f"Standard from ${siem.STANDARD_FROM} a month. Pro with the AI Fabric and no upper limits.",
+            f"Kognis SIEM pricing: Standard from ${siem.STANDARD_FROM} a month by log sources and rules, Pro with no upper limits and a connection to the AI Fabric.",
+            f"Standard from ${siem.STANDARD_FROM} a month. Pro with no upper limits, ready to connect to the AI Fabric.",
             '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + siem.siem_ld() + ',\n    ' + crumbs("Pricing", "siem-pricing.html") + '\n  ]}',
             siem.SIEM_PRICING_MAIN),
         "siem-faq.html": build_page(
