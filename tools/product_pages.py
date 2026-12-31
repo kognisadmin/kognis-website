@@ -185,7 +185,7 @@ FLOWS = [
     ("Kognis Analyst Community", "Your own computer or server", "The AI provider whose key you add"),
     ("Kognis Analyst Pro", "Your own server, or Kognis cloud", "Your AI provider, or a model hosted by Kognis"),
     ("Kognis Analyst Enterprise", "Your server, your private cloud, Kognis cloud, or fully air-gapped", "Your AI provider, a model hosted by Kognis, or your own local model"),
-    ("Kognis SIEM Community", "Your own Linux server", "The AI provider whose account you add. Secrets and personal data can be masked first"),
+    ("Kognis SIEM Standard", "Your own Linux server", "The AI provider whose account you add. Secrets and personal data can be masked first"),
     ("Kognis SIEM Pro, planned", "Your own servers", "Your AI provider, a model in your own cloud, or a local one"),
     ("Kognis Tune, coming soon", "Your own computer or server", "None, a Claude account that you add, or a local model"),
 ]
@@ -213,7 +213,7 @@ SECURITY_MAIN = f"""  <main id="main">
           <h2 class="section__title" id="data-title">Where your data goes</h2>
           <p class="lede">Two questions matter: where is it stored, and which AI model reads it?</p>
         </div>
-{table(f"Kognis SIEM Community launches {DATE}. Kognis Tune is coming soon.", ["Product", "Stored on", "AI model that reads it"], FLOWS)}
+{table(f"Kognis SIEM launches {DATE}. Kognis Tune is coming soon.", ["Product", "Stored on", "AI model that reads it"], FLOWS)}
       </div>
     </section>
 

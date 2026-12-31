@@ -14,11 +14,11 @@
 
 ## Kognis SIEM (launches January 11, 2027)
 
-- [Kognis SIEM: AI-Native SIEM with a Free Edition](https://getkognis.com/siem.html): An AI-native SIEM that detects attacks as they happen and investigates alerts for you. Free Community edition launches January 11, 2027.
+- [Kognis SIEM: AI-Native SIEM That Investigates Alerts](https://getkognis.com/siem.html): An AI-native SIEM that detects attacks as they happen and investigates alerts for you. Launches January 11, 2027 in Standard, Pro and provider editions.
 - [How an AI-Native SIEM Works, Step by Step | Kognis SIEM](https://getkognis.com/siem-how-it-works.html): Follow one alert through Kognis SIEM: Sigma rules check every event, AI agents investigate with cited evidence, and your team makes the decision.
 - [Kognis SIEM Features: Detection, AI Investigation, Audit](https://getkognis.com/siem-features.html): Every Kognis SIEM feature and when it arrives: log collection, Sigma detection, AI investigation, response, compliance reports and high availability.
-- [Kognis SIEM Pricing: Free Community Edition and Pro](https://getkognis.com/siem-pricing.html): Kognis SIEM pricing. A free Community edition from January 11, 2027, and licensed Pro and provider editions by quote. Compare limits side by side.
-- [Kognis SIEM FAQ: Launch, Free Edition, Setup and AI](https://getkognis.com/siem-faq.html): Answers about Kognis SIEM: the launch date, what the free edition includes, the server you need, detection rules, AI models and where your data goes.
+- [Kognis SIEM Pricing: Standard, Pro and MSSP Editions](https://getkognis.com/siem-pricing.html): Kognis SIEM pricing and editions. Compare the Standard and Pro editions side by side, and see the edition for managed security providers (MSSPs).
+- [Kognis SIEM FAQ: Launch, Editions, Setup and AI](https://getkognis.com/siem-faq.html): Answers about Kognis SIEM: the launch date, the Standard, Pro and provider editions, the server you need, detection rules, AI models and where your data goes.
 
 ## Kognis Tune (coming soon)
 

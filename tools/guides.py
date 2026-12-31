@@ -114,7 +114,7 @@ GUIDES = [
         </ul>
 
         <h2>Where Kognis SIEM fits</h2>
-        <p><a href="siem.html">Kognis SIEM</a> is in development and launches on {DATE} with a free Community edition, sized for trying it on a few of your own machines. Rules check every event, and AI agents investigate the alerts they raise. Licensed editions for larger organisations follow after launch.</p>
+        <p><a href="siem.html">Kognis SIEM</a> is in development and launches on {DATE}. Rules check every event, and AI agents investigate the alerts they raise. It comes in <a href="siem-pricing.html">three editions</a>: Standard, Pro and one for service providers.</p>
 """, ("Join the Kognis SIEM launch list", "siem.html#launch")),
 
     ("weekend-ransomware-checklist.html",

@@ -3,8 +3,8 @@ and header pieces that point at them. Used by build_site.py.
 
 What the copy promises must match the KognisSIEM feature list. Three labels
 say when each capability arrives:
-  now   = in the Community edition on launch day
-  pro   = in the first licensed Pro release, after Community
+  now   = ready when Kognis SIEM launches
+  pro   = in SIEM Pro, which follows the launch
   later = on the roadmap after that"""
 import datetime
 import html
@@ -225,42 +225,32 @@ def plan(tag, name, price, per, sub, items, label, href, primary, note):
         </li>"""
 
 
-# ---- Free edition limits ----------------------------------------------------
-# Every page reads the Community limits from here. The product must enforce the
-# same numbers: KognisSIEM stories MMP-048 (sources, accounts, AI) and MMP-051
-# (daily volume). Chosen by GCS 2026-12-25; the stories still hold the older ones.
-FREE_SOURCES = "5 computers, 1 server, 1 network device, 1 app"
-FREE_VOLUME = "500 MB"
-FREE_HISTORY = "7 days"
-FREE_CASES = 2      # AI investigations a day
-FREE_QUESTIONS = 5  # plain-language questions a day
-FREE_ACCOUNTS = 2
-# -----------------------------------------------------------------------------
-
+# ---- Editions ---------------------------------------------------------------
+# Three editions, chosen by GCS 2026-12-31: Standard, Pro and providers (MSSP).
+# There is no Community edition of Kognis SIEM. Standard has no published price
+# or limits yet, so the copy sends people to us for a quote. Add them here.
 PLANS = [
-    plan(f"Launches {SHORT}", "SIEM Community", "$0", "Free to use, no time limit", "For trying real detection and AI investigation on a few of your own machines.",
-         [FREE_SOURCES, f"{FREE_VOLUME} of logs a day, {FREE_HISTORY} searchable",
-          f"{FREE_CASES} AI investigations and {FREE_QUESTIONS} questions a day", "30 starter rules, plus your own", f"{FREE_ACCOUNTS} accounts with a second factor",
+    plan("Licensed", "SIEM Standard", "Contact us", "Tell us what you need to cover", "For organisations that want real-time detection and AI investigation on their own server.",
+         ["Sigma rules on every event, in real time", "AI investigation with cited evidence", "Questions in plain language", "30 starter rules, plus your own",
           "Your own server, your own AI model account"],
-         "Join the launch list", "siem.html#launch", True, "No credit card"),
+         "Join the launch list", "siem.html#launch", True, "We will email you when it is ready"),
     plan("Licensed", "SIEM Pro", "By quote", "Founding customers first", "For organisations that need every source, longer history and proof for auditors.",
-         ["Everything in Community, without its limits", "Cloud, Microsoft 365 and endpoint sources", "AI investigation of every case, within your AI budget",
+         ["Everything in Standard", "Cloud, Microsoft 365 and endpoint sources", "AI investigation of every case, within your AI budget",
           "Many servers, no single point of failure", "Single sign-on and compliance reports", "Runs beside your current SIEM and imports its rules"],
-         "Apply as a founding customer", "siem.html#launch", False, "Follows the Community launch"),
-    plan("Licensed", "SIEM for providers", "By quote", "For MSSPs and MDR teams", "For service providers who want to run a SIEM for many clients.",
+         "Apply as a founding customer", "siem.html#launch", False, "Founding customers help decide what we build next"),
+    plan("Licensed", "SIEM for providers (MSSP)", "By quote", "For MSSPs and MDR teams", "For service providers who want to run a SIEM for many clients.",
          ["Built on SIEM Pro", "Many customers on one platform", "Each customer's data kept separate", "A say in what we build first"],
          "Talk to us", "partners.html#apply", False, "On the roadmap after Pro"),
 ]
+# -----------------------------------------------------------------------------
 
-LIMITS = [
-    ("Availability", DATE, "After Community; founding customers first"),
-    ("Log sources", FREE_SOURCES, "As many as licensed"),
-    ("Log volume", f"{FREE_VOLUME} stored a day", "As much as licensed"),
-    ("Searchable history", FREE_HISTORY, "Any period, plus long-term storage"),
-    ("AI investigations", f"{FREE_CASES} a day, most severe first", "Every case, within your AI budget"),
-    ("Plain-language questions", f"{FREE_QUESTIONS} a day", "Within your AI budget"),
-    ("Accounts", f"{FREE_ACCOUNTS}, with a second factor", "Unlimited, with single sign-on"),
+COMPARE = [
+    ("Computers, servers, network devices and apps", "Included", "Included"),
+    ("Cloud, Microsoft 365, Okta and endpoint tools", "&mdash;", "Included"),
+    ("Real-time detection with Sigma rules", "Included", "Included"),
+    ("AI investigation and plain-language questions", "Included", "Included"),
     ("Servers", "One", "Many, with high availability"),
+    ("Single sign-on and compliance reports", "&mdash;", "Included"),
     ("AI model", "Hosted model, your own account", "Hosted, in your own cloud, or local"),
     ("Encryption, audit log, AI guardrails, security fixes", "Included", "Included"),
 ]
@@ -268,24 +258,24 @@ LIMITS = [
 FAQ = [
     ("The launch", [
         ("When can I get Kognis SIEM?",
-         f"Kognis SIEM is in development and launches on {DATE} with the free Community edition. The licensed Pro edition follows, and founding customers get it first. Join the launch list and we will email you when each one is ready."),
+         f"Kognis SIEM is in development and launches on {DATE}. SIEM Pro follows, and founding customers get it first. Join the launch list and we will email you when each one is ready."),
         ("What makes it AI native?",
          "AI is part of the core, not an add-on. Alerts are grouped into cases and AI agents investigate them on their own, using the same search tools your analysts use. You can also ask questions in plain language. Rules still check every event, so detection never depends on a model."),
         ("I already have a SIEM. Is this for me?",
          'If you are happy with it, <a href="soc-analyst.html">Kognis Analyst</a> works inside the SIEM and EDR you run today. If you want to replace it, SIEM Pro is planned to run beside your current SIEM and import its rules, so you can move gradually.'),
         ("Is it for managed security providers?",
-         'SIEM for providers, with many customers on one platform, is on the roadmap after Pro. Today, the MSSP edition of <a href="pricing.html">Kognis Analyst</a> already serves many clients.'),
+         'SIEM for providers (MSSP), with many customers on one platform, is on the roadmap after Pro. Today, the MSSP edition of <a href="pricing.html">Kognis Analyst</a> already serves many clients.'),
     ]),
-    ("The free edition", [
-        ("Is SIEM Community really free?",
-         f"Yes. It is free to use, with no time limit. It covers {FREE_SOURCES}, so you can see it work on your own logs before you license it for the rest. You connect your own AI model account and pay that provider directly."),
-        ("What happens if I go over a Community limit?",
-         f"Detection does not stop for anything already connected. Above {FREE_VOLUME} a day, rules still check every log and raise alerts, but logs not tied to an alert are not stored until midnight, and searches show the gap. A source above the limit is refused with a clear message."),
-        ("Can I move from Community to Pro later?",
-         "Yes. The upgrade is designed to keep your logs, rules, cases and settings. You switch to the Pro version and add a licence, with no fresh start."),
+    ("Editions and price", [
+        ("Which editions are there?",
+         "Three. SIEM Standard covers detection and AI investigation on one server. SIEM Pro adds cloud and endpoint sources, high availability, single sign-on and compliance reports. SIEM for providers is for MSSPs and MDR teams that serve many customers."),
+        ("Is there a free edition?",
+         'No. Kognis SIEM is licensed. If you want to try Kognis at no cost, <a href="download.html">Kognis Analyst</a> has a free Community edition that works with the SIEM and EDR you already run.'),
+        ("What does it cost?",
+         '<a href="contact.html">Tell us</a> what you need to cover and we will reply with a price for the edition that fits. You connect your own AI model account and pay that provider directly.'),
     ]),
     ("Setup", [
-        ("What server do I need?", "One Linux server with 4 CPU cores and 8 GB of memory for the Community edition. One command installs it. It checks the server first and changes nothing if something is missing."),
+        ("What server do I need?", "One Linux server with 4 CPU cores and 8 GB of memory to get started. One command installs it. It checks the server first and changes nothing if something is missing."),
         ("Which logs can it collect at launch?", "Windows and Linux machines through a collector, firewalls and switches over syslog, CEF and LEEF, and any app over HTTP or OpenTelemetry. Cloud, Microsoft 365, Okta and endpoint sources come with Pro."),
         ("Which detection rules does it use?", "Sigma, the open rule format. It comes with 30 starter rules mapped to MITRE ATT&amp;CK, and you can add your own."),
         ("What format are events stored in?", "OCSF, the open security schema, so your data is not tied to one vendor's format. Logs it does not recognise are kept and stay searchable."),
@@ -386,7 +376,7 @@ ORGN = lambda p: field(p + "-org", "Organisation", auto="organization", error="P
 
 SIEM_FORM = mailform("launch-form", "Kognis SIEM launch list", [
     NAME("ll"), MAIL("ll"), ORGN("ll"),
-    select("ll-edition", "I am interested in", ["SIEM Community (free)", "SIEM Pro, as a founding customer", "Both"]),
+    select("ll-edition", "I am interested in", ["SIEM Standard", "SIEM Pro, as a founding customer", "SIEM for providers (MSSP)", "Not sure yet"]),
     field("ll-current", "What do you use today?", required=False, hint="Your current SIEM, or none. It helps us prepare."),
 ], "Join the launch list")
 
@@ -431,7 +421,7 @@ GUARD = [
 SIEM_EXPLORE = explore("Kognis SIEM", [
     ("siem-how-it-works.html", "How it works", "From the first log to a decision, step by step."),
     ("siem-features.html", "Features", "What arrives on launch day, in Pro and later."),
-    ("siem-pricing.html", "Pricing", "Free Community edition, with licensed editions to follow."),
+    ("siem-pricing.html", "Pricing", "Compare Standard, Pro and the edition for providers."),
     ("siem-faq.html", "FAQ", "The launch, setup, limits and your data."),
 ])
 
@@ -476,15 +466,15 @@ HOW_MAIN = f"""  <main id="main">
       </div>
     </section>
 
-{SIEM_CTA("See it on your own logs", f"Community is free from {DATE}. We will email you the moment it is ready.", ("See all features", "siem-features.html"))}
+{SIEM_CTA("See it on your own logs", f"Kognis SIEM launches on {DATE}. We will email you the moment it is ready.", ("See all features", "siem-features.html"))}
   </main>"""
 
 FEATURES_MAIN = f"""  <main id="main">
     <section class="page container" aria-labelledby="page-title">
 {page_head("Kognis SIEM features", "Enterprise capability, end to end", "From the first log to the audit report. Each item shows when it arrives, so you can plan with no surprises.", f'''
         <ul class="when-key">
-          <li><span class="when when--now">Launch day</span> in the free Community edition, {SHORT}</li>
-          <li><span class="when when--pro">Pro</span> in the first licensed release that follows</li>
+          <li><span class="when when--now">Launch day</span> ready when Kognis SIEM launches, {SHORT}</li>
+          <li><span class="when when--pro">Pro</span> in SIEM Pro, which follows the launch</li>
           <li><span class="when when--later">Roadmap</span> planned after that</li>
         </ul>''')}
       <h2 class="sr-only">Feature list</h2>
@@ -498,7 +488,7 @@ FEATURES_MAIN = f"""  <main id="main">
 
 SIEM_PRICING_MAIN = f"""  <main id="main">
     <section class="page container" aria-labelledby="page-title">
-{page_head("Kognis SIEM pricing", "Start free. License it when you need more.", "Try it on a few machines, then license it for the whole organisation. Every edition includes encryption, the audit log, AI guardrails and security fixes. Safety is never a paid extra.")}
+{page_head("Kognis SIEM pricing", "Three editions, one SIEM", "Choose Standard, Pro, or the edition for service providers. Every edition includes encryption, the audit log, AI guardrails and security fixes. Safety is never a paid extra.")}
       <h2 class="sr-only">Editions</h2>
       <ul class="plans plans--three">
 {chr(10).join(PLANS)}
@@ -508,19 +498,19 @@ SIEM_PRICING_MAIN = f"""  <main id="main">
     <section class="section section--alt" aria-labelledby="limits-title">
       <div class="container">
         <div class="section__head">
-          <h2 class="section__title" id="limits-title">Community and Pro, side by side</h2>
+          <h2 class="section__title" id="limits-title">Standard and Pro, side by side</h2>
         </div>
-{table("Community limits may change before launch.", ["", "SIEM Community", "SIEM Pro"], LIMITS)}
-        <p class="pricing-note">You bring your own AI model account and pay that provider for what you use. Questions about limits and upgrades are answered in the <a href="siem-faq.html">Kognis SIEM FAQ</a>. Need help today? See <a href="pricing.html">Kognis Analyst pricing</a>.</p>
+{table("What each edition covers may change before launch.", ["", "SIEM Standard", "SIEM Pro"], COMPARE)}
+        <p class="pricing-note">You bring your own AI model account and pay that provider for what you use. More questions about the editions are answered in the <a href="siem-faq.html">Kognis SIEM FAQ</a>. Need help today? See <a href="pricing.html">Kognis Analyst pricing</a>.</p>
       </div>
     </section>
 
-{SIEM_CTA("Be there on day one", f"Join the list for Community on {DATE}, or apply as a founding customer for Pro.", ("Read the FAQ", "siem-faq.html"))}
+{SIEM_CTA("Be there on day one", f"Kognis SIEM launches on {DATE}. Join the launch list, or apply as a founding customer for Pro.", ("Read the FAQ", "siem-faq.html"))}
   </main>"""
 
 SIEM_FAQ_MAIN = f"""  <main id="main">
     <section class="page container" aria-labelledby="page-title">
-{page_head("Kognis SIEM FAQ", "Questions about Kognis SIEM", 'What to expect at launch, what is free and where your data goes. Still comparing? Read <a href="what-is-an-ai-native-siem.html">what an AI-native SIEM is and how to choose one</a>.')}
+{page_head("Kognis SIEM FAQ", "Questions about Kognis SIEM", 'What to expect at launch, which editions there are and where your data goes. Still comparing? Read <a href="what-is-an-ai-native-siem.html">what an AI-native SIEM is and how to choose one</a>.')}
 {faq_groups(FAQ)}
     </section>
 
@@ -579,13 +569,13 @@ SIEM_MAIN = f"""  <main id="main">
       <div class="container contact-layout">
         <div>
           <h2 class="section__title" id="launch-title">Be there on day one</h2>
-          <p class="lede">Join the list and we will email you when Kognis SIEM is ready to download on {DATE}. Want Pro? Founding customers get it first and help decide what we build next.</p>
+          <p class="lede">Join the list and we will email you when Kognis SIEM launches on {DATE}. Want Pro? Founding customers get it first and help decide what we build next.</p>
 {SIEM_FORM}
         </div>
         <aside class="contact-aside" aria-label="Other ways in">
           <div class="card">
             <h3 class="contact-aside__title">Need help today?</h3>
-            <p class="contact-aside__text"><a href="soc-analyst.html">Kognis Analyst</a> is available now. It triages alerts inside the SIEM and EDR you already run, and the Community edition is free.</p>
+            <p class="contact-aside__text"><a href="soc-analyst.html">Kognis Analyst</a> is available now. It triages alerts inside the SIEM and EDR you already run, and its Community edition is free.</p>
           </div>
           <div class="card">
             <h3 class="contact-aside__title">Want AI to improve your rules?</h3>
@@ -611,7 +601,7 @@ TRACKS = [
 
 PLAYS = [
     ("Has a SIEM, but too many alerts", "Kognis Analyst, inside the tools they own", "SIEM Pro, when their SIEM contract is up for renewal"),
-    ("Has no SIEM", f"SIEM Community, free from {SHORT}, on a few machines", "SIEM Pro, to cover the whole company"),
+    ("Has no SIEM", "SIEM Standard, for detection and AI investigation", "SIEM Pro, for cloud sources, high availability and compliance reports"),
     ("Has detection rules nobody has time to tune", "Kognis Analyst, to cut the triage work now", "Kognis Tune, when it launches"),
     ("Has an audit coming", "SIEM Pro, with compliance reports", "Your own audit and advisory services"),
     ("Wants to replace an old SIEM", "SIEM Pro, running beside it first", "Your migration and rule-tuning services"),
@@ -621,7 +611,7 @@ PLAYS = [
 P_STEPS = [
     ("chat", "Apply", "Tell us who your customers are and how you want to work with us."),
     ("users", "Meet", "We agree on the right track, your region and the commercial terms, in writing."),
-    ("term", "Learn", "Install the free Community editions yourself, and see the products the way a customer will."),
+    ("term", "Learn", "Install the free Community edition of Kognis Analyst yourself, and see it the way a customer will."),
     ("link", "Sell", "Bring your first customer. We join the call and help with the technical questions."),
 ]
 
@@ -666,7 +656,7 @@ PARTNERS_MAIN = f"""  <main id="main">
           <h2 class="section__title" id="plays-title">Where to start, and what to add next</h2>
           <p class="lede">Match what you hear from the customer to the product to lead with.</p>
         </div>
-{table(f"Kognis Analyst is available now. SIEM Community launches {DATE}; SIEM Pro follows it. Kognis Tune is coming soon.", ["What the customer has", "Lead with", "Add later"], PLAYS)}
+{table(f"Kognis Analyst is available now. Kognis SIEM launches {DATE}; SIEM Pro follows it. Kognis Tune is coming soon.", ["What the customer has", "Lead with", "Add later"], PLAYS)}
       </div>
     </section>
 
@@ -712,6 +702,4 @@ def siem_ld():
     return (f'{{"@type":"SoftwareApplication","@id":"{DOMAIN}/siem.html#software","name":"Kognis SIEM",'
             f'"applicationCategory":"SecurityApplication","applicationSubCategory":"SIEM","operatingSystem":"Linux",'
             f'"url":"{DOMAIN}/siem.html","publisher":{{"@id":"{DOMAIN}/#org"}},'
-            f'"description":"An AI-native SIEM that collects logs, detects attacks in real time and investigates alerts with AI agents. In development, launching {DATE}.",'
-            f'"offers":{{"@type":"Offer","name":"Kognis SIEM Community","price":"0","priceCurrency":"USD",'
-            f'"availability":"https://schema.org/PreOrder","availabilityStarts":"{ISO}","url":"{DOMAIN}/siem-pricing.html"}}}}')
+            f'"description":"An AI-native SIEM that collects logs, detects attacks in real time and investigates alerts with AI agents. In development, launching {DATE}. Editions: Standard, Pro and for providers (MSSP)."}}')

@@ -41,7 +41,7 @@ BING_SITE_VERIFICATION = ""
 INDEXNOW_KEY = "7c1e5b0d94a84f3e9a62d8f0b35c17ae"
 
 # Date of the last content change, shown to search engines in sitemap.xml.
-LASTMOD = "2026-12-29"
+LASTMOD = "2026-12-31"
 # -----------------------------------------------------------------------------
 
 SRC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "src")
@@ -50,6 +50,9 @@ NOTIFY = "mailto:admin@getkognis.com?subject=Notify%20me%20when%20Kognis%20Commu
 NAV_CTA = "Download free" if ON else "Free edition"
 DOMAIN = "https://getkognis.com"
 EMAIL = "admin@getkognis.com"
+# US office, used by the footer and the search data. contact.html has its own copy.
+OFFICE = ("5005 W Royal Ln #219", "Irving", "TX", "75063")
+OFFICE_LINE = f"{OFFICE[0]}, {OFFICE[1]}, {OFFICE[2]} {OFFICE[3]}"
 RELEASES = "https://github.com/kognisadmin/kognis-community/releases/latest"
 ZIP_URL = RELEASES + "/download/Kognis-Community.zip"  # one zip for Mac, Windows, Linux
 REPO = "https://github.com/kognisadmin/kognis-community"
@@ -58,6 +61,7 @@ DL_ICON = '<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="curre
 
 FOOTER_META = f"""<div class="site-footer__meta">
         <p>&copy; 2026 Kognis</p>
+        <p>USA office: {OFFICE_LINE}</p>
         <p>Licensing: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
       </div>"""
 
@@ -80,6 +84,7 @@ def fix_shell(html, fname):
 
 ORG = (f'{{"@type":"Organization","@id":"{DOMAIN}/#org","name":"Kognis","url":"{DOMAIN}/",'
        f'"logo":"{DOMAIN}/assets/img/logo.svg","description":"Kognis builds AI security products: an AI SOC analyst, an AI-native SIEM and an AI detection engineering platform.","email":"{EMAIL}",'
+       f'"address":{{"@type":"PostalAddress","streetAddress":"{OFFICE[0]}","addressLocality":"{OFFICE[1]}","addressRegion":"{OFFICE[2]}","postalCode":"{OFFICE[3]}","addressCountry":"US"}},'
        f'"sameAs":["https://github.com/kognisadmin"],'
        f'"contactPoint":{{"@type":"ContactPoint","contactType":"sales","email":"{EMAIL}","availableLanguage":"English"}}}}')
 
@@ -630,9 +635,9 @@ def main():
             DOWNLOAD_MAIN),
         "siem.html": build_page(
             tmpl, "siem.html",
-            "Kognis SIEM: AI-Native SIEM with a Free Edition",
-            f"An AI-native SIEM that detects attacks as they happen and investigates alerts for you. Free Community edition launches {siem.DATE}.",
-            f"The SIEM that investigates for you. Free Community edition launches {siem.DATE}.",
+            "Kognis SIEM: AI-Native SIEM That Investigates Alerts",
+            f"An AI-native SIEM that detects attacks as they happen and investigates alerts for you. Launches {siem.DATE} in Standard, Pro and provider editions.",
+            f"The SIEM that investigates for you. Launches {siem.DATE}.",
             '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + siem.siem_ld() + ',\n    ' + crumbs("Kognis SIEM", "siem.html") + '\n  ]}',
             siem.SIEM_MAIN),
         night.PAGE: build_page(
@@ -666,15 +671,15 @@ def main():
             '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + crumbs("Features", "siem-features.html") + '\n  ]}',
             siem.FEATURES_MAIN),
         "siem-pricing.html": build_page(
-            tmpl, "siem-pricing.html", "Kognis SIEM Pricing: Free Community Edition and Pro",
-            f"Kognis SIEM pricing. A free Community edition from {siem.DATE}, and licensed Pro and provider editions by quote. Compare limits side by side.",
-            f"Free Community edition from {siem.DATE}. Licensed editions follow.",
+            tmpl, "siem-pricing.html", "Kognis SIEM Pricing: Standard, Pro and MSSP Editions",
+            "Kognis SIEM pricing and editions. Compare the Standard and Pro editions side by side, and see the edition for managed security providers (MSSPs).",
+            "Standard, Pro and an edition for managed security providers.",
             '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + siem.siem_ld() + ',\n    ' + crumbs("Pricing", "siem-pricing.html") + '\n  ]}',
             siem.SIEM_PRICING_MAIN),
         "siem-faq.html": build_page(
-            tmpl, "siem-faq.html", "Kognis SIEM FAQ: Launch, Free Edition, Setup and AI",
-            "Answers about Kognis SIEM: the launch date, what the free edition includes, the server you need, detection rules, AI models and where your data goes.",
-            "The launch, the free edition, setup, and where your data goes.",
+            tmpl, "siem-faq.html", "Kognis SIEM FAQ: Launch, Editions, Setup and AI",
+            "Answers about Kognis SIEM: the launch date, the Standard, Pro and provider editions, the server you need, detection rules, AI models and where your data goes.",
+            "The launch, the editions, setup, and where your data goes.",
             '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + siem.faq_ld(siem.FAQ) + ',\n    ' + crumbs("FAQ", "siem-faq.html") + '\n  ]}',
             siem.SIEM_FAQ_MAIN),
         "analyst-features.html": build_page(

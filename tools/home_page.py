@@ -57,7 +57,7 @@ ROWS = [
      QUEUE_PANEL, ("Download free", "download.html"), "pricing.html"),
     ("Kognis SIEM", "siem.html", f"Launches {DATE}", "pro", "A SIEM that opens the case for you",
      "Kognis SIEM collects your logs, detects attacks as they happen and puts AI agents on the case. Each finding points to the event behind it.",
-     ["Installs with one command on your own server", "Open formats: Sigma rules and OCSF events", "Free Community edition on launch day"],
+     ["Installs with one command on your own server", "Open formats: Sigma rules and OCSF events", "Standard, Pro and service provider editions"],
      CASE_PANEL, ("Join the launch list", "siem.html#launch"), "siem-pricing.html"),
     ("Kognis Tune", "tune.html", tune.STATUS, "later", "Better rules from every false alarm",
      "Kognis Tune learns from triage results and rewrites the rules that waste your time. It works with Kognis SIEM, and Tune Pro adds five more SIEMs.",
