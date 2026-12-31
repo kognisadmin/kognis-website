@@ -81,7 +81,7 @@ def loop(here="", level="h3"):
 {items}
         </ol>
         <p class="loop__back">{svg(IC["back"])} The better rule goes back to the start, once a person approves it.</p>
-        <p class="pricing-note">On Kognis SIEM, this connection between the products comes with SIEM Pro. SIEM Standard does not include it.</p>"""
+        <p class="pricing-note">This closed loop is the <a href="siem-pricing.html#ai-fabric">AI Fabric</a>. It comes with SIEM Pro. SIEM Standard does not include it.</p>"""
 
 
 HOW = [
