@@ -14,7 +14,7 @@
 
 ## Kognis SIEM (launches January 11, 2027)
 
-- [Kognis SIEM: AI-Native SIEM That Investigates Alerts](https://getkognis.com/siem.html): An AI-native SIEM that detects attacks as they happen and investigates alerts for you. Launches January 11, 2027 in Standard, Pro and provider editions.
+- [Kognis SIEM: AI-Native SIEM That Investigates Alerts](https://getkognis.com/siem.html): An AI-native SIEM that detects attacks as they happen and investigates alerts for you. The Standard edition launches January 11, 2027.
 - [How an AI-Native SIEM Works, Step by Step | Kognis SIEM](https://getkognis.com/siem-how-it-works.html): Follow one alert through Kognis SIEM: Sigma rules check every event, AI agents investigate with cited evidence, and your team makes the decision.
 - [Kognis SIEM Features: Detection, AI Investigation, Audit](https://getkognis.com/siem-features.html): Every Kognis SIEM feature and when it arrives: log collection, Sigma detection, AI investigation, response, compliance reports and high availability.
 - [Kognis SIEM Pricing: Standard, Pro and MSSP Editions](https://getkognis.com/siem-pricing.html): Kognis SIEM pricing and editions. Compare the Standard and Pro editions side by side, and see the edition for managed security providers (MSSPs).

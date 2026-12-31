@@ -636,7 +636,7 @@ def main():
         "siem.html": build_page(
             tmpl, "siem.html",
             "Kognis SIEM: AI-Native SIEM That Investigates Alerts",
-            f"An AI-native SIEM that detects attacks as they happen and investigates alerts for you. Launches {siem.DATE} in Standard, Pro and provider editions.",
+            f"An AI-native SIEM that detects attacks as they happen and investigates alerts for you. The Standard edition launches {siem.DATE}.",
             f"The SIEM that investigates for you. Launches {siem.DATE}.",
             '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + siem.siem_ld() + ',\n    ' + crumbs("Kognis SIEM", "siem.html") + '\n  ]}',
             siem.SIEM_MAIN),

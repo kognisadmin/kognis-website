@@ -3,7 +3,7 @@ and header pieces that point at them. Used by build_site.py.
 
 What the copy promises must match the KognisSIEM feature list. Three labels
 say when each capability arrives:
-  now   = ready when Kognis SIEM launches
+  now   = in SIEM Standard on launch day
   pro   = in SIEM Pro, which follows the launch
   later = on the roadmap after that"""
 import datetime
@@ -227,10 +227,10 @@ def plan(tag, name, price, per, sub, items, label, href, primary, note):
 
 # ---- Editions ---------------------------------------------------------------
 # Three editions, chosen by GCS 2026-12-31: Standard, Pro and providers (MSSP).
-# There is no Community edition of Kognis SIEM. Standard has no published price
-# or limits yet, so the copy sends people to us for a quote. Add them here.
+# There is no Community edition of Kognis SIEM. Standard launches on SIEM_LAUNCH
+# (GCS, same day). It has no published price or limits yet, so the copy sends people to us for a quote. Add them here.
 PLANS = [
-    plan("Licensed", "SIEM Standard", "Contact us", "Tell us what you need to cover", "For organisations that want real-time detection and AI investigation on their own server.",
+    plan(f"Launches {SHORT}", "SIEM Standard", "Contact us", "Tell us what you need to cover", "For organisations that want real-time detection and AI investigation on their own server.",
          ["Sigma rules on every event, in real time", "AI investigation with cited evidence", "Questions in plain language", "30 starter rules, plus your own",
           "Your own server, your own AI model account"],
          "Join the launch list", "siem.html#launch", True, "We will email you when it is ready"),
@@ -245,6 +245,7 @@ PLANS = [
 # -----------------------------------------------------------------------------
 
 COMPARE = [
+    ("Availability", DATE, "After Standard; founding customers first"),
     ("Computers, servers, network devices and apps", "Included", "Included"),
     ("Cloud, Microsoft 365, Okta and endpoint tools", "&mdash;", "Included"),
     ("Real-time detection with Sigma rules", "Included", "Included"),
@@ -258,7 +259,7 @@ COMPARE = [
 FAQ = [
     ("The launch", [
         ("When can I get Kognis SIEM?",
-         f"Kognis SIEM is in development and launches on {DATE}. SIEM Pro follows, and founding customers get it first. Join the launch list and we will email you when each one is ready."),
+         f"Kognis SIEM is in development and launches on {DATE} with the Standard edition. SIEM Pro follows, and founding customers get it first. Join the launch list and we will email you when each one is ready."),
         ("What makes it AI native?",
          "AI is part of the core, not an add-on. Alerts are grouped into cases and AI agents investigate them on their own, using the same search tools your analysts use. You can also ask questions in plain language. Rules still check every event, so detection never depends on a model."),
         ("I already have a SIEM. Is this for me?",
@@ -466,14 +467,14 @@ HOW_MAIN = f"""  <main id="main">
       </div>
     </section>
 
-{SIEM_CTA("See it on your own logs", f"Kognis SIEM launches on {DATE}. We will email you the moment it is ready.", ("See all features", "siem-features.html"))}
+{SIEM_CTA("See it on your own logs", f"SIEM Standard launches on {DATE}. We will email you the moment it is ready.", ("See all features", "siem-features.html"))}
   </main>"""
 
 FEATURES_MAIN = f"""  <main id="main">
     <section class="page container" aria-labelledby="page-title">
 {page_head("Kognis SIEM features", "Enterprise capability, end to end", "From the first log to the audit report. Each item shows when it arrives, so you can plan with no surprises.", f'''
         <ul class="when-key">
-          <li><span class="when when--now">Launch day</span> ready when Kognis SIEM launches, {SHORT}</li>
+          <li><span class="when when--now">Launch day</span> in SIEM Standard, {SHORT}</li>
           <li><span class="when when--pro">Pro</span> in SIEM Pro, which follows the launch</li>
           <li><span class="when when--later">Roadmap</span> planned after that</li>
         </ul>''')}
@@ -505,7 +506,7 @@ SIEM_PRICING_MAIN = f"""  <main id="main">
       </div>
     </section>
 
-{SIEM_CTA("Be there on day one", f"Kognis SIEM launches on {DATE}. Join the launch list, or apply as a founding customer for Pro.", ("Read the FAQ", "siem-faq.html"))}
+{SIEM_CTA("Be there on day one", f"SIEM Standard launches on {DATE}. Join the launch list, or apply as a founding customer for Pro.", ("Read the FAQ", "siem-faq.html"))}
   </main>"""
 
 SIEM_FAQ_MAIN = f"""  <main id="main">
@@ -601,7 +602,7 @@ TRACKS = [
 
 PLAYS = [
     ("Has a SIEM, but too many alerts", "Kognis Analyst, inside the tools they own", "SIEM Pro, when their SIEM contract is up for renewal"),
-    ("Has no SIEM", "SIEM Standard, for detection and AI investigation", "SIEM Pro, for cloud sources, high availability and compliance reports"),
+    ("Has no SIEM", f"SIEM Standard, from {SHORT}, for detection and AI investigation", "SIEM Pro, for cloud sources, high availability and compliance reports"),
     ("Has detection rules nobody has time to tune", "Kognis Analyst, to cut the triage work now", "Kognis Tune, when it launches"),
     ("Has an audit coming", "SIEM Pro, with compliance reports", "Your own audit and advisory services"),
     ("Wants to replace an old SIEM", "SIEM Pro, running beside it first", "Your migration and rule-tuning services"),
@@ -656,7 +657,7 @@ PARTNERS_MAIN = f"""  <main id="main">
           <h2 class="section__title" id="plays-title">Where to start, and what to add next</h2>
           <p class="lede">Match what you hear from the customer to the product to lead with.</p>
         </div>
-{table(f"Kognis Analyst is available now. Kognis SIEM launches {DATE}; SIEM Pro follows it. Kognis Tune is coming soon.", ["What the customer has", "Lead with", "Add later"], PLAYS)}
+{table(f"Kognis Analyst is available now. SIEM Standard launches {DATE}; SIEM Pro follows it. Kognis Tune is coming soon.", ["What the customer has", "Lead with", "Add later"], PLAYS)}
       </div>
     </section>
 

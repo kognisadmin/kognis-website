@@ -213,7 +213,7 @@ SECURITY_MAIN = f"""  <main id="main">
           <h2 class="section__title" id="data-title">Where your data goes</h2>
           <p class="lede">Two questions matter: where is it stored, and which AI model reads it?</p>
         </div>
-{table(f"Kognis SIEM launches {DATE}. Kognis Tune is coming soon.", ["Product", "Stored on", "AI model that reads it"], FLOWS)}
+{table(f"Kognis SIEM Standard launches {DATE}. Kognis Tune is coming soon.", ["Product", "Stored on", "AI model that reads it"], FLOWS)}
       </div>
     </section>
 
