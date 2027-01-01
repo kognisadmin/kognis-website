@@ -51,9 +51,31 @@ NOTIFY = "mailto:admin@getkognis.com?subject=Notify%20me%20when%20Kognis%20Commu
 NAV_CTA = "Download free" if ON else "Free edition"
 DOMAIN = "https://getkognis.com"
 EMAIL = "admin@getkognis.com"
-# US office, used by the footer and the search data. contact.html has its own copy.
-OFFICE = ("5005 W Royal Ln #219", "Irving", "TX", "75063")
-OFFICE_LINE = f"{OFFICE[0]}, {OFFICE[1]}, {OFFICE[2]} {OFFICE[3]}"
+# Offices, from GCS. The footer, the contact page and the search data read this list.
+# name, street, last line, and for search: city, region, postal code, country
+OFFICES = [
+    ("USA", "5005 W Royal Ln #219", "Irving, TX 75063", "Irving", "TX", "75063", "US"),
+    ("Dubai", "MF-025, Golf Park Building", "Al Garhoud, Dubai, UAE", "Dubai", "", "", "AE"),
+    ("Toronto", "55 Chevron Crescent", "Toronto, ON M1K 3N6, Canada", "Toronto", "ON", "M1K 3N6", "CA"),
+    ("Singapore", "#10-07, Hengda Building", "137 Cecil Street, Singapore 069537", "Singapore", "", "069537", "SG"),
+]
+
+
+def office_list(cls):
+    items = "\n".join(f"          <li><strong>{n}</strong><address>{a}<br>{b}</address></li>" for n, a, b, *_ in OFFICES)
+    return f'<ul class="{cls}" aria-label="Offices">\n{items}\n        </ul>'
+
+
+def office_ld():
+    out = []
+    for _, street, last, city, region, code, country in OFFICES:
+        d = {"@type": "PostalAddress", "streetAddress": street, "addressLocality": city, "addressRegion": region, "postalCode": code, "addressCountry": country}
+        if country == "SG":
+            d["streetAddress"] = street + ", 137 Cecil Street"
+        if country == "AE":
+            d["streetAddress"] = street + ", Al Garhoud"
+        out.append({k: v for k, v in d.items() if v})
+    return json.dumps(out, separators=(",", ":"))
 RELEASES = "https://github.com/kognisadmin/kognis-community/releases/latest"
 ZIP_URL = RELEASES + "/download/Kognis-Community.zip"  # one zip for Mac, Windows, Linux
 REPO = "https://github.com/kognisadmin/kognis-community"
@@ -62,7 +84,6 @@ DL_ICON = '<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="curre
 
 FOOTER_META = f"""<div class="site-footer__meta">
         <p>&copy; 2026 Kognis</p>
-        <p>USA office: {OFFICE_LINE}</p>
         <p>Licensing: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
       </div>"""
 
@@ -71,7 +92,9 @@ def fix_shell(html, fname):
     html = re.sub(r'<nav class="site-nav".*?</nav>', lambda m: site_nav.header_nav(fname, NAV_CTA), html, flags=re.S)
     html = re.sub(r'<nav [^>]*aria-label="Footer">.*?</nav>', lambda m: site_nav.footer_nav(), html, flags=re.S)
     html = re.sub(r'(<p class="site-footer__tagline">).*?(</p>)', lambda m: m.group(1) + home.TAGLINE + m.group(2), html, flags=re.S)
-    html = re.sub(r'<div class="site-footer__meta">.*?</div>', FOOTER_META, html, flags=re.S)
+    html = re.sub(r'<ul class="site-footer__offices".*?</ul>\s*', "", html, flags=re.S)
+    html = re.sub(r'<div class="site-footer__meta">.*?</div>', lambda m: office_list("site-footer__offices") + "\n\n      " + FOOTER_META, html, flags=re.S)
+    html = re.sub(r'<ul class="offices".*?</ul>', lambda m: office_list("offices"), html, flags=re.S)
     html = re.sub(r'<!-- ==== ANNOUNCEMENT ==== -->.*?<!-- ==== /ANNOUNCEMENT ==== -->\n\n  ', "", html, flags=re.S)
     html = html.replace("<!-- ==== SHARED HEADER", siem.ANNOUNCE + "\n\n  <!-- ==== SHARED HEADER", 1)
     html = re.sub(r'<!-- ==== PRODUCT NAV ==== -->.*?<!-- ==== /PRODUCT NAV ==== -->\n\n  ', "", html, flags=re.S)
@@ -85,7 +108,7 @@ def fix_shell(html, fname):
 
 ORG = (f'{{"@type":"Organization","@id":"{DOMAIN}/#org","name":"Kognis","url":"{DOMAIN}/",'
        f'"logo":"{DOMAIN}/assets/img/logo.svg","description":"Kognis builds AI security products: an AI SOC analyst, an AI-native SIEM and an AI detection engineering platform.","email":"{EMAIL}",'
-       f'"address":{{"@type":"PostalAddress","streetAddress":"{OFFICE[0]}","addressLocality":"{OFFICE[1]}","addressRegion":"{OFFICE[2]}","postalCode":"{OFFICE[3]}","addressCountry":"US"}},'
+       f'"address":{office_ld()},'
        f'"sameAs":["https://github.com/kognisadmin"],'
        f'"contactPoint":{{"@type":"ContactPoint","contactType":"sales","email":"{EMAIL}","availableLanguage":"English"}}}}')
 

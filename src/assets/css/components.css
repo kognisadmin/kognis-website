@@ -1663,3 +1663,8 @@ h1 .eyebrow { display: block; line-height: var(--leading-normal); }
   .fabric__says li:first-child { opacity: 1; }
   .fabric .fabric__pause { display: none; }
 }
+
+/* --- Offices (contact.html) -------------------------------------------------- */
+.offices { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted); }
+.offices strong { color: var(--color-text-strong); font-weight: var(--weight-semibold); }
+.offices address { font-style: normal; }
