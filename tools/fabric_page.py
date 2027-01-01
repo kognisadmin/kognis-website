@@ -14,7 +14,7 @@ from siem_pages import (ARROW, DOMAIN, IC, MAIL, NAME, ORGN, cta, explore, faq_g
 STATUS = "Launches Feb 2027"
 AVAILABILITY = "Kognis AI Fabric launches in February 2027. Ask for a demo and we will show you what works today and what comes next."
 BUTTON = ("Ask for a demo", "ai-fabric.html#ask")
-LICENCE = "It connects to SIEM Pro and SIEM for providers, with its own licence. SIEM Standard cannot connect."
+LICENCE = "It connects to SIEM Pro and SIEM for providers, with its own licence. SIEM Standard cannot connect, and neither can the Community editions of Kognis Analyst and Kognis Tune."
 
 IC = dict(IC, **{
     "lock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
@@ -192,7 +192,7 @@ FAQ = [
     ("Licences", [
         ("Which editions are there?", "Three. Pro is for one organisation, Enterprise for large or regulated ones, and MSSP for providers with many clients."),
         ("Does Kognis SIEM include it?", LICENCE),
-        ("Why is there no Standard or free edition?", "The AI Fabric needs a connection that SIEM Standard does not have. To try Kognis for free, start with Kognis Analyst Community."),
+        ("Why is there no Standard or free edition?", "The AI Fabric needs a connection that SIEM Standard does not have. To try Kognis for free, start with Kognis Analyst Community. It works on its own and does not connect to other Kognis products."),
     ]),
     ("Your data", [
         ("Where does my data go?", "Your logs stay in your SIEM. If you choose a cloud AI model, rule descriptions and details of confirmed attacks go to it, with passwords and recognised personal data hidden first. With a local model, they stay on your network."),

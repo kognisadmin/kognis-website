@@ -3,7 +3,11 @@ Used by build_site.py.
 
 Tune has no public download yet. When it does, change STATUS (the label in the
 menu, on the home page and on the Tune pages), AVAILABILITY, STOCK and BUTTON,
-and run build_site.py. The Community limits match editions.py in kognis-tune."""
+and run build_site.py. The Community limits match editions.py in kognis-tune.
+
+GCS, 2027-01-01: no community edition (Tune or Analyst) connects to another
+Kognis product. Kognis SIEM was the only SIEM of Tune Community, so which SIEM
+it works with is now undecided: see FREE_SIEM."""
 from siem_pages import (ARROW, DOMAIN, IC, MAIL, NAME, ORGN, cta, explore, faq_groups, faq_ld, field, mailform,
                         page_head, plan, svg, table, values)
 import demo_page as demo
@@ -18,6 +22,8 @@ FREE_RULES = 5       # new rules switched on
 FREE_DRAFTS = 5      # AI drafts a day
 FREE_HISTORY = "7 days"
 PRO_HISTORY = "30 days"
+FREE_SIEM = "To be confirmed before release"  # never Kognis SIEM
+NOT_CONNECTED = "Community editions do not connect to other Kognis products."
 
 IC = dict(IC, **{
     "list": '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
@@ -81,7 +87,7 @@ def loop(here="", level="h3"):
 {items}
         </ol>
         <p class="loop__back">{svg(IC["back"])} The better rule goes back to the start, once a person approves it.</p>
-        <p class="pricing-note">This closed loop is the <a href="ai-fabric.html">Kognis AI Fabric</a>. SIEM Pro and SIEM for providers can connect to it, with a separate AI Fabric licence. SIEM Standard cannot.</p>"""
+        <p class="pricing-note">This closed loop is the <a href="ai-fabric.html">Kognis AI Fabric</a>. SIEM Pro and SIEM for providers can connect to it, with a separate AI Fabric licence. SIEM Standard cannot. {NOT_CONNECTED}</p>"""
 
 
 HOW = [
@@ -103,14 +109,15 @@ FAQ = [
         ("When can I get it?", AVAILABILITY),
     ]),
     ("Your SIEM", [
-        ("Which SIEMs does it work with?", "Tune Community works with Kognis SIEM. Tune Pro adds Splunk Enterprise Security, Microsoft Sentinel, Elastic Security, Google SecOps and IBM QRadar."),
-        ("Do I need Kognis Analyst?", 'No, it is optional. Tune learns from alerts your team has closed. If you also use <a href="soc-analyst.html">Kognis Analyst</a>, Tune can learn from its verdicts too.'),
+        ("Which SIEMs does it work with?", f"Tune Pro works with Kognis SIEM Pro, Splunk Enterprise Security, Microsoft Sentinel, Elastic Security, Google SecOps and IBM QRadar. {NOT_CONNECTED} We will confirm which SIEM Tune Community works with before it is released."),
+        ("Does Tune Community connect to Kognis SIEM or Kognis Analyst?", "No. Community editions are made to be used alone. Tune Pro can connect to Kognis SIEM Pro and Kognis Analyst."),
+        ("Do I need Kognis Analyst?", 'No, it is optional. Tune learns from alerts your team has closed. Tune Pro can also learn from the verdicts of a paid edition of <a href="soc-analyst.html">Kognis Analyst</a>.'),
         ("Does it work the same way on every SIEM?", 'It does the most on Kognis SIEM. On the other SIEMs, new rules cover started programs, network connections and DNS lookups. On QRadar, Tune shows you what to change and you make the change by hand. The <a href="tune-features.html#siems">SIEM table</a> has the details.'),
         ("Which rule language does it write?", "The one your SIEM uses: Sigma for Kognis SIEM, SPL for Splunk, KQL for Sentinel, EQL for Elastic and YARA-L 2.0 for Google SecOps."),
     ]),
     ("Price and limits", [
         ("Is Tune Community really free?", f"Yes. It has no time limit. You can switch on {FREE_RULES} new rules of your own and ask for {FREE_DRAFTS} AI drafts a day. Tuning proposals, approval and rollback are included."),
-        ("What does Tune Pro cost?", f"${PRO_PRICE} a month. It adds five more SIEMs, removes the limits on new rules and AI drafts, and learns from {PRO_HISTORY} of history instead of {FREE_HISTORY}."),
+        ("What does Tune Pro cost?", f"${PRO_PRICE} a month. It works with six SIEMs, can connect to Kognis SIEM Pro and Kognis Analyst, removes the limits on new rules and AI drafts, and learns from {PRO_HISTORY} of history instead of {FREE_HISTORY}."),
         ("Is the AI model included?", "No, and using AI is optional. You can connect your own Claude account and pay that provider for what you use, or run a local model through a server such as Ollama."),
     ]),
     ("Setup and your data", [
@@ -122,29 +129,29 @@ FAQ = [
 # name, Community, Pro
 LIMITS = [
     ("Price", "$0", f"${PRO_PRICE} a month"),
-    ("SIEMs", "Kognis SIEM", "Kognis SIEM, Splunk ES, Microsoft Sentinel, Elastic Security, Google SecOps, IBM QRadar"),
+    ("SIEMs", FREE_SIEM, "Kognis SIEM Pro, Splunk ES, Microsoft Sentinel, Elastic Security, Google SecOps, IBM QRadar"),
     ("New rules switched on", str(FREE_RULES), "No limit"),
     ("AI drafts from your own words", f"{FREE_DRAFTS} a day", "No limit"),
     ("History it learns from", FREE_HISTORY, PRO_HISTORY),
     ("Tuning proposals for noisy rules", "Included", "Included"),
     ("Tests on past alerts or logs", "Included", "Included"),
     ("Approval, change history and rollback", "Included", "Included"),
-    ("Learning from Kognis Analyst", "Included", "Included"),
+    ("Connection to other Kognis products", "&mdash;", "Kognis SIEM Pro and Kognis Analyst"),
 ]
 
 PLANS = [
-    plan(STATUS, "Tune Community", "$0", "Free to use, no time limit", "For quietening the noisy rules in Kognis SIEM.",
-         ["Works with Kognis SIEM", "Tuning proposals for noisy rules", f"{FREE_RULES} new rules of your own", f"{FREE_DRAFTS} AI drafts a day",
-          f"Learns from {FREE_HISTORY} of history", "Approval and rollback"],
+    plan(STATUS, "Tune Community", "$0", "Free to use, no time limit", "For trying rule tuning on its own.",
+         ["Tuning proposals for noisy rules", f"{FREE_RULES} new rules of your own", f"{FREE_DRAFTS} AI drafts a day",
+          f"Learns from {FREE_HISTORY} of history", "Approval and rollback", "Used alone: no connection to other Kognis products"],
          BUTTON[0], BUTTON[1], False, "No credit card"),
-    plan(STATUS, "Tune Pro", f"${PRO_PRICE}", "a month", "For teams that run another SIEM, or write rules every week.",
-         ["Everything in Community, without its limits", "Splunk ES, Microsoft Sentinel and Elastic Security", "Google SecOps and IBM QRadar",
+    plan(STATUS, "Tune Pro", f"${PRO_PRICE}", "a month", "For teams that write rules every week, or want Tune to work with their other tools.",
+         ["Everything in Community, without its limits", "Connects to Kognis SIEM Pro and Kognis Analyst", "Splunk ES, Microsoft Sentinel and Elastic Security", "Google SecOps and IBM QRadar",
           "New rules and AI drafts without a limit", f"Learns from {PRO_HISTORY} of history"],
          BUTTON[0], BUTTON[1], True, "Your own AI model account is optional"),
 ]
 
 SIEMS = [
-    ("Kognis SIEM", "Adds an exception or changes the rule", "Sigma", "Community"),
+    ("Kognis SIEM Pro", "Adds an exception or changes the rule", "Sigma", "Pro"),
     ("Splunk Enterprise Security", "Changes the search", "SPL", "Pro"),
     ("Microsoft Sentinel", "Changes the query", "KQL", "Pro"),
     ("Elastic Security", "Adds an exception", "EQL", "Pro"),
@@ -155,7 +162,7 @@ SIEMS = [
 FEATURES = [
     ("Noise report", "Shows which rules cause the most false alarms, and the users, processes and computers behind them."),
     ("Targeted exclusions", "Leaves out the one backup job or scanner that makes the noise, and nothing wider."),
-    ("New detection rules", "Describe what you want to catch in plain words and get a draft rule. With Kognis SIEM, Tune also drafts rules from confirmed attacks."),
+    ("New detection rules", "Describe what you want to catch in plain words and get a draft rule. With Kognis SIEM Pro, Tune Pro also drafts rules from confirmed attacks."),
     ("Rules in your SIEM's own language", "The output is a normal rule your team can read, edit and keep."),
     ("Plain-English explanations", "Every proposal says what changes and why, with the MITRE ATT&amp;CK technique where the rule names one."),
     ("Tests before approval", "Shows alerts before and after the change. A change that would hide a confirmed attack is blocked."),
@@ -164,7 +171,7 @@ FEATURES = [
 ]
 
 STEPS = [
-    ("Connect", "Point Tune at your SIEM. If you use Kognis Analyst, connect that too."),
+    ("Connect", "Point Tune at your SIEM. With Tune Pro, you can connect Kognis Analyst too."),
     ("Learn", "Tune reads the alerts your team has closed as false alarms or real incidents, and finds what the false alarms have in common."),
     ("Draft", "It writes a narrow change that removes the noise, in your SIEM's own rule language, and explains it in plain English."),
     ("Test", "It runs the change against past alerts or logs and shows the count before and after. Anything that would hide a confirmed attack is blocked."),
@@ -214,7 +221,7 @@ TUNE_MAIN = f"""  <main id="main">
       <div class="container">
         <div class="section__head">
           <h2 class="section__title" id="loop-title">The missing half of the loop</h2>
-          <p class="lede">Most teams investigate alerts in one place and maintain rules in another, so the lessons rarely travel. Kognis Tune connects the two halves. It works with Kognis Analyst and Kognis SIEM, and Tune Pro also works with five other SIEMs.</p>
+          <p class="lede">Most teams investigate alerts in one place and maintain rules in another, so the lessons rarely travel. Kognis Tune connects the two halves. Tune Pro works with Kognis Analyst, Kognis SIEM Pro and five other SIEMs.</p>
         </div>
 {loop("tune.html")}
       </div>
@@ -344,7 +351,7 @@ SUBPAGES = [
      "Kognis Tune features by SIEM: noise reports, targeted exclusions, AI-drafted rules and testing for Splunk, Sentinel, Elastic, Google SecOps and QRadar.",
      "Find the noise, write the fix, test it and undo it if you must.", TUNE_FEATURES_MAIN),
     ("tune-pricing.html", "Pricing", f"Kognis Tune Pricing: Free Edition, Pro at ${PRO_PRICE} a Month",
-     f"Kognis Tune pricing. A free Community edition for Kognis SIEM, and Pro at ${PRO_PRICE} a month for Splunk, Sentinel, Elastic, Google SecOps and QRadar.",
+     f"Kognis Tune pricing. A free Community edition to use on its own, and Pro at ${PRO_PRICE} a month for Kognis SIEM Pro, Splunk, Sentinel, Elastic, Google SecOps and QRadar.",
      f"Free to start. Pro is ${PRO_PRICE} a month.", TUNE_PRICING_MAIN),
     ("tune-faq.html", "FAQ", "Kognis Tune FAQ: SIEMs, Pricing, AI Models and Data",
      "Answers about Kognis Tune: which SIEMs it works with, what the free edition includes, whether it can hide real attacks, and where your data goes.",

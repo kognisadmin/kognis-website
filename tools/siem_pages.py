@@ -313,7 +313,7 @@ FAQ = [
         ("Does the AI investigate every case?",
          "In SIEM Pro, yes, within the AI budget you set, and a second AI checks the result. In SIEM Standard, it investigates severe cases. In both editions, rules check every event and every alert reaches your team."),
         ("Is there a free edition?",
-         'No. Kognis SIEM is licensed. If you want to try Kognis at no cost, <a href="download.html">Kognis Analyst</a> has a free Community edition that works with the SIEM and EDR you already run.'),
+         'No. Kognis SIEM is licensed. If you want to try Kognis at no cost, <a href="download.html">Kognis Analyst</a> has a free Community edition that works with the SIEM and EDR you already run. It does not connect to Kognis SIEM or other Kognis products.'),
         ("What does it cost?",
          f'SIEM Standard starts at ${STANDARD_FROM} a month. The price depends on how many log sources you connect and how many rules you activate. SIEM Pro and SIEM for providers are priced by quote. <a href="contact.html">Tell us</a> what you need to cover and we will reply with a price. You connect your own AI model account and pay that provider directly.'),
     ]),

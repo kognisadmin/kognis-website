@@ -120,6 +120,7 @@ A_FAQ = [
         ("What is Kognis Analyst?", 'Kognis Analyst is an AI SOC analyst. It reads the alerts from your security tools, works out which ones matter, explains why and recommends what to do. Read <a href="what-is-an-ai-soc-analyst.html">what an AI SOC analyst is</a> for the wider picture.'),
         ("Does it replace my SIEM or EDR?", 'No. It works with the ones you already run. It reads their alerts, looks up the evidence and writes its verdict. If you have no SIEM yet, look at <a href="siem.html">Kognis SIEM</a>.'),
         ("Which tools does it connect to?", f"SIEM: {', '.join(SIEMS[:-1])} and {SIEMS[-1]}. Endpoint security: {', '.join(EDRS[:-1])} and {EDRS[-1]}. Community connects one of each, and paid editions connect more."),
+        ("Does the Community edition connect to other Kognis products?", "No. It works on its own with the SIEM and endpoint security you already run. It does not connect to Kognis SIEM, Kognis Tune or the AI Fabric."),
         ("Will it replace my analysts?", "It takes over the first look at each alert. Your analysts still make the decisions that carry risk, handle the unclear cases and know your business in ways it cannot."),
     ]),
     ("Trust and control", [
@@ -127,7 +128,7 @@ A_FAQ = [
         ("Will it act on its own?", "Community only recommends. Pro acts after a person approves. Enterprise can act on its own within limits you set for each kind of action."),
         ("Can I make sure some servers always reach a person?", "Yes. You list your most important hosts, and a real threat to one of them is always sent to a person."),
         ("Can an attacker trick it through the text of an alert?", 'Any AI that reads outside text faces this risk. Kognis Analyst treats alert content as data and never runs it as a command, your limits on its actions still apply, and every action is recorded. See <a href="security.html">security and trust</a>.'),
-        ("What happens to rules that keep raising false alarms?", 'Its verdicts show which rules make the noise. <a href="tune.html">Kognis Tune</a> uses those verdicts to propose better rules for your approval.'),
+        ("What happens to rules that keep raising false alarms?", 'Its verdicts show which rules make the noise. <a href="tune.html">Kognis Tune</a> can use the verdicts of a paid edition to propose better rules for your approval. The Community editions do not connect to each other.'),
     ]),
     ("Running it", [
         ("What do I need to run it?", "A Mac, a Windows 10 or 11 PC, or a Linux machine, with Docker, 8 GB of memory and 10 GB of free disk space. You also need an API key from an AI model provider."),
