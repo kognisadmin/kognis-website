@@ -4,6 +4,7 @@ soc-analyst.html."""
 from guides import HOME_GUIDES
 from product_pages import EDRS, QUEUE_PANEL, SIEMS
 from night_page import HOME_BAND, PAGE as NIGHT
+import fabric_page as fabric
 import tune_page as tune
 from siem_pages import ARROW, CASE_PANEL, DATE, IC, SHORT, svg
 
@@ -122,7 +123,7 @@ HOME_MAIN = f"""  <main id="main">
         <p class="lede hero__lede">Kognis builds AI security products for organisations anywhere in the world. They watch your systems, investigate threats and show the evidence. Your team makes the decisions.</p>
         <div class="hero__actions">
           <a class="btn btn--primary btn--lg" href="{NIGHT}">Take the 3 am test {ARROW}</a>
-          <a class="btn btn--secondary btn--lg" href="#products">Explore our products</a>
+          <a class="btn btn--secondary btn--lg" href="#ai-fabric">See our flagship</a>
         </div>
       </div>
       <div class="hero__visual">
@@ -134,12 +135,14 @@ HOME_MAIN = f"""  <main id="main">
       </div>
     </section>
 
+{fabric.band("h2", "ai-fabric", ("Meet Kognis AI Fabric", "ai-fabric.html"), ("Ask for a demo", "ai-fabric.html#ask"))}
+
 {TOOLS}
     <section class="section" id="products" aria-labelledby="products-title">
       <div class="container">
         <div class="section__head">
-          <h2 class="section__title" id="products-title">Three products for one security team</h2>
-          <p class="lede">Start with the one you need. Each works on its own problem, and together they improve with every alert.</p>
+          <h2 class="section__title" id="products-title">The products it brings together</h2>
+          <p class="lede">Start with the one you need. Kognis AI Fabric joins them when you are ready.</p>
         </div>
 {products_html}
         <h3 class="loop__title">How they work together</h3>

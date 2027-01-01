@@ -1,6 +1,14 @@
 # Kognis
 
-> Kognis builds AI cyber security products: Kognis Analyst (an AI SOC analyst), Kognis SIEM (an AI-native SIEM) and Kognis Tune (AI detection engineering and rule tuning).
+> Kognis builds AI cyber security products: Kognis AI Fabric (plain-English threat detection that joins the others), Kognis Analyst (an AI SOC analyst), Kognis SIEM (an AI-native SIEM) and Kognis Tune (AI detection engineering and rule tuning).
+
+## Kognis AI Fabric (flagship, launches Feb 2027)
+
+- [Kognis AI Fabric: Plain-English Threat Detection](https://getkognis.com/ai-fabric.html): Say what you want to catch. Kognis AI Fabric writes the detection rule, tests it on your own logs, waits for your approval and learns from every verdict.
+- [How Kognis AI Fabric Works: From Sentence to Rule](https://getkognis.com/ai-fabric-how-it-works.html): Follow one plain-English command through Kognis AI Fabric: it becomes a detection rule, is tested on past logs, approved by a person and then watched.
+- [Kognis AI Fabric Features: Built Today and Planned](https://getkognis.com/ai-fabric-features.html): Kognis AI Fabric features: plain-English detection rules, tests on your own logs, a lock on known attacks, one-click approval, rollback and private AI.
+- [Kognis AI Fabric Pricing: Pro, Enterprise and MSSP](https://getkognis.com/ai-fabric-pricing.html): Compare Kognis AI Fabric Pro, Enterprise and MSSP. Licensed separately, for use with Kognis SIEM Pro and SIEM for providers.
+- [Kognis AI Fabric FAQ: Control, Licences and Data](https://getkognis.com/ai-fabric-faq.html): Answers about Kognis AI Fabric: whether it can change rules alone, which Kognis SIEM editions connect to it, and where your data goes.
 
 ## Kognis Analyst (available now)
 

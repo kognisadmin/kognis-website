@@ -1623,3 +1623,43 @@ h1 .eyebrow { display: block; line-height: var(--leading-normal); }
 .demo-stage__view { flex: 1; min-height: 0; }
 .demo-stage__view iframe { display: block; width: 100%; height: 100%; border: 0; }
 .demo-open { overflow: hidden; }
+
+/* --- Kognis AI Fabric: the living loop (index.html, ai-fabric.html) ---------
+   One 15-second turn, five stops of 3 seconds. --i is the stop, from 0. */
+.fabric-band { position: relative; overflow: hidden; }
+.fabric-band::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50rem 32rem at 78% 50%, color-mix(in srgb, var(--red-500) 30%, transparent), transparent 70%); pointer-events: none; }
+.fabric-band__inner { position: relative; display: grid; gap: var(--space-7); align-items: center; }
+@media (min-width: 960px) { .fabric-band__inner { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: var(--space-9); } }
+.fabric-band .eyebrow { color: var(--red-dark-accent); }
+.fabric-band__title { margin: 0 0 var(--space-5); font-size: var(--text-4xl); line-height: 1.05; letter-spacing: -0.035em; color: var(--color-text-strong); text-wrap: balance; }
+.fabric-band .lede { color: var(--color-text); }
+.fabric-band .ticks { margin-block: var(--space-5) var(--space-6); }
+.fabric-band .tune__status { color: var(--color-text-strong); }
+.fabric { margin: 0; text-align: center; }
+.fabric svg { display: block; width: min(100%, 33rem); height: auto; margin-inline: auto; overflow: visible; }
+.fabric text { font: 600 20px var(--font-sans); fill: var(--dk-text-strong); text-anchor: middle; }
+.fabric__ring, .fabric__thread { fill: none; stroke: var(--dk-border-hover); }
+.fabric__ring { stroke-width: 2; }
+.fabric__thread { stroke: var(--red-500); opacity: 0.55; stroke-dasharray: 5 11; animation: fabric-thread 3s linear infinite; }
+.fabric__comet { transform-origin: 260px 225px; animation: fabric-turn 15s linear infinite; }
+.fabric__tail { fill: none; stroke: var(--red-dark-accent); stroke-width: 5; stroke-linecap: round; }
+.fabric__head { fill: var(--n-0); }
+.fabric__dot { fill: var(--n-900); stroke: var(--dk-border-hover); stroke-width: 2; animation: fabric-dot 15s linear calc(var(--i) * 3s) infinite; }
+.fabric__halo { fill: none; stroke: var(--red-dark-accent); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; animation: fabric-halo 15s ease-out calc(var(--i) * 3s) infinite; }
+.fabric__mark { transform-origin: 260px 225px; animation: fabric-beat 3s var(--ease-in-out) infinite; }
+.fabric__says { display: grid; max-width: 27rem; margin: var(--space-5) auto 0; padding: var(--space-4) var(--space-5); list-style: none; border: 1px solid var(--dk-border-input); border-radius: var(--radius-md); background: var(--n-900); }
+.fabric__says li { grid-area: 1 / 1; align-self: center; opacity: 0; color: var(--dk-text-strong); font-weight: var(--weight-semibold); animation: fabric-say 15s linear calc(var(--i) * 3s) infinite; }
+.fabric__pause { margin-top: var(--space-3); padding: var(--space-2) var(--space-3); border: 0; background: none; color: var(--dk-text-muted); font: inherit; font-size: var(--text-sm); text-decoration: underline; cursor: pointer; }
+.fabric.is-paused *, .fabric.is-away * { animation-play-state: paused !important; }
+@keyframes fabric-turn { to { transform: rotate(360deg); } }
+@keyframes fabric-thread { to { stroke-dashoffset: -32; } }
+@keyframes fabric-beat { 50% { transform: scale(1.06); } }
+@keyframes fabric-dot { 0%, 17% { fill: var(--red-500); stroke: var(--red-dark-accent); } 21%, 97% { fill: var(--n-900); stroke: var(--dk-border-hover); } 100% { fill: var(--red-500); stroke: var(--red-dark-accent); } }
+@keyframes fabric-halo { 0% { opacity: 0.9; transform: scale(1); } 9%, 100% { opacity: 0; transform: scale(2.1); } }
+@keyframes fabric-say { 0% { opacity: 0; } 2%, 18% { opacity: 1; } 20%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .fabric *, .fabric .fabric__says li { animation: none; }
+  .fabric__dot { fill: var(--red-500); }
+  .fabric__says li:first-child { opacity: 1; }
+  .fabric .fabric__pause { display: none; }
+}

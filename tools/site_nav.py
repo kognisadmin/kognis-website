@@ -2,15 +2,19 @@
 every one of its pages, and the footer. Used by build_site.py.
 
 Every product has the same five items in the same order, so a visitor who
-knows one product's menu knows them all. Change MENU to change all three."""
+knows one product's menu knows them all. Change MENU to change all of them."""
 from siem_pages import SHORT, svg
 from tune_page import BUTTON as TUNE_BUTTON, STATUS as TUNE_STATUS
 import demo_page as demo
+import fabric_page as fabric
 
 MENU = ("Overview", "How it works", "Features", "Pricing", "FAQ")
 
 # name, status, tone, one line, links in MENU order, (button, link), other pages of the product
 PRODUCTS = [
+    # The flagship comes first (GCS, 2026-12-31).
+    ("Kognis AI Fabric", f"Flagship, {fabric.STATUS[0].lower() + fabric.STATUS[1:]}", "pro", "Say what to catch. It becomes a tested rule.",
+     tuple(p[0] for p in fabric.PAGES), fabric.BUTTON, ()),
     ("Kognis Analyst", "Available now", "now", "The AI SOC analyst that works inside your SIEM and EDR.",
      ("soc-analyst.html", "how-it-works.html", "analyst-features.html", "pricing.html", "analyst-faq.html"),
      ("Download free", "download.html"), ("get-started.html",)),

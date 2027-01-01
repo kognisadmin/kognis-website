@@ -542,7 +542,7 @@ SIEM_PRICING_MAIN = f"""  <main id="main">
       <div class="container">
         <div class="section__head">
           <h2 class="section__title" id="fabric-title">SIEM Pro connects to the AI Fabric</h2>
-          <p class="lede">Kognis SIEM, Kognis Analyst and Kognis Tune work as one closed loop. SIEM Pro and SIEM for providers can connect to it. The AI Fabric licence is separate and is not included. SIEM Standard cannot connect.</p>
+          <p class="lede">Kognis SIEM, Kognis Analyst and Kognis Tune work as one closed loop. SIEM Pro and SIEM for providers can connect to it. The AI Fabric licence is separate and is not included. SIEM Standard cannot connect. <a href="ai-fabric.html">See Kognis AI Fabric</a></p>
         </div>
         <ol class="pipeline pipeline--four">
 {pipeline(FABRIC_STEPS)}
@@ -703,7 +703,7 @@ PARTNERS_MAIN = f"""  <main id="main">
     <section class="page container" aria-labelledby="partners-title">
       <div class="page__head">
         <span class="eyebrow">Partner program</span>
-        <h1 id="partners-title">Three products. One customer conversation.</h1>
+        <h1 id="partners-title">Four products. One customer conversation.</h1>
         <p class="lede">Some customers need a SIEM. Some have one and too many alerts. Others have rules nobody maintains. Kognis gives you an answer for each, and a natural next sale.</p>
         <div class="download-hero">
           <a class="btn btn--primary btn--lg" href="#apply">Apply to be a partner {ARROW}</a>

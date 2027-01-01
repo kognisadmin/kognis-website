@@ -13,6 +13,7 @@ import re, sys, pathlib
 import guides  # guides.html and one page per guide
 import home_page as home  # the brand home page
 import night_page as night  # the 3 am test
+import fabric_page as fabric
 import tune_page as tune
 import demo_page as demo  # sign-up for the product demos
 import site_nav  # header, product menus and footer
@@ -41,7 +42,7 @@ BING_SITE_VERIFICATION = ""
 INDEXNOW_KEY = "7c1e5b0d94a84f3e9a62d8f0b35c17ae"
 
 # Date of the last content change, shown to search engines in sitemap.xml.
-LASTMOD = "2026-12-31"
+LASTMOD = "2027-01-01"
 # -----------------------------------------------------------------------------
 
 SRC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "src")
@@ -482,7 +483,7 @@ def finish(html, fname):
 
 # Title (up to about 60 characters) and description (up to about 158) for the
 # pages that are patched in place or whose subject people search for by name.
-EYEBROW_IN_H1 = {"tune.html", *(p[0] for p in tune.SUBPAGES), "index.html", "soc-analyst.html", "siem.html", "pricing.html", "partners.html", "how-it-works.html", "siem-how-it-works.html", "siem-features.html", "siem-pricing.html", "siem-faq.html", "analyst-features.html", "analyst-faq.html", "security.html"}
+EYEBROW_IN_H1 = {*(p[0] for p in fabric.PAGES), "tune.html", *(p[0] for p in tune.SUBPAGES), "index.html", "soc-analyst.html", "siem.html", "pricing.html", "partners.html", "how-it-works.html", "siem-how-it-works.html", "siem-features.html", "siem-pricing.html", "siem-faq.html", "analyst-features.html", "analyst-faq.html", "security.html"}
 META = {
     "how-it-works.html": ("How an AI SOC Analyst Works, Step by Step | Kognis",
         "See how Kognis Analyst connects to your SIEM and EDR, investigates every alert, explains its verdict and keeps your team in control."),
@@ -536,6 +537,7 @@ HOWTO = (''
 
 
 LLMS_ORDER = [
+    (f"Kognis AI Fabric (flagship, {fabric.STATUS[0].lower() + fabric.STATUS[1:]})", [p[0] for p in fabric.PAGES]),
     ("Kognis Analyst (available now)", ["soc-analyst.html", "how-it-works.html", "analyst-features.html", "pricing.html", "analyst-faq.html", "download.html", "get-started.html"]),
     (f"Kognis SIEM (launches {siem.DATE})", ["siem.html", "siem-how-it-works.html", "siem-features.html", "siem-pricing.html", "siem-faq.html"]),
     (f"Kognis Tune ({tune.STATUS.lower()})", ["tune.html"] + [p[0] for p in tune.SUBPAGES]),
@@ -547,7 +549,7 @@ LLMS_ORDER = [
 def llms_txt(pages):
     """A plain index for AI assistants that look for one. Google says it does
     not use this file, so nothing depends on it."""
-    out = ["# Kognis", "", "> Kognis builds AI cyber security products: Kognis Analyst (an AI SOC analyst), "
+    out = ["# Kognis", "", "> Kognis builds AI cyber security products: Kognis AI Fabric (plain-English threat detection that joins the others), Kognis Analyst (an AI SOC analyst), "
            "Kognis SIEM (an AI-native SIEM) and Kognis Tune (AI detection engineering and rule tuning).", ""]
     for title, files in LLMS_ORDER:
         out += [f"## {title}", ""]
@@ -655,7 +657,7 @@ def main():
             tmpl, "partners.html",
             "Security Partner Program for MSSPs and Resellers | Kognis",
             "Join the Kognis partner program for MSSPs, resellers and consultants. Refer, resell, manage or integrate Kognis Analyst, Kognis SIEM and Kognis Tune.",
-            "Refer, resell, manage or integrate. Three products, one customer conversation.",
+            "Refer, resell, manage or integrate. Four products, one customer conversation.",
             '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + crumbs("Partners", "partners.html") + '\n  ]}',
             siem.PARTNERS_MAIN),
         "siem-how-it-works.html": build_page(
@@ -714,6 +716,10 @@ def main():
         ld = {"tune-pricing.html": tune.tune_ld() + ",\n    ", "tune-faq.html": siem.faq_ld(tune.FAQ) + ",\n    "}.get(f, "")
         pages[f] = build_page(tmpl, f, title, desc, line,
                               '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + ld + crumbs(crumb, f) + '\n  ]}', body)
+    for f, crumb, title, desc, line, body in fabric.PAGES:
+        ld = {"ai-fabric.html": fabric.fabric_ld() + ",\n    ", "ai-fabric-faq.html": siem.faq_ld(fabric.FAQ) + ",\n    "}.get(f, "")
+        pages[f] = build_page(tmpl, f, title, desc, line,
+                              '{"@context":"https://schema.org","@graph":[\n    ' + ORG + ',\n    ' + ld + crumbs(crumb, f) + '\n  ]}', body)
     if demo.ON:
         pages["demo.html"] = build_page(
             tmpl, "demo.html", demo.TITLE, demo.DESC, demo.DESC,
@@ -738,7 +744,11 @@ def main():
         if f == "index.html":
             h = h.replace(DOMAIN + "/index.html", DOMAIN + "/")
             h = h.replace('  <script src="assets/js/ui.js" defer></script>\n',
-                          '  <script src="assets/js/ui.js" defer></script>\n  <script src="assets/js/globe.js" defer></script>\n  <script src="assets/js/night.js" defer></script>\n', 1)
+                          '  <script src="assets/js/ui.js" defer></script>\n  <script src="assets/js/globe.js" defer></script>\n  <script src="assets/js/fabric.js" defer></script>\n  <script src="assets/js/night.js" defer></script>\n', 1)
+        if f.startswith("ai-fabric"):
+            h = h.replace('  <script src="assets/js/ui.js" defer></script>\n',
+                          '  <script src="assets/js/ui.js" defer></script>\n  <script src="assets/js/fabric.js" defer></script>\n  <script src="assets/js/launch.js" defer></script>\n', 1)
+            h = h.replace("assets/img/og-cover.png", "assets/img/og-brand.png")
         if f.startswith("tune"):
             h = h.replace('  <script src="assets/js/ui.js" defer></script>\n',
                           '  <script src="assets/js/ui.js" defer></script>\n  <script src="assets/js/launch.js" defer></script>\n', 1)
@@ -765,7 +775,7 @@ def main():
 
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for path, prio, freq in [("", "1.0", "weekly"), ("siem.html", "1.0", "daily"), ("3am-test.html", "0.9", "weekly"), ("soc-analyst.html", "0.9", "weekly"), ("tune.html", "0.9", "weekly"), ("tune-how-it-works.html", "0.8", "weekly"), ("tune-features.html", "0.8", "weekly"), ("tune-pricing.html", "0.8", "weekly"), ("tune-faq.html", "0.7", "weekly"), ("download.html", "0.9", "weekly"), ("pricing.html", "0.9", "monthly"),
+    for path, prio, freq in [("", "1.0", "weekly"), ("siem.html", "1.0", "daily"), *((p[0], "0.9", "weekly") for p in fabric.PAGES), ("3am-test.html", "0.9", "weekly"), ("soc-analyst.html", "0.9", "weekly"), ("tune.html", "0.9", "weekly"), ("tune-how-it-works.html", "0.8", "weekly"), ("tune-features.html", "0.8", "weekly"), ("tune-pricing.html", "0.8", "weekly"), ("tune-faq.html", "0.7", "weekly"), ("download.html", "0.9", "weekly"), ("pricing.html", "0.9", "monthly"),
                              ("how-it-works.html", "0.8", "monthly"), ("analyst-features.html", "0.8", "monthly"), ("analyst-faq.html", "0.7", "monthly"),
                              ("siem-how-it-works.html", "0.8", "weekly"), ("siem-features.html", "0.9", "weekly"), ("siem-pricing.html", "0.8", "weekly"), ("siem-faq.html", "0.7", "weekly"), ("security.html", "0.7", "monthly"),
                              ("partners.html", "0.8", "monthly"), ("get-started.html", "0.6", "monthly"),

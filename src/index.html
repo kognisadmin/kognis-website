@@ -32,6 +32,7 @@
   <script src="assets/js/nav.js" defer></script>
   <script src="assets/js/ui.js" defer></script>
   <script src="assets/js/globe.js" defer></script>
+  <script src="assets/js/fabric.js" defer></script>
   <script src="assets/js/night.js" defer></script>
 
   <!-- Canonical & indexing (G1) -->
@@ -88,6 +89,17 @@
           <li class="site-nav__item">
             <button class="site-nav__btn" type="button" aria-expanded="false" aria-controls="menu-products">Products <svg class="site-nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
             <div class="mega" id="menu-products">
+              <section class="mega__col">
+                <p class="mega__status when when--pro">Flagship, launches Feb 2027</p>
+                <a class="mega__name" href="ai-fabric.html">Kognis AI Fabric</a>
+                <p class="mega__text">Say what to catch. It becomes a tested rule.</p>
+                <ul>
+                  <li><a href="ai-fabric-how-it-works.html">How it works</a></li>
+                  <li><a href="ai-fabric-features.html">Features</a></li>
+                  <li><a href="ai-fabric-pricing.html">Pricing</a></li>
+                  <li><a href="ai-fabric-faq.html">FAQ</a></li>
+                </ul>
+              </section>
               <section class="mega__col">
                 <p class="mega__status when when--now">Available now</p>
                 <a class="mega__name" href="soc-analyst.html">Kognis Analyst</a>
@@ -163,7 +175,7 @@
         <p class="lede hero__lede">Kognis builds AI security products for organisations anywhere in the world. They watch your systems, investigate threats and show the evidence. Your team makes the decisions.</p>
         <div class="hero__actions">
           <a class="btn btn--primary btn--lg" href="3am-test.html">Take the 3 am test <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn--secondary btn--lg" href="#products">Explore our products</a>
+          <a class="btn btn--secondary btn--lg" href="#ai-fabric">See our flagship</a>
         </div>
       </div>
       <div class="hero__visual">
@@ -171,6 +183,32 @@
         <div class="globe" data-globe role="img" aria-label="A turning globe. Threats appear in different places, Kognis investigates each one, and it is marked ready for a decision.">
           <canvas aria-hidden="true"></canvas>
           <svg class="globe__mark" viewBox="8 8 48 48" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="12" fill="#d7261e"/><g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"><path d="M26 20V44M26 32L42 20M26 32L42 44"/></g></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark fabric-band" id="ai-fabric" aria-labelledby="ai-fabric-title">
+      <div class="container fabric-band__inner">
+        <div>
+          <span class="eyebrow">Kognis AI Fabric, our flagship</span>
+          <h2 class="fabric-band__title" id="ai-fabric-title">Tell it once. Your whole defence learns.</h2>
+          <p class="lede">Turn plain English into protection. Say what worries you, and Kognis AI Fabric writes the rule, proves it on your own logs and puts it to work when you approve. Every verdict makes the next one sharper.</p>
+          <ul class="ticks"><li>No query language. Just say what worries you.</li><li>Known attacks stay caught. It refuses any change that would hide one in the tested logs.</li><li>You hold the switch. Nothing changes until a person approves.</li></ul>
+          <p class="tune__status">Launches Feb 2027. Pro, Enterprise and MSSP editions.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="ai-fabric.html">Meet Kognis AI Fabric <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--secondary btn--lg" href="ai-fabric.html#ask">Ask for a demo</a>
+          </div>
+        </div>
+        <div class="fabric" data-fabric>
+          <svg viewBox="-30 0 580 430" role="img" aria-label="A loop with five stops: you say it, Kognis Tune proves it, you approve it, Kognis SIEM detects, and Kognis Analyst learns. Then it starts again.">
+            <circle class="fabric__ring" cx="260" cy="225" r="150"/><path class="fabric__thread" d="M260 75L348 346"/><path class="fabric__thread" d="M403 179L172 346"/><path class="fabric__thread" d="M348 346L117 179"/><path class="fabric__thread" d="M172 346L260 75"/><path class="fabric__thread" d="M117 179L403 179"/>
+            <g class="fabric__comet"><path class="fabric__tail" d="M175.3 101.2A150 150 0 0 1 260 75"/><circle class="fabric__head" cx="260" cy="75" r="6"/></g>
+            <g style="--i:0"><circle class="fabric__halo" cx="260" cy="75" r="17"/><circle class="fabric__dot" cx="260" cy="75" r="17"/><text x="260" y="24">You say it</text></g><g style="--i:1"><circle class="fabric__halo" cx="403" cy="179" r="17"/><circle class="fabric__dot" cx="403" cy="179" r="17"/><text x="472" y="132">Tune proves it</text></g><g style="--i:2"><circle class="fabric__halo" cx="348" cy="346" r="17"/><circle class="fabric__dot" cx="348" cy="346" r="17"/><text x="385" y="408">You approve</text></g><g style="--i:3"><circle class="fabric__halo" cx="172" cy="346" r="17"/><circle class="fabric__dot" cx="172" cy="346" r="17"/><text x="135" y="408">SIEM detects</text></g><g style="--i:4"><circle class="fabric__halo" cx="117" cy="179" r="17"/><circle class="fabric__dot" cx="117" cy="179" r="17"/><text x="48" y="132">Analyst learns</text></g>
+            <g class="fabric__mark"><rect x="222" y="187" width="76" height="76" rx="19" fill="#d7261e"/><path d="M250.5 206V244M250.5 225L275.8 206M250.5 225L275.8 244" fill="none" stroke="#ffffff" stroke-width="9.5" stroke-linecap="round"/></g>
+          </svg>
+          <ul class="fabric__says"><li style="--i:0">&ldquo;Tell me when anyone is made an administrator.&rdquo;</li><li style="--i:1">Rule written. Tested on 30 days of your own logs.</li><li style="--i:2">One click from a person. Nothing goes live without it.</li><li style="--i:3">The new rule is on, checking every event.</li><li style="--i:4">Verdict in. The next rule starts smarter.</li></ul>
+          <button class="fabric__pause" type="button" hidden>Pause animation</button>
         </div>
       </div>
     </section>
@@ -185,8 +223,8 @@
     <section class="section" id="products" aria-labelledby="products-title">
       <div class="container">
         <div class="section__head">
-          <h2 class="section__title" id="products-title">Three products for one security team</h2>
-          <p class="lede">Start with the one you need. Each works on its own problem, and together they improve with every alert.</p>
+          <h2 class="section__title" id="products-title">The products it brings together</h2>
+          <p class="lede">Start with the one you need. Kognis AI Fabric joins them when you are ready.</p>
         </div>
         <article class="showcase">
           <div class="showcase__text">
@@ -287,7 +325,7 @@
           </li>
         </ol>
         <p class="loop__back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h10a6 6 0 0 1 0 12h-3"/><path d="M8 5L4 9l4 4"/></svg> The better rule goes back to the start, once a person approves it.</p>
-        <p class="pricing-note">This closed loop is the <a href="siem-pricing.html#ai-fabric">AI Fabric</a>. SIEM Pro and SIEM for providers can connect to it, with a separate AI Fabric licence. SIEM Standard cannot.</p>
+        <p class="pricing-note">This closed loop is the <a href="ai-fabric.html">Kognis AI Fabric</a>. SIEM Pro and SIEM for providers can connect to it, with a separate AI Fabric licence. SIEM Standard cannot.</p>
       </div>
     </section>
 
@@ -440,6 +478,17 @@
       </div>
 
       <nav class="site-footer__nav" aria-label="Footer">
+          <section>
+            <h2>Kognis AI Fabric</h2>
+            <ul>
+              <li><a href="ai-fabric.html">Overview</a></li>
+              <li><a href="ai-fabric-how-it-works.html">How it works</a></li>
+              <li><a href="ai-fabric-features.html">Features</a></li>
+              <li><a href="ai-fabric-pricing.html">Pricing</a></li>
+              <li><a href="ai-fabric-faq.html">FAQ</a></li>
+              <li><a href="ai-fabric.html#ask">Ask for a demo</a></li>
+            </ul>
+          </section>
           <section>
             <h2>Kognis Analyst</h2>
             <ul>
